@@ -38,6 +38,8 @@ const DEFAULT_KEEP_DAYS = 30;
 const BLOCK_TAGS = new Set(['p', 'h2', 'h3', 'h4', 'li', 'blockquote']);
 const CONTAINER_RE = /^(p|h[1-6]|li|blockquote|ul|ol|div|section|article|table|figure|pre)$/i;
 const AUTH_PATH = /(?:^|\/)(?:login|log-in|log_in|signin|sign-in|sign_in|register|signup|sign-up|sign_up|authorize|oauth2?|sso|auth|wp-login(?:\.php)?)(?:\/|$|\.(?:php|aspx?|html?|jsp))/i;
+const NOISE_CLASS_RE = /\b(newsletter|signup|sign-up|subscribe|related|recommend|comment|share|social|promo|affiliate|advert|ad-slot|sidebar|author-bio|breadcrumb|pagination|tag-list|cookie|consent)\b/i;
+const NOISE_TEXT_RE = /^(when you purchase through links on our site|stay on the cutting edge|get .* newsletter|sign up for .* newsletter|contact me with news and offers|receive email from us|follow .* on google news|download the .* app|read more:|also read:|related articles?|advertisement|sponsored content)|straight to your inbox\.?$/i;
 
 const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36';
 
@@ -66,56 +68,80 @@ function cleanText(s) {
     .trim();
 }
 
-/** 从清洗后的 HTML 文本中提取有序语义段落块。 */
-export function extractBlocksFromHtml(html, url = 'https://example.com') {
-  if (!html || typeof html !== 'string') return [];
-  let document;
-  try {
-    ({ document } = parseHTML(html));
-  } catch {
-    return [];
+function isNoiseNode(node) {
+  const tag = String(node?.tagName || '').toLowerCase();
+  if (['pre', 'code', 'script', 'style', 'nav', 'aside', 'footer', 'header', 'form', 'noscript', 'svg', 'iframe', 'button'].includes(tag)) {
+    return true;
   }
-  // Readability 需要 documentURI / baseURI 解析相对路径
-  try {
-    if (!document.URL) Object.defineProperty(document, 'documentURI', { value: url, configurable: true });
-  } catch { /* ignore */ }
+  const cls = String(node?.getAttribute?.('class') || '');
+  const id = String(node?.getAttribute?.('id') || '');
+  return NOISE_CLASS_RE.test(cls) || NOISE_CLASS_RE.test(id);
+}
 
-  let parsed = null;
-  try {
-    parsed = new Readability(document).parse();
-  } catch {
-    parsed = null;
-  }
-  if (!parsed?.content) return [];
-
-  let frag;
-  try {
-    ({ document: frag } = parseHTML(`<!doctype html><html><body>${parsed.content}</body></html>`));
-  } catch {
-    return [];
-  }
-
+function collectBlocksFromRoot(root) {
+  if (!root) return [];
   const blocks = [];
   const seen = new Set();
-  const walk = (node) => {
+  const walk = (node, depth = 0) => {
     if (!node || node.nodeType !== 1) return;
+    if (depth > 0 && isNoiseNode(node)) return;
     const tag = String(node.tagName || '').toLowerCase();
-    if (tag === 'pre' || tag === 'code' || tag === 'script' || tag === 'style' || tag === 'nav' || tag === 'aside') return;
 
     const children = Array.from(node.children || []);
     const hasBlockChild = children.some(c => CONTAINER_RE.test(String(c.tagName || '')));
     if (BLOCK_TAGS.has(tag) && !hasBlockChild) {
       const text = cleanText(node.textContent);
-      if (text.length >= 12 && /[a-zA-Z\u4e00-\u9fff]/.test(text) && !seen.has(text)) {
+      if (text.length >= 12 && /[a-zA-Z\u4e00-\u9fff]/.test(text) && !NOISE_TEXT_RE.test(text) && !seen.has(text)) {
         seen.add(text);
         blocks.push({ type: tag === 'h4' ? 'h3' : tag, text });
       }
       return;
     }
-    for (const c of children) walk(c);
+    for (const c of children) walk(c, depth + 1);
   };
-  walk(frag.body);
+  walk(root, 0);
   return blocks;
+}
+
+function blocksCharLen(blocks) {
+  return blocks.reduce((sum, b) => sum + b.text.length, 0);
+}
+
+/** 从清洗后的 HTML 文本中提取有序语义段落块（Readability + 语义正文容器防截断兜底）。 */
+export function extractBlocksFromHtml(html, url = 'https://example.com') {
+  if (!html || typeof html !== 'string') return [];
+
+  let readabilityBlocks = [];
+  try {
+    const { document } = parseHTML(html);
+    try {
+      if (!document.URL) Object.defineProperty(document, 'documentURI', { value: url, configurable: true });
+    } catch { /* ignore */ }
+    const parsed = new Readability(document).parse();
+    if (parsed?.content) {
+      const { document: frag } = parseHTML(`<!doctype html><html><body>${parsed.content}</body></html>`);
+      readabilityBlocks = collectBlocksFromRoot(frag.body);
+    }
+  } catch { /* ignore */ }
+
+  // 现代媒体站（如 Tom's Hardware / Future plc）常在第二段后插入 newsletter/广告块，
+  // 导致 Readability 误判截断正文。同时对语义正文容器直提一份，若明显更完整则择优使用。
+  let semanticBlocks = [];
+  try {
+    const { document: doc2 } = parseHTML(html);
+    const selectors = ['#article-body', '[itemprop="articleBody"]', '.article-body', '.article__body', '.entry-content', '.post-content', 'article'];
+    for (const sel of selectors) {
+      const el = doc2.querySelector(sel);
+      if (!el) continue;
+      const cand = collectBlocksFromRoot(el);
+      if (blocksCharLen(cand) > blocksCharLen(semanticBlocks)) semanticBlocks = cand;
+    }
+  } catch { /* ignore */ }
+
+  const rLen = blocksCharLen(readabilityBlocks);
+  const sLen = blocksCharLen(semanticBlocks);
+  if (sLen >= 600 && sLen >= rLen * 1.5) return semanticBlocks;
+  return readabilityBlocks.length ? readabilityBlocks : semanticBlocks;
 }
 
 /** 从 Jina Reader 返回的 Markdown 中解析有序段落块。 */
@@ -320,7 +346,8 @@ export function batchBlocks(blocks, batchChars = BATCH_CHARS, maxPerBatch = MAX_
   return batches;
 }
 
-const PROMPT_VERSION = sha256String(buildTranslatePrompt(['sample'], { titleEn: 't' })).slice(0, 12);
+const EXTRACTOR_VERSION = 'v2';
+const PROMPT_VERSION = `${sha256String(buildTranslatePrompt(['sample'], { titleEn: 't' })).slice(0, 12)}-${EXTRACTOR_VERSION}`;
 
 async function callTranslateBatch(segments, meta, opts = {}) {
   const cfg = opts.cfg || fallbackConfig();
