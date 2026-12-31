@@ -10,10 +10,13 @@ import fs from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 import {
-  receiptKey, sanitizeReceipt, withReceipts, estimateCost,
+  receiptKey, sanitizeReceipt, withReceipts, estimateCost, monthOf,
   createReceiptStore, createUsageLedger, createBudgetGuard, budgetFromEnv,
   BudgetExhaustedError, currentBuildId, _resetReceiptsSingleton,
 } from '../scripts/lib/ai-receipts.mjs';
+import {
+  expiredReceiptShards, expiredShadowFiles, pruneAiState,
+} from '../scripts/prune-ai-state.mjs';
 
 async function tempDir() {
   return fs.mkdtemp(path.join(os.tmpdir(), 'ai-receipts-'));
@@ -241,11 +244,19 @@ test('budgetFromEnv: 空串/未设用默认，显式 0 仍是 0（CI 空串事�
   }
 });
 
+test('monthOf: 月末 31 号偏移上月不回卷到当月', () => {
+  assert.equal(monthOf('2026-12-31T20:00:00Z', 0), '202612');
+  assert.equal(monthOf('2026-12-31T20:00:00Z', -1), '202611');
+  assert.equal(monthOf('2026-03-31T12:00:00Z', -1), '202602');
+  assert.equal(monthOf('2027-01-31T00:00:00Z', -1), '202612');
+});
+
 test('分片: 按月分片写入，跨月仍能命中上月回执', async () => {
   const dir = await tempDir();
   const store = createReceiptStore(dir);
   // 直接伪造一条 updatedAt 在上月的回执（跨月构建场景）
   const prev = new Date();
+  prev.setUTCDate(1);
   prev.setUTCMonth(prev.getUTCMonth() - 1);
   await store.put({
     key: 'old-month-key', task: 't', provider: 'p', model: 'm', promptHash: 'x', configHash: 'x', inputHash: 'x',
@@ -256,6 +267,47 @@ test('分片: 按月分片写入，跨月仍能命中上月回执', async () => 
 
   const files = (await fs.readdir(dir)).filter(f => /^receipts-\d{6}\.json$/.test(f));
   assert.equal(files.length, 1, '只写了上月分片');
+});
+
+test('pruneAiState: 滚动清理超期回执分片、残留 tmp 与超期影子报告', async () => {
+  const root = await tempDir();
+  const aiDir = path.join(root, 'ai');
+  const shadowDir = path.join(root, 'shadow');
+  await fs.mkdir(aiDir, { recursive: true });
+  await fs.mkdir(shadowDir, { recursive: true });
+
+  for (const f of ['receipts-202609.json', 'receipts-202610.json', 'receipts-202611.json', 'receipts-202612.json', 'usage.json']) {
+    await fs.writeFile(path.join(aiDir, f), '{}');
+  }
+  const staleTmp = path.join(aiDir, 'receipts-202612.json.old.tmp');
+  const freshTmp = path.join(aiDir, 'receipts-202612.json.new.tmp');
+  await fs.writeFile(staleTmp, '{}');
+  await fs.writeFile(freshTmp, '{}');
+  const oldTime = new Date(Date.now() - 2 * 3600e3);
+  await fs.utimes(staleTmp, oldTime, oldTime);
+
+  for (const f of ['selection-2026-11-20.json', 'observation-2026-12-01.json', 'selection-2026-12-15.json', 'selection-2026-12-31.json']) {
+    await fs.writeFile(path.join(shadowDir, f), '{}');
+  }
+
+  assert.deepEqual(
+    expiredReceiptShards(['receipts-202609.json', 'receipts-202610.json', 'receipts-202611.json', 'receipts-202612.json'], 3, '2026-12-31T00:00:00Z'),
+    ['receipts-202609.json'],
+  );
+  assert.deepEqual(
+    expiredShadowFiles(['selection-2026-11-20.json', 'observation-2026-12-01.json', 'selection-2026-12-15.json'], 30, '2026-12-31'),
+    ['observation-2026-12-01.json', 'selection-2026-11-20.json'],
+  );
+
+  const res = await pruneAiState({ stateDir: root, keepMonths: 3, keepShadowDays: 30, todayIso: '2026-12-31T20:00:00Z' });
+  assert.deepEqual(res.removedShards, ['receipts-202609.json']);
+  assert.deepEqual(res.removedTmp, ['receipts-202612.json.old.tmp']);
+  assert.deepEqual(res.removedShadow, ['observation-2026-12-01.json', 'selection-2026-11-20.json']);
+
+  const remainAi = (await fs.readdir(aiDir)).sort();
+  assert.deepEqual(remainAi, ['receipts-202610.json', 'receipts-202611.json', 'receipts-202612.json', 'receipts-202612.json.new.tmp', 'usage.json']);
+  const remainShadow = (await fs.readdir(shadowDir)).sort();
+  assert.deepEqual(remainShadow, ['selection-2026-12-15.json', 'selection-2026-12-31.json']);
 });
 
 test('脱敏: 回执落盘不含密钥材料', async () => {

@@ -1,0 +1,608 @@
+#!/usr/bin/env node
+/**
+ * 精选/热点英文文章双语全文翻译（借鉴 AIHOT readable.ts + translate.ts）。
+ *
+ * 管线位置：build-daily-v2 选出热点榜与精选之后、正式写盘之前执行。
+ * 原则：
+ *   1. 只译「热点榜 + 科研前 3 + 精选」中的英文文章（每天约 10–15 篇），中文原生跳过；
+ *   2. 正文提取两级通道：直接 fetch + @mozilla/readability/linkedom，失败/不足 200 字回退 Jina Reader；
+ *   3. 遇到登录墙/付费墙/提取不足 200 字，诚实标记 excerpt_only（仅展示中英摘要 + 原文链接）；
+ *   4. 按语义段落数组分批送 OpenAI 兼容网关（复用 fallbackConfig），经 ai-receipts 缓存与额度守卫；
+ *   5. 输出单篇静态 JSON 到 feeds/articles/<eventId>.json，供 article.html 上下中英对照阅读。
+ */
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import crypto from 'node:crypto';
+import { fileURLToPath } from 'node:url';
+import { Readability } from '@mozilla/readability';
+import { parseHTML } from 'linkedom';
+import { canonicalJson, sha256String } from './digest.mjs';
+import { fallbackConfig, fallbackConfigured, fallbackEndpoint } from './jev.mjs';
+import { withReceipts, receiptsEnabled, defaultStoreInstance, defaultGuardInstance } from './ai-receipts.mjs';
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const ROOT = path.resolve(__dirname, '..', '..');
+export const DEFAULT_ARTICLES_DIR = path.join(ROOT, 'feeds', 'articles');
+
+export const MIN_BODY_CHARS = 200;
+export const MAX_BODY_CHARS = 30_000;
+const BATCH_CHARS = 8_000;
+const MAX_BLOCKS_PER_BATCH = 25;
+const FETCH_TIMEOUT_MS = 15_000;
+const JINA_TIMEOUT_MS = 20_000;
+const LLM_TIMEOUT_MS = 60_000;
+const ARTICLE_SCHEMA_VERSION = 1;
+const DEFAULT_CONCURRENCY = 3;
+const DEFAULT_KEEP_DAYS = 30;
+
+const BLOCK_TAGS = new Set(['p', 'h2', 'h3', 'h4', 'li', 'blockquote']);
+const CONTAINER_RE = /^(p|h[1-6]|li|blockquote|ul|ol|div|section|article|table|figure|pre)$/i;
+const AUTH_PATH = /(?:^|\/)(?:login|log-in|log_in|signin|sign-in|sign_in|register|signup|sign-up|sign_up|authorize|oauth2?|sso|auth|wp-login(?:\.php)?)(?:\/|$|\.(?:php|aspx?|html?|jsp))/i;
+
+const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36';
+
+/** 文本是否主要为中文（中文原生新闻跳过全文翻译，保持直达原文）。 */
+export function isMostlyChinese(text) {
+  const s = String(text || '');
+  const cjk = (s.match(/[\u4e00-\u9fff]/g) || []).length;
+  const latin = (s.match(/[a-zA-Z]/g) || []).length;
+  if (cjk === 0) return false;
+  return cjk / (cjk + latin) >= 0.25;
+}
+
+/** 目标路径是否像登录/注册页（AIHOT readable.ts 同款路径段判定）。 */
+export function isSignInUrl(url) {
+  try {
+    return AUTH_PATH.test(new URL(url).pathname);
+  } catch {
+    return false;
+  }
+}
+
+function cleanText(s) {
+  return String(s || '')
+    .replace(/\u00a0/g, ' ')
+    .replace(/[ \t\r\n]+/g, ' ')
+    .trim();
+}
+
+/** 从清洗后的 HTML 文本中提取有序语义段落块。 */
+export function extractBlocksFromHtml(html, url = 'https://example.com') {
+  if (!html || typeof html !== 'string') return [];
+  let document;
+  try {
+    ({ document } = parseHTML(html));
+  } catch {
+    return [];
+  }
+  // Readability 需要 documentURI / baseURI 解析相对路径
+  try {
+    if (!document.URL) Object.defineProperty(document, 'documentURI', { value: url, configurable: true });
+  } catch { /* ignore */ }
+
+  let parsed = null;
+  try {
+    parsed = new Readability(document).parse();
+  } catch {
+    parsed = null;
+  }
+  if (!parsed?.content) return [];
+
+  let frag;
+  try {
+    ({ document: frag } = parseHTML(`<!doctype html><html><body>${parsed.content}</body></html>`));
+  } catch {
+    return [];
+  }
+
+  const blocks = [];
+  const seen = new Set();
+  const walk = (node) => {
+    if (!node || node.nodeType !== 1) return;
+    const tag = String(node.tagName || '').toLowerCase();
+    if (tag === 'pre' || tag === 'code' || tag === 'script' || tag === 'style' || tag === 'nav' || tag === 'aside') return;
+
+    const children = Array.from(node.children || []);
+    const hasBlockChild = children.some(c => CONTAINER_RE.test(String(c.tagName || '')));
+    if (BLOCK_TAGS.has(tag) && !hasBlockChild) {
+      const text = cleanText(node.textContent);
+      if (text.length >= 12 && /[a-zA-Z\u4e00-\u9fff]/.test(text) && !seen.has(text)) {
+        seen.add(text);
+        blocks.push({ type: tag === 'h4' ? 'h3' : tag, text });
+      }
+      return;
+    }
+    for (const c of children) walk(c);
+  };
+  walk(frag.body);
+  return blocks;
+}
+
+/** 从 Jina Reader 返回的 Markdown 中解析有序段落块。 */
+export function extractBlocksFromMarkdown(md) {
+  if (!md || typeof md !== 'string') return [];
+  let body = md;
+  const marker = body.indexOf('Markdown Content:');
+  if (marker !== -1) body = body.slice(marker + 'Markdown Content:'.length);
+
+  const lines = body.split(/\r?\n/);
+  const blocks = [];
+  const seen = new Set();
+  let para = [];
+
+  const flushPara = () => {
+    if (!para.length) return;
+    const raw = para.join(' ');
+    para = [];
+    // 剥离 markdown 链接为纯文字，移除纯图片/导航杂项
+    const text = cleanText(
+      raw
+        .replace(/!\[[^\]]*\]\([^)]+\)/g, '')
+        .replace(/\[([^\]]+)\]\([^)]+\)/g, '$1')
+        .replace(/[*_`~]/g, '')
+    );
+    if (text.length >= 20 && /[a-zA-Z\u4e00-\u9fff]/.test(text) && !seen.has(text)) {
+      seen.add(text);
+      blocks.push({ type: 'p', text });
+    }
+  };
+
+  for (const rawLine of lines) {
+    const line = rawLine.trim();
+    if (!line) {
+      flushPara();
+      continue;
+    }
+    if (/^!\[[^\]]*\]\([^)]+\)$/.test(line) || /^[-=_*]{3,}$/.test(line)) {
+      flushPara();
+      continue;
+    }
+    const hm = /^(#{1,4})\s+(.+)$/.exec(line);
+    if (hm) {
+      flushPara();
+      const text = cleanText(hm[2].replace(/\[([^\]]+)\]\([^)]+\)/g, '$1').replace(/[*_`]/g, ''));
+      if (text.length >= 4 && !seen.has(text)) {
+        seen.add(text);
+        blocks.push({ type: hm[1].length <= 2 ? 'h2' : 'h3', text });
+      }
+      continue;
+    }
+    const bm = /^>\s+(.+)$/.exec(line);
+    if (bm) {
+      flushPara();
+      const text = cleanText(bm[1].replace(/\[([^\]]+)\]\([^)]+\)/g, '$1'));
+      if (text.length >= 15 && !seen.has(text)) {
+        seen.add(text);
+        blocks.push({ type: 'blockquote', text });
+      }
+      continue;
+    }
+    const lm = /^[-*+]\s+(.+)$/.exec(line);
+    if (lm) {
+      flushPara();
+      const text = cleanText(lm[1].replace(/\[([^\]]+)\]\([^)]+\)/g, '$1').replace(/[*_`]/g, ''));
+      if (text.length >= 15 && !seen.has(text)) {
+        seen.add(text);
+        blocks.push({ type: 'li', text });
+      }
+      continue;
+    }
+    para.push(line);
+  }
+  flushPara();
+  return blocks;
+}
+
+/** 截断超出 MAX_BODY_CHARS 的段落列表，防止超长文耗尽预算。 */
+export function capBlocks(blocks, maxChars = MAX_BODY_CHARS) {
+  const out = [];
+  let chars = 0;
+  let truncated = false;
+  for (const b of blocks) {
+    if (chars + b.text.length > maxChars && out.length > 0) {
+      truncated = true;
+      break;
+    }
+    out.push(b);
+    chars += b.text.length;
+  }
+  return { blocks: out, totalChars: chars, truncated };
+}
+
+/** 两级正文抓取：直接 fetch + Readability，失败或不足 200 字回退 Jina Reader。 */
+export async function fetchArticleBlocks(url, opts = {}) {
+  const fetchImpl = opts.fetchImpl || globalThis.fetch;
+  const maxChars = opts.maxChars ?? MAX_BODY_CHARS;
+  const useJinaFallback = opts.useJinaFallback !== false;
+
+  // 第一跳：直接抓取 + Readability
+  try {
+    const res = await fetchImpl(url, {
+      headers: {
+        'User-Agent': UA,
+        'Accept': 'text/html,application/xhtml+xml;q=0.9,*/*;q=0.8',
+        'Accept-Language': 'en-US,en;q=0.9',
+      },
+      redirect: 'follow',
+      signal: AbortSignal.timeout(FETCH_TIMEOUT_MS),
+    });
+    if (res.ok && !isSignInUrl(res.url || url)) {
+      const ct = String(res.headers?.get?.('content-type') || '');
+      if (!ct || /html|xml|text/i.test(ct)) {
+        const html = await res.text();
+        const rawBlocks = extractBlocksFromHtml(html, res.url || url);
+        const { blocks, totalChars, truncated } = capBlocks(rawBlocks, maxChars);
+        if (totalChars >= MIN_BODY_CHARS) {
+          return { blocks, via: 'readability', truncated };
+        }
+      }
+    }
+  } catch { /* 进入 Jina 兜底 */ }
+
+  // 第二跳：Jina Reader 兜底
+  if (useJinaFallback) {
+    try {
+      const jinaUrl = `https://r.jina.ai/${url}`;
+      const res = await fetchImpl(jinaUrl, {
+        headers: {
+          'User-Agent': UA,
+          'Accept': 'text/plain,text/markdown;q=0.9,*/*;q=0.8',
+        },
+        signal: AbortSignal.timeout(JINA_TIMEOUT_MS),
+      });
+      if (res.ok) {
+        const md = await res.text();
+        const rawBlocks = extractBlocksFromMarkdown(md);
+        const { blocks, totalChars, truncated } = capBlocks(rawBlocks, maxChars);
+        if (totalChars >= MIN_BODY_CHARS) {
+          return { blocks, via: 'jina', truncated };
+        }
+      }
+    } catch { /* 落入 excerpt_only */ }
+  }
+
+  return { blocks: [], via: 'excerpt', truncated: false };
+}
+
+/** 构建逐段翻译提示词（能源/储能/AIDC 领域 + 严格等长 JSON 数组输出）。 */
+export function buildTranslatePrompt(segments, meta = {}) {
+  return [
+    '你是资深能源、储能与 AI 数据中心行业科技新闻译者。请把下面 JSON 数组中的英文段落逐条翻译成自然流畅的简体中文。',
+    meta.titleEn ? `文章原标题（供语境参考，不要放进输出数组）：${meta.titleEn}` : '',
+    '',
+    '要求：',
+    '1. 读起来像中文专业能源/科技媒体直接写的稿件：按中文习惯调整语序，去翻译腔，不逐词生硬直译；意思、语气与原文一致。',
+    '2. 严格按输入顺序输出同等长度的译文数组，格式只允许一个 JSON 对象：{"t": ["译文1", "译文2", ...]}，不要输出任何额外解释或文字。',
+    '3. 数字、单位（GW/MW/MWh/GWh/kV/VDC/%/美元/亿元等）、日期、人名、公司名与项目名严格照原文保留，不得增删、四舍五入或臆测。',
+    '4. 行业通行术语保持一致（如 solid-state transformer 译作固态变压器、PCS 译作储能变流器、BESS 译作电池储能系统、interconnection 译作并网、hyperscaler 译作超大规模云厂商）。',
+    '5. 若某条本身已是中文或仅为符号/数字，原样返回。',
+    '',
+    '【待翻译段落】',
+    JSON.stringify({ segments }),
+  ].filter(Boolean).join('\n');
+}
+
+/** 解析翻译 JSON，要求数组长度与输入严格一致。 */
+export function parseTranslateContent(content, expectedLen) {
+  const m = String(content || '').match(/\{[\s\S]*\}/);
+  if (!m) return null;
+  let obj;
+  try { obj = JSON.parse(m[0]); } catch { return null; }
+  if (!Array.isArray(obj?.t) || obj.t.length !== expectedLen) return null;
+  if (!obj.t.every(x => typeof x === 'string')) return null;
+  return obj.t.map(s => s.trim());
+}
+
+/** 把段落数组按字符上限切分成若干批次。 */
+export function batchBlocks(blocks, batchChars = BATCH_CHARS, maxPerBatch = MAX_BLOCKS_PER_BATCH) {
+  const batches = [];
+  let cur = [];
+  let chars = 0;
+  for (const b of blocks) {
+    if (cur.length && (chars + b.text.length > batchChars || cur.length >= maxPerBatch)) {
+      batches.push(cur);
+      cur = [];
+      chars = 0;
+    }
+    cur.push(b);
+    chars += b.text.length;
+  }
+  if (cur.length) batches.push(cur);
+  return batches;
+}
+
+const PROMPT_VERSION = sha256String(buildTranslatePrompt(['sample'], { titleEn: 't' })).slice(0, 12);
+
+async function callTranslateBatch(segments, meta, opts = {}) {
+  const cfg = opts.cfg || fallbackConfig();
+  const fetchImpl = opts.fetchImpl || globalThis.fetch;
+  const prompt = buildTranslatePrompt(segments, meta);
+
+  const doLive = async () => {
+    const endpoint = fallbackEndpoint(cfg.baseUrl);
+    for (let attempt = 0; attempt < 2; attempt++) {
+      try {
+        const res = await fetchImpl(endpoint, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': `Bearer ${cfg.apiKey}`,
+          },
+          body: JSON.stringify({
+            model: cfg.model,
+            messages: [{ role: 'user', content: prompt }],
+            temperature: 0.2,
+          }),
+          signal: AbortSignal.timeout(opts.timeoutMs ?? LLM_TIMEOUT_MS),
+        });
+        if (!res.ok) {
+          const err = new Error(`HTTP ${res.status}`);
+          err.status = res.status;
+          throw err;
+        }
+        const json = await res.json();
+        const content = json?.choices?.[0]?.message?.content;
+        const usage = json?.usage ? {
+          promptTokens: json.usage.prompt_tokens,
+          completionTokens: json.usage.completion_tokens,
+        } : undefined;
+        return { value: content, usage, respondedBy: 'fallback' };
+      } catch (e) {
+        const retryable = e?.status === 429 || (e?.status >= 500 && e?.status < 600) || e?.name === 'AbortError';
+        if (attempt === 0 && retryable) {
+          await new Promise(r => setTimeout(r, 1500));
+          continue;
+        }
+        throw e;
+      }
+    }
+  };
+
+  const parse = (raw) => {
+    const parsed = parseTranslateContent(raw, segments.length);
+    if (!parsed) throw new Error('translate-article 响应格式非法或段落数不匹配');
+    return parsed;
+  };
+
+  const useReceipts = opts.useReceipts !== undefined ? opts.useReceipts : receiptsEnabled();
+  if (useReceipts) {
+    const store = opts.store || defaultStoreInstance();
+    const guard = opts.guard || defaultGuardInstance();
+    const inputHash = sha256String(canonicalJson({ segments })).slice(0, 16);
+    const { result, fromCache } = await withReceipts(
+      {
+        task: 'translate-article',
+        provider: 'fallback',
+        model: cfg.model,
+        promptHash: PROMPT_VERSION,
+        configHash: 'v1',
+        inputHash,
+        store,
+        guard,
+      },
+      doLive,
+      parse,
+    );
+    return { translated: result, fromCache };
+  }
+
+  const { value } = await doLive();
+  return { translated: parse(value), fromCache: false };
+}
+
+/** 逐批翻译全部段落；单批失败保留英文原段，预算耗尽立即止损。 */
+export async function translateBlocks(blocks, event, opts = {}) {
+  const batches = batchBlocks(blocks, opts.batchChars ?? BATCH_CHARS, opts.maxPerBatch ?? MAX_BLOCKS_PER_BATCH);
+  const out = [];
+  let translatedBatches = 0;
+  let cachedBatches = 0;
+  let budgetExhausted = false;
+
+  for (const batch of batches) {
+    if (budgetExhausted) {
+      for (const b of batch) out.push({ type: b.type, en: b.text, zh: '' });
+      continue;
+    }
+    // 全中文批次无需调用模型
+    if (batch.every(b => isMostlyChinese(b.text))) {
+      for (const b of batch) out.push({ type: b.type, en: b.text, zh: b.text });
+      translatedBatches++;
+      continue;
+    }
+    try {
+      const { translated, fromCache } = await callTranslateBatch(
+        batch.map(b => b.text),
+        { titleEn: event.originalTitle || event.title },
+        opts,
+      );
+      for (let i = 0; i < batch.length; i++) {
+        out.push({ type: batch[i].type, en: batch[i].text, zh: translated[i] || '' });
+      }
+      translatedBatches++;
+      if (fromCache) cachedBatches++;
+    } catch (e) {
+      if (e?.budgetExhausted) budgetExhausted = true;
+      for (const b of batch) out.push({ type: b.type, en: b.text, zh: '' });
+    }
+  }
+
+  return { blocks: out, translatedBatches, cachedBatches, totalBatches: batches.length, budgetExhausted };
+}
+
+/** 选出需要生成双语页的英文事件（热点榜 5 + 科研前 3 + 精选 12，去重）。 */
+export function selectArticleTargets(featured, daily) {
+  const items = daily?.items || [];
+  const byId = new Map(items.map(it => [it.id, it]));
+  const hotIds = (Array.isArray(featured?.hotEventIds) && featured.hotEventIds.length)
+    ? featured.hotEventIds.slice(0, 5)
+    : (featured?.featuredEventIds || []).slice(0, 5);
+  const hotSet = new Set(hotIds);
+  const researchIds = items
+    .filter(it => it.research === true && !hotSet.has(it.id))
+    .sort((a, b) => (b.importance || 0) - (a.importance || 0))
+    .slice(0, 3)
+    .map(it => it.id);
+  const featuredIds = Array.isArray(featured?.featuredEventIds) ? featured.featuredEventIds : [];
+
+  const orderedIds = [...new Set([...hotIds, ...researchIds, ...featuredIds])];
+  return orderedIds
+    .map(id => byId.get(id))
+    .filter(ev => {
+      if (!ev || !ev.url || ev.wechat === true) return false;
+      const orig = ev.originalTitle || ev.title || '';
+      if (isMostlyChinese(orig)) return false;
+      return true;
+    });
+}
+
+async function writeAtomicJson(file, data) {
+  const tmp = `${file}.${crypto.randomUUID()}.tmp`;
+  await fs.mkdir(path.dirname(file), { recursive: true });
+  const text = JSON.stringify(data, null, 2) + '\n';
+  await fs.writeFile(tmp, text, 'utf8');
+  try {
+    await fs.rename(tmp, file);
+  } catch (e) {
+    await fs.writeFile(file, text, 'utf8');
+    await fs.unlink(tmp).catch(() => {});
+  }
+}
+
+/** 滚动清理超过 keepDays 天的双语文章 JSON，防 feeds/articles/ 无限增长。 */
+export async function pruneArticles(articlesDir = DEFAULT_ARTICLES_DIR, keepDays = DEFAULT_KEEP_DAYS, todayStr = new Date().toISOString().slice(0, 10)) {
+  const removed = [];
+  let files;
+  try {
+    files = await fs.readdir(articlesDir);
+  } catch (e) {
+    if (e?.code === 'ENOENT') return removed;
+    throw e;
+  }
+  const todayMs = new Date(`${todayStr}T00:00:00Z`).getTime();
+  for (const f of files) {
+    if (!f.endsWith('.json')) continue;
+    const full = path.join(articlesDir, f);
+    let dateStr = null;
+    try {
+      const doc = JSON.parse(await fs.readFile(full, 'utf8'));
+      if (typeof doc?.date === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(doc.date)) dateStr = doc.date;
+    } catch { /* 损坏文件按 mtime 判 */ }
+    let ageDays;
+    if (dateStr) {
+      ageDays = Math.round((todayMs - new Date(`${dateStr}T00:00:00Z`).getTime()) / 86400e3);
+    } else {
+      const st = await fs.stat(full).catch(() => null);
+      ageDays = st ? Math.round((todayMs - st.mtimeMs) / 86400e3) : 0;
+    }
+    if (Number.isFinite(ageDays) && ageDays >= keepDays) {
+      await fs.unlink(full).catch(() => {});
+      removed.push(f);
+    }
+  }
+  return removed;
+}
+
+/**
+ * 为当日热点榜 + 精选英文事件生成静态双语文章页数据（feeds/articles/<id>.json），
+ * 并在 daily.items 对应条目上标记 hasArticle = true。
+ */
+export async function translateSelectedArticles(featured, daily, opts = {}) {
+  const articlesDir = opts.articlesDir || DEFAULT_ARTICLES_DIR;
+  const date = featured?.date || daily?.date || new Date().toISOString().slice(0, 10);
+  const concurrency = opts.concurrency ?? DEFAULT_CONCURRENCY;
+  const keepDays = opts.keepDays ?? DEFAULT_KEEP_DAYS;
+  const targets = selectArticleTargets(featured, daily);
+
+  const stats = {
+    targeted: targets.length,
+    translated: 0,
+    partial: 0,
+    excerptOnly: 0,
+    reused: 0,
+    failed: 0,
+    budgetExhausted: false,
+    pruned: 0,
+  };
+
+  if (!targets.length) return stats;
+  if (!opts.cfg && !fallbackConfigured()) return stats;
+
+  await fs.mkdir(articlesDir, { recursive: true });
+
+  let cursor = 0;
+  const worker = async () => {
+    while (cursor < targets.length) {
+      const ev = targets[cursor++];
+      const outPath = path.join(articlesDir, `${ev.id}.json`);
+
+      // 已有同 URL 的完整双语缓存文件直接复用（跨日重复上榜 0 抓取 0 计费）
+      try {
+        const existing = JSON.parse(await fs.readFile(outPath, 'utf8'));
+        if (existing?.url === ev.url && (existing.status === 'translated' || existing.status === 'partial') && Array.isArray(existing.blocks) && existing.blocks.length) {
+          ev.hasArticle = true;
+          stats.reused++;
+          continue;
+        }
+      } catch { /* 不存在或不可读，继续抓取 */ }
+
+      if (stats.budgetExhausted) continue;
+
+      const fetched = await fetchArticleBlocks(ev.url, opts);
+      let rawBlocks = fetched.blocks;
+      let via = fetched.via;
+      let truncated = fetched.truncated;
+      let isExcerpt = false;
+
+      if (!rawBlocks.length) {
+        const fallbackText = cleanText(ev.summary || '');
+        if (!fallbackText) {
+          stats.failed++;
+          continue;
+        }
+        rawBlocks = [{ type: 'p', text: fallbackText }];
+        via = 'excerpt';
+        isExcerpt = true;
+      }
+
+      const tr = await translateBlocks(rawBlocks, ev, opts);
+      if (tr.budgetExhausted) stats.budgetExhausted = true;
+      if (tr.translatedBatches === 0) {
+        stats.failed++;
+        continue;
+      }
+
+      let status;
+      if (isExcerpt) status = 'excerpt_only';
+      else if (truncated || tr.translatedBatches < tr.totalBatches) status = 'partial';
+      else status = 'translated';
+
+      const doc = {
+        schemaVersion: ARTICLE_SCHEMA_VERSION,
+        id: ev.id,
+        date,
+        generatedAt: new Date().toISOString(),
+        status,
+        via,
+        titleZh: ev.title || '',
+        titleEn: ev.originalTitle || ev.title || '',
+        url: ev.url,
+        source: typeof ev.source === 'string' ? { name: ev.source } : (ev.source || {}),
+        topic: ev.topic || null,
+        publishedAt: ev.publishedAt || null,
+        blocks: tr.blocks,
+      };
+      await writeAtomicJson(outPath, doc);
+      ev.hasArticle = true;
+
+      if (status === 'translated') stats.translated++;
+      else if (status === 'partial') stats.partial++;
+      else stats.excerptOnly++;
+    }
+  };
+
+  await Promise.all(Array.from({ length: Math.min(concurrency, targets.length) }, () => worker()));
+
+  const pruned = await pruneArticles(articlesDir, keepDays, date);
+  stats.pruned = pruned.length;
+  return stats;
+}

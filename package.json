@@ -29,7 +29,9 @@
     "deploy:guard": "wrangler deploy -c wrangler-guard.jsonc"
   },
   "dependencies": {
+    "@mozilla/readability": "^0.6.0",
     "google-news-url-decoder": "^1.2.2",
+    "linkedom": "^0.18.15",
     "rss-parser": "^3.13.0"
   },
   "devDependencies": {

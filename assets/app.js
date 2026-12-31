@@ -369,7 +369,8 @@ function renderTimeline(events, featuredIds, sorter = sortForTimeline) {
 function renderTimelineItem(ev, isFeatured) {
   const srcName = typeof ev.source === 'string' ? ev.source
     : (ev.source && ev.source.name) || '未知来源';
-  const url = ev.url || ev.link || '#';
+  const origUrl = ev.url || ev.link || '#';
+  const href = ev.hasArticle && ev.id ? `article.html?id=${encodeURIComponent(ev.id)}` : origUrl;
   const title = ev.title || ev.translatedTitle || '';
   const t = new Date(ev.publishedAt || ev.pubDate || ev.isoDate || ev.date);
   const time = isNaN(t.getTime()) ? ''
@@ -378,6 +379,7 @@ function renderTimelineItem(ev, isFeatured) {
   const p = getPriority(ev);
   const badges = [];
   if (isFeatured) badges.push('<span class="timeline-selected-badge">精选</span>');
+  if (ev.hasArticle) badges.push('<span class="timeline-bilingual-badge">双语</span>');
   if (ev.wechat) badges.push('<span class="timeline-wechat-badge">公众号</span>');
   if (ev.research) badges.push('<span class="timeline-research-badge">科研</span>');
   if (p.tier === 0) badges.push(`<span class="timeline-priority-badge">${escapeHtml(p.label)}</span>`);
@@ -396,6 +398,8 @@ function renderTimelineItem(ev, isFeatured) {
     ? `<div class="timeline-reason"><span class="timeline-reason-label">推荐理由：</span>${escapeHtml(ev.whyItMatters)}</div>` : '';
   const originalHtml = ev.originalTitle && ev.originalTitle !== title
     ? `<p class="feed-original-title">${escapeHtml(ev.originalTitle)}</p>` : '';
+  const origInline = ev.hasArticle && origUrl !== '#'
+    ? `<a class="timeline-orig-inline" href="${escapeHtml(origUrl)}" target="_blank" rel="noopener">原文 ↗</a>` : '';
 
   return `
     <div class="timeline-item">
@@ -406,7 +410,7 @@ function renderTimelineItem(ev, isFeatured) {
           <div class="timeline-head-left">${topicBadge}<span class="timeline-source">${escapeHtml(srcName)}</span>${badges.join('')}</div>
           <div class="timeline-head-right"><span class="timeline-score ${scoreCls}" title="推荐分">${score}</span></div>
         </div>
-        <h3 class="timeline-title"><a href="${escapeHtml(url)}" target="_blank" rel="noopener">${escapeHtml(title)}</a></h3>
+        <h3 class="timeline-title"><a href="${escapeHtml(href)}" target="_blank" rel="noopener">${escapeHtml(title)}</a>${origInline}</h3>
         ${originalHtml}
         ${summaryHtml}
         ${dupHtml}
@@ -420,12 +424,17 @@ function renderHotList() {
   const ids = (state.featured && state.featured.hotEventIds) || [];
   const top = ids.map(id => state.eventMap.get(id)).filter(Boolean);
   if (!top.length) return '';
-  return top.map((ev, i) => `
+  return top.map((ev, i) => {
+    const href = ev.hasArticle && ev.id
+      ? `article.html?id=${encodeURIComponent(ev.id)}`
+      : (ev.url || ev.link || '#');
+    return `
       <li class="hot-card-item">
         <span class="hot-rank">${i + 1}</span>
-        <a class="hot-title" href="${escapeHtml(ev.url || ev.link || '#')}" target="_blank" rel="noopener">${escapeHtml(ev.title || ev.translatedTitle || '')}</a>
+        <a class="hot-title" href="${escapeHtml(href)}" target="_blank" rel="noopener">${escapeHtml(ev.title || ev.translatedTitle || '')}</a>
         <span class="hot-score">${formatScore(ev.importance)}</span>
-      </li>`).join('');
+      </li>`;
+  }).join('');
 }
 
 /* ===== 今日观察（阶段 D：featured.observationDetails 结构化渲染，回退旧 observations 字符串） ===== */

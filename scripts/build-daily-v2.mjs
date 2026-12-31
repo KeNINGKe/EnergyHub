@@ -22,6 +22,7 @@ import { loadFilters, classifyItem, keywordHit } from './lib/filter.mjs';
 import { jevConfigured, reviewRejected, shouldRescue, reviewTopics, reviewPairs, needsTopicArbitration, fallbackConfigured } from './lib/jev.mjs';
 import { runShadowScoring } from './lib/selection-score.mjs';
 import { generateObservations, runShadowObservation } from './lib/observe.mjs';
+import { translateSelectedArticles } from './lib/translate-article.mjs';
 import { loadSourceTypes, loadSourceMap, classifySourceType } from './lib/source.mjs';
 import { resolveSourceId, loadSourceAliases, articleId } from './lib/identity.mjs';
 import { extractItem } from './lib/extract.mjs';
@@ -1015,6 +1016,22 @@ async function main() {
 
   // 空结果保护：抓取/过滤全空时保留既有数据，避免用空日报覆盖线上（如全部 RSS 源临时失败）
   ensureNonEmptyBuild(stats, { dryRun });
+
+  // 双语全文翻译（仅正式构建、仅热点榜+精选中的英文文章；失败不阻断日报）
+  if (!dryRun && process.env.ARTICLE_TRANSLATE !== 'off') {
+    try {
+      const trArt = await translateSelectedArticles(featured, daily);
+      if (trArt.targeted > 0) {
+        console.log(
+          `双语译文: 目标 ${trArt.targeted} 篇 → 全文 ${trArt.translated} / 节选 ${trArt.partial} / 摘要 ${trArt.excerptOnly} / 复用 ${trArt.reused} / 失败 ${trArt.failed}` +
+          (trArt.budgetExhausted ? '（触发预算止损）' : '') +
+          (trArt.pruned ? `（清理过期 ${trArt.pruned} 篇）` : '')
+        );
+      }
+    } catch (e) {
+      console.warn(`双语译文生成异常（已降级直链原文）：${e?.message || e}`);
+    }
+  }
 
   // 校验
   const v1 = await validateDailyV2(daily, enums);

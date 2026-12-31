@@ -44,7 +44,7 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import crypto from 'node:crypto';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import { canonicalJson, sha256String } from './digest.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -114,8 +114,10 @@ async function writeAtomic(file, text) {
   }
 }
 
-function monthOf(iso, offsetMonths = 0) {
+export function monthOf(iso, offsetMonths = 0) {
   const d = new Date(iso);
+  // 先归 1 号再偏移月份：避免 3/5/7/10/12 月 31 号减 1 个月因上月天数不足回卷到当月
+  d.setUTCDate(1);
   d.setUTCMonth(d.getUTCMonth() + offsetMonths);
   return `${d.getUTCFullYear()}${String(d.getUTCMonth() + 1).padStart(2, '0')}`;
 }
@@ -408,7 +410,7 @@ export function _resetReceiptsSingleton() {
 }
 
 // CLI 自检：node scripts/lib/ai-receipts.mjs [state-dir]
-if (process.argv[1] && import.meta.url === `file://${process.argv[1].replace(/\\/g, '/')}`) {
+if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href) {
   const dir = process.argv[2] || DEFAULT_STATE_DIR;
   const ledger = createUsageLedger(dir);
   const store = createReceiptStore(dir);

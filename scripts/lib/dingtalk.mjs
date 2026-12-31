@@ -119,10 +119,14 @@ export function buildHotMessage(featured, daily, opts = {}) {
     .slice(0, 3);
 
   // 2026-10-26 群推送不再渲染今日观察（观察仍产出并在网站端展示）
+  const baseSite = siteUrl ? siteUrl.replace(/\/+$/, '') : '';
   const headerLines = [`## EnergyHub 热点（${date}）`, '', '**热点榜**'];
   const entryLines = [...hot, ...research].map((it, i) => {
     const src = it.source?.name ? `｜${it.source.name}` : '';
-    return `${i + 1}. [${it.title}](${it.url})${src}`;
+    const href = (it.hasArticle && baseSite && it.id)
+      ? `${baseSite}/article.html?id=${encodeURIComponent(it.id)}`
+      : it.url;
+    return `${i + 1}. [${it.title}](${href})${src}`;
   });
   const tailLines = siteUrl ? ['', `[查看完整日报 →](${siteUrl})`] : [];
 

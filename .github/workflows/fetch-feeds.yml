@@ -120,6 +120,12 @@ jobs:
         # 保留 30 天滚动清理（单日 gzip 后约 60~120KB）；先清理再 add。
         run: node scripts/prune-raw-snapshots.mjs --keep=30
 
+      - name: Prune AI state
+        # 回执按月保留 3 个月，影子报告保留 30 天，防止 ai-state artifact 无限膨胀。
+        if: always()
+        continue-on-error: true
+        run: node scripts/prune-ai-state.mjs --keep-months=3 --keep-shadow-days=30
+
       # AI 回执状态上传（阶段 C-02）：always() 保证构建失败也尽力保住已发生的
       # 调用回执与账本（进程被强杀前的最后一次响应不保证落地——方案 §6 已声明
       # 不承诺严格只计费一次）。artifact 只保留 30 天 bounding storage。
