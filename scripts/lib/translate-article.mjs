@@ -559,10 +559,10 @@ export async function translateSelectedArticles(featured, daily, opts = {}) {
       const ev = targets[cursor++];
       const outPath = path.join(articlesDir, `${ev.id}.json`);
 
-      // 已有同 URL 的完整双语缓存文件直接复用（跨日重复上榜 0 抓取 0 计费）
+      // 已有同 URL 且同提示词版本的完整双语缓存文件直接复用（跨日重复上榜 0 抓取 0 计费；改提示词后自动重译）
       try {
         const existing = JSON.parse(await fs.readFile(outPath, 'utf8'));
-        if (existing?.url === ev.url && (existing.status === 'translated' || existing.status === 'partial') && Array.isArray(existing.blocks) && existing.blocks.length) {
+        if (existing?.url === ev.url && existing?.promptVersion === PROMPT_VERSION && (existing.status === 'translated' || existing.status === 'partial') && Array.isArray(existing.blocks) && existing.blocks.length) {
           if (existing.titleZh && isMostlyChinese(existing.titleZh)) {
             if (!ev.originalTitle) ev.originalTitle = ev.title;
             ev.title = existing.titleZh;
@@ -625,6 +625,7 @@ export async function translateSelectedArticles(featured, daily, opts = {}) {
 
       const doc = {
         schemaVersion: ARTICLE_SCHEMA_VERSION,
+        promptVersion: PROMPT_VERSION,
         id: ev.id,
         date,
         generatedAt: new Date().toISOString(),
