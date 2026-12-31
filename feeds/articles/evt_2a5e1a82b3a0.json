@@ -1,0 +1,192 @@
+{
+  "schemaVersion": 1,
+  "promptVersion": "941e787d8ae2-v2",
+  "id": "evt_2a5e1a82b3a0",
+  "date": "2027-01-01",
+  "generatedAt": "2026-12-31T20:43:30.094Z",
+  "status": "translated",
+  "via": "readability",
+  "titleZh": "入门级 GTX 1650 通过 USB 工具解锁，核心数量达到 RTX 2070 完整规格",
+  "titleEn": " Budget GTX 1650 unlocked to full RTX 2070 core count via USB tool ",
+  "url": "https://www.tomshardware.com/pc-components/gpus/gtx-1650-owner-unlocks-full-rtx-2070-core-count-from-salvaged-tu106-silicon-on-budget-card-software-tool-takes-card-from-896-to-2-304-cuda-cores-and-wakes-up-dormant-tensor-cores",
+  "source": {
+    "name": "Tom's Hardware",
+    "type": "media",
+    "isPrimary": false,
+    "id": "tomshardware.com"
+  },
+  "topic": "chips-compute",
+  "publishedAt": "2026-12-31T13:00:00.000Z",
+  "blocks": [
+    {
+      "type": "p",
+      "en": "A GeForce GTX 1650 owner, GitHub user ZuzeTt, has successfully used the free nv-uefi-unlocker tool to power on every CUDA core inside the Turing graphics card. This user's specific revision of the GeForce GTX 1650 employs the TU106 chip, the same one that powers the GeForce RTX 2070, and so after the unlock, the CUDA core count of the card rose from 896 to 2,304 to increase gaming performance in Cyberpunk 2077 up to 3.5X with DLSS and 1.4X without. The unlock also woke up the chip's dormant Tensor Cores., resulting in a 57X uplift in Tensor core performance.",
+      "zh": "一位 GeForce GTX 1650 用户、GitHub 用户 ZuzeTt 成功借助免费的 nv-uefi-unlocker 工具，激活了这款图灵架构显卡内部的全部 CUDA 核心。该用户手中这一版本的 GeForce GTX 1650 采用 TU106 芯片，与 GeForce RTX 2070 所用芯片相同。解锁后，显卡的 CUDA 核心数量从 896 个增至 2,304 个，在《赛博朋克 2077》中，开启 DLSS 时游戏性能最高提升 3.5 倍，未开启时提升 1.4 倍。这次解锁还唤醒了芯片中休眠的 Tensor Core，使 Tensor Core 性能提升 57 倍。"
+    },
+    {
+      "type": "p",
+      "en": "The intrepid hardware hacker tested the unlocked GeForce GTX 1650 TU106 in Cyberpunk 2077 at 1080p (1920x1080). Without DLSS or ray tracing, the graphics card's average frame rates increased by a whopping 39% after the unlock. The gains were even more substantial with DLSS's second-generation transformer model, which taxes the graphics card's Tensor cores. Performance jumped to 3.54X that of the stock graphics card. Ray tracing performance also saw an improvement by 1.8X to 2.7X, but the unlocked GeForce GTX 1650 still only averaged around 32 FPS.",
+      "zh": "这位大胆的硬件玩家在 1080p（1920x1080）分辨率下用《赛博朋克 2077》测试了解锁后的 GeForce GTX 1650 TU106。在不开启 DLSS 和光追的情况下，解锁后显卡的平均帧率大幅提升了 39%。使用 DLSS 第二代 transformer 模型时收益更为可观，该模型会重度占用显卡的 Tensor Core，此时性能跃升至原装显卡的 3.54 倍。光追性能也提升了 1.8 至 2.7 倍，但解锁后的 GeForce GTX 1650 平均帧率仍只有 32 FPS 左右。"
+    },
+    {
+      "type": "p",
+      "en": "The GeForce GTX 1650 TU106’s peak Tensor Core performance improved from just 0.79 TFLOPS to around 45 TFLOPS in a synthetic test, a 57X increase. AI math using Nvidia’s own math library produced a noticeable increase from 0.41 TFLOPS to 16.33 TFLOPS, a 40X improvement. FP32 compute performance also roughly doubled from 3.24 TFLOPS to between 5.94 and 6.66 TFLOPS.",
+      "zh": "在合成测试中，GeForce GTX 1650 TU106 的 Tensor Core 峰值性能从仅 0.79 TFLOPS 提升到 45 TFLOPS 左右，增幅达 57 倍。使用 Nvidia 自家数学库进行 AI 运算，性能从 0.41 TFLOPS 显著提升至 16.33 TFLOPS，提高了 40 倍。FP32 计算性能也大致翻倍，从 3.24 TFLOPS 升至 5.94 至 6.66 TFLOPS 之间。"
+    },
+    {
+      "type": "p",
+      "en": "But those impressive synthetic results do not necessarily translate to real workloads. A 32-bit test with the Nvidia math library only yielded a 32% performance increase. Meanwhile, a ray-traced Blender render finished 14% faster. The owner tested the graphics card in Linux, and it passed a short stress test, running at around 52 degrees Celsius. Longer-term stability remains untested.",
+      "zh": "不过，这些亮眼的合成测试成绩未必能转化为实际工作负载中的表现。使用 Nvidia 数学库的一项 32 位测试仅带来 32% 的性能提升；一次 Blender 光追渲染则快了 14%。显卡所有者在 Linux 环境下进行了测试，显卡通过了短时压力测试，运行温度约为 52 摄氏度。长期稳定性尚未经过检验。"
+    },
+    {
+      "type": "h2",
+      "en": "Unlocked GeForce GTX 1650 Benchmarks",
+      "zh": "解锁版 GeForce GTX 1650 基准测试"
+    },
+    {
+      "type": "p",
+      "en": "Stock Avg (Min–Max)",
+      "zh": "原装版平均（最低–最高）"
+    },
+    {
+      "type": "p",
+      "en": "Unlocked Avg (Min–Max)",
+      "zh": "解锁版平均（最低–最高）"
+    },
+    {
+      "type": "p",
+      "en": "DLSS off, RT off",
+      "zh": "DLSS 关闭，RT 关闭"
+    },
+    {
+      "type": "p",
+      "en": "DLSS Balanced + CNN, RT off",
+      "zh": "DLSS Balanced + CNN，RT 关闭"
+    },
+    {
+      "type": "p",
+      "en": "DLSS Balanced + CNN, RT Medium",
+      "zh": "DLSS Balanced + CNN，RT 中等"
+    },
+    {
+      "type": "p",
+      "en": "DLSS Balanced + Transformer2, RT off",
+      "zh": "DLSS Balanced + Transformer2，RT 关闭"
+    },
+    {
+      "type": "p",
+      "en": "DLSS Balanced + Transformer2, RT Medium",
+      "zh": "DLSS Balanced + Transformer2，RT 中等"
+    },
+    {
+      "type": "p",
+      "en": "Even though this unlocked card now has the same number of CUDA cores as a GeForce RTX 2070, the rest of the graphics card is still a GeForce GTX 1650. It is still limited by its 4GB of onboard memory, and as ZuzeTt noted, ray tracing constantly filled the graphics card's 4GB of memory. At the end of the day, the unlocked GeForce GTX 1650 TU106 still has less than half the memory bandwidth of a GeForce RTX 2070, as well as a strict 90W power limit compared to the GeForce RTX 2070’s 175W.",
+      "zh": "尽管这块解锁后的显卡如今拥有的 CUDA 核心数量与 GeForce RTX 2070 相同，但显卡的其余部分依然是 GeForce GTX 1650。它仍然受 4GB 板载显存的限制，而且正如 ZuzeTt 所指出的，开启光追时显存占用会持续占满这 4GB。归根结底，解锁版 GeForce GTX 1650 TU106 的显存带宽仍不到 GeForce RTX 2070 的一半，功耗也被严格限制在 90W，而 GeForce RTX 2070 为 175W。"
+    },
+    {
+      "type": "p",
+      "en": "The GeForce GTX 1650 launched in 2019 with the TU117 silicon, but Nvidia eventually released later revisions that use larger chips that did not pass muster for use in higher-end products. In 2020, the chipmaker started using the bigger TU116 and TU106 dies in the GeForce GTX 1650, and ZuzeTt’s MSI graphics card comes with that TU106 silicon.",
+      "zh": "GeForce GTX 1650 于 2019 年发布时采用 TU117 芯片，但 Nvidia 后来推出的修订版改用了更大的芯片，这些芯片未能达到更高端产品的选用标准。2020 年，这家芯片厂商开始在 GeForce GTX 1650 中使用更大的 TU116 和 TU106 核心，ZuzeTt 的 MSI 显卡搭载的正是 TU106 芯片。"
+    },
+    {
+      "type": "p",
+      "en": "The TU106 die includes 36 Streaming Multiprocessors (SMs), which are enabled completely on the GeForce RTX 2070. The GeForce GTX 1650 TU106 leaves the factory with only 14 of them enabled. It seems that the remaining 22 SMs were not critically defective, as the unlock restored the full TU106 silicon.",
+      "zh": "TU106 核心包含 36 个流式多处理器（SM），在 GeForce RTX 2070 上全部启用。而 GeForce GTX 1650 TU106 出厂时仅启用了其中 14 个。其余 22 个 SM 看来并没有严重缺陷，因为解锁让整颗 TU106 芯片恢复了完整。"
+    },
+    {
+      "type": "p",
+      "en": "Stock (locked)",
+      "zh": "原装（锁定）"
+    },
+    {
+      "type": "p",
+      "en": "Unlocked (rc7, gpc+tpc all-off)",
+      "zh": "解锁（rc7，gpc+tpc 全部关闭）"
+    },
+    {
+      "type": "p",
+      "en": "MMA m16n8k8 f32 accumulate",
+      "zh": "MMA m16n8k8 f32 累加"
+    },
+    {
+      "type": "p",
+      "en": "44.75–45.41 TFLOPS",
+      "zh": "44.75–45.41 TFLOPS"
+    },
+    {
+      "type": "p",
+      "en": "MMA m16n8k8 f16 accumulate",
+      "zh": "MMA m16n8k8 f16 累加"
+    },
+    {
+      "type": "p",
+      "en": "47.61–48.25 TFLOPS",
+      "zh": "47.61–48.25 TFLOPS"
+    },
+    {
+      "type": "p",
+      "en": "cuBLAS FP16×FP16→FP32, N=4096",
+      "zh": "cuBLAS FP16×FP16→FP32, N=4096"
+    },
+    {
+      "type": "p",
+      "en": "16.33 TFLOPS",
+      "zh": "16.33 TFLOPS"
+    },
+    {
+      "type": "p",
+      "en": "cuBLAS FP32 SIMT, N=4096",
+      "zh": "cuBLAS FP32 SIMT, N=4096"
+    },
+    {
+      "type": "p",
+      "en": "FP32 FFMA control (raw)",
+      "zh": "FP32 FFMA 对照（原始值）"
+    },
+    {
+      "type": "p",
+      "en": "5.94–6.66 TFLOPS",
+      "zh": "5.94–6.66 TFLOPS"
+    },
+    {
+      "type": "p",
+      "en": "Soak: 30× cuBLAS 8192³",
+      "zh": "烤机：30× cuBLAS 8192³"
+    },
+    {
+      "type": "p",
+      "en": "FP16 12.61 / FP32 4.66 TFLOPS, 88–92 W (90 W cap), ~52 °C",
+      "zh": "FP16 12.61 / FP32 4.66 TFLOPS，88–92 W（90 W 上限），约 52 °C"
+    },
+    {
+      "type": "p",
+      "en": "The nv-uefi-unlocker tool operates off a USB drive before the operating system loads. It exploits a flaw in Nvidia’s firmware to turn on the inactive SMs. By design, it only enables SMs that exist and work and avoids defective blocks. A test version of the tool released recently added the feature to wake up an entire cluster on Turing-based graphics cards. In the case of the TU106, the 36 SMs are grouped into three clusters of 12 SMs. On ZuzeTt’s graphics card, one entire cluster was off, in addition to 10 more SMs across the other two clusters.",
+      "zh": "nv-uefi-unlocker 工具在操作系统加载之前从 U 盘运行。它利用 Nvidia 固件中的一个缺陷来激活被屏蔽的 SM。按照设计，该工具只会启用真实存在且能正常工作的 SM，并避开有缺陷的模块。最近发布的测试版新增了一项功能，可以在 Turing 架构显卡上唤醒整个集群。以 TU106 为例，36 个 SM 被分成三个集群，每个集群 12 个 SM。在 ZuzeTt 的这张显卡上，除了整整一个集群被关闭之外，另外两个集群中还有 10 个 SM 也处于关闭状态。"
+    },
+    {
+      "type": "p",
+      "en": "The good news is nv-uefi-unlocker does not write anything to the graphics card’s vBIOS, so there is no risk of a bad flash. The downside is that the unlock resets with every shutdown, so users have to run the nv-uefi-unlocker at every cold boot, similar to the tool that enables Resizable BAR on Turing.",
+      "zh": "好消息是，nv-uefi-unlocker 不会向显卡的 vBIOS 写入任何内容，因此不存在刷写失败的风险。缺点在于，每次关机都会重置解锁状态，用户每次冷启动都得重新运行 nv-uefi-unlocker，这一点与在 Turing 显卡上启用 Resizable BAR 的那款工具类似。"
+    },
+    {
+      "type": "p",
+      "en": "The results of this unlocking exercise depend on the silicon lottery and the chip version. For instance, a Reddit user's MSI GeForce GTX 1650 D6 Ventus XS OCV1 was reportedly only able to unlock up to 1,536 cores, matching the CUDA core count of a GeForce GTX 1660 Ti.",
+      "zh": "这种解锁操作的结果取决于芯片体质和芯片版本。例如，据报道，一位 Reddit 用户的 MSI GeForce GTX 1650 D6 Ventus XS OCV1 最多只能解锁到 1,536 个核心，与 GeForce GTX 1660 Ti 的 CUDA 核心数量持平。"
+    },
+    {
+      "type": "p",
+      "en": "Meanwhile, another GeForce GTX 1650 TU117 owner unlocked 14% more CUDA cores, bumping the total from 896 to 1,024, the maximum for that silicon. A GeForce GTX 1650 Super owner went from 1,280 to 1,536 CUDA cores, while another user’s attempt proved fruitless because the graphics card’s missing SMs were marked defective.",
+      "zh": "与此同时，另一位 GeForce GTX 1650 TU117 用户多解锁了 14% 的 CUDA 核心，将总数从 896 个提升到 1,024 个，这已是该芯片的上限。一位 GeForce GTX 1650 Super 用户的 CUDA 核心从 1,280 个增加到 1,536 个，而另一位用户的尝试则一无所获，因为其显卡缺失的 SM 被标记为有缺陷。"
+    },
+    {
+      "type": "p",
+      "en": "Users who want to take a shot at a similarly generous unlock need to first identify whether their GeForce GTX 1650 uses the TU106 silicon. Running the GPU-Z utility is the easiest way to find out. The developer claims that waking up an entire cluster should also work on the smaller TU116 silicon, but that has yet to be tested on real hardware.",
+      "zh": "想要尝试同样可观解锁幅度的用户，首先需要确认自己的 GeForce GTX 1650 是否采用 TU106 芯片，运行 GPU-Z 工具是最简单的确认办法。开发者声称，唤醒整个集群的做法应该同样适用于规模更小的 TU116 芯片，但这一点尚未在真实硬件上得到验证。"
+    },
+    {
+      "type": "p",
+      "en": "Regardless, if you are looking to try and squeeze more performance out of your older graphics card during the current AI-driven supply crunch, tools like this could be worth a shot, as long as your expectations are realistic and you are willing to live with the inconvenience of repeating the unlock on every boot.",
+      "zh": "无论如何，如果你想在当前由 AI 带动的供应紧张时期，设法从旧显卡中再榨出一些性能，这类工具可能值得一试——前提是你的预期要现实，而且你愿意接受每次开机都要重复解锁的不便。"
+    }
+  ]
+}

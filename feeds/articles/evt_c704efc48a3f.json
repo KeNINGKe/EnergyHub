@@ -1,0 +1,242 @@
+{
+  "schemaVersion": 1,
+  "promptVersion": "941e787d8ae2-v2",
+  "id": "evt_c704efc48a3f",
+  "date": "2027-01-01",
+  "generatedAt": "2026-12-31T20:43:18.609Z",
+  "status": "partial",
+  "via": "readability",
+  "titleZh": "High-NA EUV解锁可提升芯片频率的曲面芯片互连",
+  "titleEn": " High-NA EUV unlocks curved chip interconnects that improve chip frequencies ",
+  "url": "https://www.tomshardware.com/tech-industry/semiconductors/high-na-euv-unlocks-curved-chip-interconnects-that-improve-chip-frequencies-early-imec-design-study-demonstrates-2-5-percent-frequency-gain-on-1nm-class-process",
+  "source": {
+    "name": "Tom's Hardware",
+    "type": "media",
+    "isPrimary": false,
+    "id": "tomshardware.com"
+  },
+  "topic": "chips-compute",
+  "publishedAt": "2026-12-31T17:00:00.000Z",
+  "blocks": [
+    {
+      "type": "p",
+      "en": "This month, Samsung Electronics, imec, and ASML demonstrated complex curvilinear metal interconnects, or wiring that can bend, instead of running only using straight lines (commonly called Manhattan-style layouts), printed in a single exposure of a High-NA EUV scanner. This curvilinear metal interconnect might also unlock further freedom for chipmakers to innovate on designs, and according to early figures, make chips ever so slightly faster.",
+      "zh": "本月，三星电子、imec与ASML演示了复杂的曲状金属互连——也就是可以弯曲、而非只能走直线的布线（通常称为曼哈顿式布局）——并通过High-NA EUV光刻机的一次曝光完成印制。这种曲状金属互连还可能为芯片厂商在设计创新上释放更大自由度，且根据早期数据，能让芯片速度略有提升。"
+    },
+    {
+      "type": "p",
+      "en": "The Manhattan-style layouts previously allowed chip designers to keep scaling transistor density while using time-proven DUV equipment, without the complexities involved with attempting to develop a curved interconnect, which complicated chip designs. Low-NA EUV tools eliminated multipatterning on various critical layers of 7nm, 6nm, and 5nm-class nodes, but the technique returned on some layers at 3nm and subsequent generations, so chip designs retained predominantly unidirectional layouts at the tightest metal pitches. Now, it looks like curvilinear interconnects may return with the adoption of High-NA EUV lithography.",
+      "zh": "此前，曼哈顿式布局让芯片设计师在使用久经考验的DUV设备的同时持续提升晶体管密度，免去了开发曲面互连所带来的复杂问题——而曲面互连会让芯片设计变得复杂。Low-NA EUV设备在7nm、6nm和5nm级工艺节点的多个关键层上消除了多重图形化工艺，但到3nm及后续世代，部分层又重新引入了这一技术，因此芯片设计在最紧密的金属间距上仍以单向布局为主。如今看来，随着High-NA EUV光刻的采用，曲状互连可能会回归。"
+    },
+    {
+      "type": "p",
+      "en": "An imec design study of an Arm Cortex block with curvilinear M0 interconnects for imec's A10 (1nm-class) technology indicated an approximately 2.5% frequency gain. The researchers also demonstrated a considerable increase in the lithographic process margin for an example curvilinear geometry. Furthermore, the partners demonstrated defect-free 18nm metal pitch ruthenium interconnect test structures with a cumulative metal line length of 1.2 mm per test structure type on multiple dies. However, complex curvilinear layouts seemingly remain susceptible to pattern defects, as noted by semiconductor industry veteran @lithos_graphein.",
+      "zh": "imec针对其A10（1nm级）技术开展的一项设计研究显示，采用曲状M0互连的Arm Cortex模块可获得约2.5%的频率增益。研究人员还演示了某一示例曲状图形在光刻工艺余量上的显著提升。此外，双方演示了18nm金属间距的钌互连测试结构，在多枚裸片上实现了无缺陷，每种测试结构类型的累计金属线长度达1.2 mm。不过，正如半导体行业资深人士@lithos_graphein所指出的，复杂的曲状布局似乎仍易受图形缺陷影响。"
+    },
+    {
+      "type": "h2",
+      "en": "The limitations of multipatterning",
+      "zh": "多重图形化的局限"
+    },
+    {
+      "type": "p",
+      "en": "As semiconductor production technologies evolved and geometric scaling outpaced photolithography advances, chipmakers had to adopt multipatterning techniques to achieve target interconnect densities. While these techniques extended the use of DUV to 7nm-class nodes and conventional EUV lithography with a 0.33 numerical aperture (NA) all the way to sub-2nm-class technology, they also imposed rather severe restrictions on chip designs.",
+      "zh": "随着半导体生产技术的演进，几何微缩的速度超过了光刻技术的进步，芯片厂商不得不采用多重图形化技术来实现目标互连密度。这些技术一方面将DUV的应用延伸至7nm级节点，将数值孔径（NA）为0.33的传统EUV光刻一直推进到sub-2nm级工艺，另一方面也对芯片设计施加了相当严格的限制。"
+    },
+    {
+      "type": "p",
+      "en": "When the pitch of metal lines falls below the resolution of a lithography scanner, chipmakers must use techniques such as:",
+      "zh": "当金属线的间距低于光刻机的分辨能力时，芯片厂商必须采用以下技术："
+    },
+    {
+      "type": "li",
+      "en": "LELE (Litho-Etch-Litho-Etch): adjacent metal tracks are assigned to different masks.",
+      "zh": "LELE（光刻-刻蚀-光刻-刻蚀）：将相邻的金属走线分配到不同的掩模上。"
+    },
+    {
+      "type": "li",
+      "en": "SADP (Self-Aligned Double Patterning): spacer-based pattern formation doubles line density.",
+      "zh": "SADP（自对准双重图形化）：基于隔离墙的图形成形使线密度翻倍。"
+    },
+    {
+      "type": "li",
+      "en": "SAQP (Self-Aligned Quadruple Patterning): additional spacer formation quadruples line density.",
+      "zh": "SAQP（自对准四重图形化）：通过额外的隔离墙成形使线密度翻两番。"
+    },
+    {
+      "type": "p",
+      "en": "Essentially, all these techniques favor regular, parallel metal tracks and impose restrictive design rules. Since bends, branches, and connections between adjacent tracks complicate mask decomposition, overlay control, and ultimately process integration, chip designers had to adopt predominantly unidirectional Manhattan-style layouts for the most aggressively scaled metal layers (i.e., ones that use multipatterning).",
+      "zh": "从本质上说，所有这些技术都偏好规整、平行的金属走线，并施加严格的版图设计规则。由于弯折、分支以及相邻走线之间的连接会使掩模拆分、套刻控制乃至最终工艺集成变得复杂，芯片设计师在微缩最激进的金属层（即采用多重图形化的层）上不得不主要采用单向的曼哈顿式布局。"
+    },
+    {
+      "type": "p",
+      "en": "As a result, to connect two adjacent metal tracks, designers typically have to use a metal track on another layer and two vias, which increases electrical path lengths, consumes valuable routing resources, and complicates interconnect stacks. Another drawback of multipatterning is the so-called pitch walk — systematic variations in the distance between adjacent metal tracks that affect both electrical characteristics and lithographic process margins.",
+      "zh": "其结果是，要连接两条相邻的金属走线，设计师通常需要借助另一层上的一段金属走线和两个通孔，这会延长电通路长度、占用宝贵的布线资源，并使互连堆叠复杂化。多重图形化的另一个缺陷是所谓的间距漂移（pitch walk）——相邻金属走线间距出现系统性变化，既影响电学特性，也影响光刻工艺余量。"
+    },
+    {
+      "type": "h2",
+      "en": "High-NA EUV restores design flexibility",
+      "zh": "High-NA EUV恢复设计灵活性"
+    },
+    {
+      "type": "p",
+      "en": "With a numerical aperture of 0.55, High-NA EUV lithography scanners offer considerably higher optical resolution than their predecessors. They can reintroduce complex two-dimensional interconnect geometries into the most aggressively scaled metal layers without multiple exposures.",
+      "zh": "数值孔径达0.55的High-NA EUV光刻机，其光学分辨率远高于前代设备。它们无需多次曝光，即可将复杂的二维互连几何结构重新引入微缩最激进的金属层。"
+    },
+    {
+      "type": "p",
+      "en": "Imec regards an 18nm pitch of the metal-0 (M0) layer as a prerequisite for its A10 (1nm-class) and subsequent logic process technologies. With a single 0.55 NA EUV exposure, the researchers demonstrated 18nm-pitch layouts that meet 3:2 gear-ratio design targets, with an illustrated 13nm tip-to-tip (T2T) spacing and a 43nm local feature dimension. To put the numbers into context, a single 0.33 NA EUV exposure typically gives a 32-nm pitch with a tip-to-tip space of 25nm – 30nm. The researchers also demonstrated 16nm-pitch line-space patterns with T2T features (although the exact T2T spacing at this pitch was not disclosed), whereas a conventional 0.33 NA EUV scanner could print 2D M1 layouts at a more relaxed 28nm pitch.",
+      "zh": "imec将M0（metal-0）层18nm的间距视为其A10（1nm级）及后续逻辑工艺技术的前提条件。凭借一次0.55 NA的EUV曝光，研究人员演示了满足3:2齿轮比设计目标的18nm间距版图，示例图形的线端到线端（T2T）间距为13nm，局部特征尺寸为43nm。作为参照，一次0.33 NA的EUV曝光通常只能实现32nm间距，T2T间距为25nm–30nm。研究人员还演示了带T2T特征的16nm间距线-隙图形（该间距下的确切T2T数值未披露），而传统0.33 NA的EUV光刻机只能以较为宽松的28nm间距印制二维M1版图。"
+    },
+    {
+      "type": "p",
+      "en": "Samsung, imec, and ASML used a single High-NA EUV exposure with a darkfield photomask, a dry-deposited metal oxide resist (MOR), and dry development to produce nominally 9nm-wide metal lines at an 18nm pitch. The darkfield mask complements the negative-tone metal oxide resist for the formation of extremely narrow metal lines. Dry development mitigates the risk of pattern collapse due to capillary forces, while single-exposure lithography eliminates multipatterning-induced pitch walk.",
+      "zh": "三星、imec与ASML采用单次High-NA EUV曝光，配合暗场光掩模、干法沉积的金属氧化物光刻胶（MOR）和干法显影，在18nm间距下制备出标称9nm宽的金属线。暗场掩模与负性金属氧化物光刻胶相配合，用于形成极窄的金属线。干法显影可降低毛细力导致的图形坍塌风险，而单次曝光光刻则消除了多重图形化引起的间距漂移。"
+    },
+    {
+      "type": "p",
+      "en": "The partners used curvilinear geometries at the design, photomask, and wafer levels to connect multiple metal tracks within the same layer. The approach improves pattern fidelity and enables small minimum metal island dimensions and tight tip-to-tip (T2T) spacings, which are essential for continued standard cell scaling. Separately, the researchers achieved defect-free electrical test results for test devices with 100 µm-long metal lines (1.2 mm in aggregate per module and structure type) with an optimized ruthenium direct metal etch (DME) integration scheme, according to the IEDM presentation. Yet, @lithos_graphein identified two apparent shorts and one open in the image published by the researchers.",
+      "zh": "双方在设计、光掩模和晶圆三个层面采用曲状几何结构，在同一层内连接多条金属走线。这种方法提升了图形保真度，并实现了更小的最小金属岛尺寸和更紧密的线端到线端（T2T）间距，而这些对标准单元的持续微缩至关重要。另外，根据IEDM上的报告，研究人员借助优化的钌直接金属刻蚀（DME）集成方案，在金属线长100 µm的测试器件上获得了无缺陷的电学测试结果（每个模块和结构类型累计1.2 mm）。不过，@lithos_graphein在研究人员公布的图像中发现了两处明显的短路和一处断路。"
+    },
+    {
+      "type": "p",
+      "en": "\"If we had the via layout, we would know if line-end pull back would cause a problem,\" he said in an X post.",
+      "zh": "\"如果我们拿到通孔版图，就能判断线端回缩是否会引发问题，\"他在X上发帖称。"
+    },
+    {
+      "type": "p",
+      "en": "To some degree, chipmakers can overcome limitations of conventional EUV lithography with pattern shaping systems, such as Applied Materials' Centura Sculpta, which can selectively elongate lithographically defined features and reduce T2T spacings. For example, Intel inserted Centura Sculpta into its 20A flow, and that tool is busy producing Panther Lake, Wildcat Lake, Nova Lake, and Clearwater Forest processors using the company's 18A fabrication process. However, while the directional nature of such systems can eliminate some LELE flows, they cannot replicate the pitch multiplication capabilities of SADP or SAQP, and they have limited ability to produce complex 2D geometries when compared to the flexibility of High-NA EUV lithography.",
+      "zh": "在某种程度上，芯片厂商可以借助图形整形系统克服传统EUV光刻的局限，例如应用材料公司的Centura Sculpta，它能选择性地延展光刻定义的特征并缩小T2T间距。例如，英特尔将Centura Sculpta纳入其20A流程，该设备正忙于使用公司18A制造工艺生产Panther Lake、Wildcat Lake、Nova Lake和Clearwater Forest处理器。然而，尽管此类系统的方向性工艺特性可以省去部分LELE流程，但它们无法复制SADP或SAQP的倍增间距能力，与High-NA EUV光刻的灵活性相比，其在生成复杂二维几何结构方面的能力也较为有限。"
+    },
+    {
+      "type": "p",
+      "en": "It should be noted that while conventional EUV processes for metal lines typically rely on brightfield masks and positive-tone chemically amplified resists (CARs), the researchers opted for a less conventional combination of a dark-field mask, a negative-tone metal oxide resist, and dry development. The demonstrated process remains experimental, and whether it will ever be adopted for high-volume chip production remains unclear.",
+      "zh": "需要指出的是，传统EUV金属线工艺通常依赖亮场掩模和正性化学放大光刻胶（CAR），而研究人员选择了一种较为非常规的组合：暗场掩模、负性金属氧化物光刻胶加干法显影。目前所演示的工艺仍处于实验阶段，能否最终用于大规模芯片量产尚不明朗。"
+    },
+    {
+      "type": "h2",
+      "en": "Ruthenium in play",
+      "zh": "钌登场"
+    },
+    {
+      "type": "p",
+      "en": "Another important aspect of the research is the use of ruthenium (Ru) instead of copper (Cu) for interconnects at sub-20nm pitches. While ruthenium has already found its way into commercial process technologies as a constituent of liners for copper interconnects, its use as the principal conductor for local BEOL interconnects remains largely experimental. imec has explored ruthenium as a replacement for copper for over a decade and has also demonstrated its potential as an alternative to tungsten (W) and cobalt (Co) for transistor contacts.",
+      "zh": "这项研究的另一个重要方面，是在sub-20nm间距的互连中以钌（Ru）替代铜（Cu）。虽然鵜作为铜互连衬垫层的组分已进入商用工艺技术，但作为局部BEOL互连的主要导体，其应用在很大程度上仍处于实验阶段。imec探索以钌替代铜已有十余年，并已证明其作为钨（W）和钴（Co）替代材料用于晶体管接触的潜力。"
+    },
+    {
+      "type": "p",
+      "en": "\"As we move toward the future nodes, alongside the implementation of the High-NA, we also expect a transition from copper damascene toward a direct metal [etch] below [a] metal pitch of 20nm,\" Dastidar said. \"Now with continued scaling, liners and barriers consume an increasing fraction of the copper conductor area, while filling narrow and high aspect ratio trenches becomes more difficult.",
+      "zh": ""
+    },
+    {
+      "type": "p",
+      "en": "As interconnect dimensions shrink, barriers and liners occupy an increasingly large proportion of the cross-section of copper interconnects. In contrast, narrow trenches with high aspect ratios become increasingly difficult to fill. Much like selective tungsten deposition for transistor contacts, which enabled chipmakers to eliminate liner and barrier layers, the transition from copper damascene to ruthenium direct metal etch (DME) aims to maximize the effective conductor cross-section and reduce electrical resistance.",
+      "zh": ""
+    },
+    {
+      "type": "p",
+      "en": "\"Now DME changes this by using a subtractive approach to pattern ruthenium and enabling taller conductors, higher aspect ratios, and better utilization of available metal volume,\" Dastidar explained. \"As shown in this particular plot, at an aspect ratio of two, ruthenium starts to outperform copper below approximately 12nm critical dimensions (CD).\"",
+      "zh": ""
+    },
+    {
+      "type": "p",
+      "en": "According to imec, at a 2:1 aspect ratio, ruthenium offers lower line resistance than copper at critical dimensions below approximately 12nm. Furthermore, DME enables taller ruthenium conductors and more efficient use of available metal volume, whereas air gaps could further reduce interconnect capacitance.",
+      "zh": ""
+    },
+    {
+      "type": "p",
+      "en": "\"Together with its favorable nanoscale resistance scaling and compatibility with approaches such as air gap inclusion, this ruthenium is becoming more attractive for future interconnects, explained Dastidar. \"[…] At these dimensions, conductor geometry and integration become as important as the intrinsic resistivity of the metal itself.\"",
+      "zh": ""
+    },
+    {
+      "type": "p",
+      "en": "For the 18nm-pitch demonstration, the researchers sandwiched a ruthenium layer between titanium nitride (TiN) adhesion layers, then applied a silicon nitride hard mask, amorphous carbon, a resist underlayer, and a dry-deposited resist. After exposure and dry development, the pattern was transferred through the stack into ruthenium, and the hard mask was removed for electrical tests. Transmission electron microscopy (TEM) confirmed successful pattern transfer into Ru after the complete DME flow.",
+      "zh": ""
+    },
+    {
+      "type": "p",
+      "en": "\"The ruthenium layer is shown up here in dark purple and is sandwiched between titanium nitride [adhesion] layers,\" Dastidar explained during the presentation. \"Above this, we have the silicon nitride hard mask, amorphous carbon, the underlayer, and finally the dry resist, which is dry deposited and dry developed as well.\"",
+      "zh": ""
+    },
+    {
+      "type": "p",
+      "en": "Meanwhile, the optimized DME process relies on a multilayer mask stack to ensure accurate transfer of lithographically defined features into the ruthenium layer.",
+      "zh": ""
+    },
+    {
+      "type": "p",
+      "en": "\"Following the lithography, the pattern is transferred sequentially through the underlayer to amorphous carbon into the silicon nitride hard mask and finally into the ruthenium,\" he said. \"The remaining hard mask is then removed to enable electrical characterization. […] The TEM image here confirms successful pattern transfer into the ruthenium layer, demonstrating well-defined ruthenium lines after the complete DME sequence.\"",
+      "zh": ""
+    },
+    {
+      "type": "h2",
+      "en": "From design flexibility to performance gains",
+      "zh": ""
+    },
+    {
+      "type": "p",
+      "en": "For its design-technology co-optimization (DTCO) study, presented at IEDM 2026, imec used an A10 five-track (5T) mini-library with 24 standard cells, 13 of which were optimized with curvilinear M0 layouts. For certain relatively simple cells, the new layouts eliminated one M1 line and two V0 vias entirely, whereas for more complex cells, such as flip-flops, they reduced the number of metal lines and vias across multiple layers. To evaluate gains at the block level, imec used Cadence EDA tools to implement an Arm Cortex M0 logic block with approximately 11,000 standard cells. Both the conventional and curvilinear implementations had a target frequency of 2.8 GHz and 85% utilization.",
+      "zh": ""
+    },
+    {
+      "type": "p",
+      "en": "Perhaps the most interesting aspect of the research is how a change to the layout of just one metal layer affects virtually the entire interconnect stack. According to imec's DTCO study, curvilinear metal-0 (M0) layouts at an 18 nm pitch free up 11% more M1 resources for intercell connections, reduce metal usage across multiple upper interconnect layers by 9%, and reduce the number of vias across V2–V12 by 13%.",
+      "zh": ""
+    },
+    {
+      "type": "p",
+      "en": "In addition to the improvements across individual metal and via layers, the curvilinear implementation had 4% more nets with complete routes by M2, a 3.5% reduction in total wire length, and an approximately 4% reduction in total via count. As a result, both extracted resistance and capacitance declined by around 3%, which enabled an approximately 2.5% increase in average achievable frequency at the selected operating point. It should be noted that these figures come from a design study rather than measurements of an actual chip.",
+      "zh": ""
+    },
+    {
+      "type": "p",
+      "en": "Shorter electrical paths and fewer vias can reduce resistance-capacitance (RC) delays and therefore improve chip performance and power efficiency. Meanwhile, less restrictive M0 design rules could enable smaller standard cells and ease congestion at the block level, which could ultimately increase effective logic density without additional transistor-level innovations. Further optimization of M0 and M1 geometries could eventually pave the way for three-track (3T) standard cells, though imec has yet to quantify the actual benefits of such designs.",
+      "zh": ""
+    },
+    {
+      "type": "p",
+      "en": "From a chipmaker's perspective, fewer vias mean fewer potential sources of manufacturing defects, whereas elimination of pitch walk improves interconnect uniformity. Also, more efficient utilization of metal resources could eventually enable simpler back-end-of-line (BEOL) interconnect stacks.",
+      "zh": ""
+    },
+    {
+      "type": "p",
+      "en": "In addition to their advantages for chip design, curvilinear interconnects can be easier to print than their rectilinear counterparts. In one example, the use of a curvilinear rather than rectilinear layout increased tip-to-side (T2S) spacing from 11nm to 23nm as well as depth of focus (DOF) from approximately 20nm to 70nm without an increase in metal pitch. Increases in T2S spacing and DOF enable better isolation, improved pattern fidelity, lower parasitic capacitance, and a wider lithographic process window, which can potentially affect yield.",
+      "zh": ""
+    },
+    {
+      "type": "h2",
+      "en": "Stochastic defects and pattern fidelity remain challenges",
+      "zh": ""
+    },
+    {
+      "type": "p",
+      "en": "Of course, neither High-NA EUV lithography nor metal oxide resists eliminate stochastic effects associated with EUV photon statistics and photoresist chemistry. While optimized curvilinear geometries can relax certain local spacing requirements and widen the process window for certain cases, complex 2D metal layouts with narrow connections and tight spacings are still particularly susceptible to stochastic line breaks and shorts, especially as interconnect dimensions shrink with every new node.",
+      "zh": ""
+    },
+    {
+      "type": "p",
+      "en": "In fact, lithography specialist @lithos_graphein identified two apparent shorts and one open in the scanning electron microscope (SEM) image published by imec. Another observer reported line-end pullback of up to 5nm – 7nm, which is quite substantial for 9 nm-wide metal lines and could compromise metal-to-via connections, depending on via placement. Whether these defects result from stochastic effects, insufficient optical proximity correction (OPC), or other process limitations remains unclear.",
+      "zh": ""
+    },
+    {
+      "type": "p",
+      "en": "Imec's researchers observed both opens and shorts in their ruthenium line test structures at different exposure doses, which is hardly surprising at this stage. With the combination of mask and photoresist that the researchers used, higher exposure doses resulted in wider metal lines. When the lines were too narrow, there were numerous breaks, while when they were too wide, there were numerous bridges between adjacent lines. Only within a certain range of critical dimensions (CDs) were the structures electrically functional.",
+      "zh": ""
+    },
+    {
+      "type": "p",
+      "en": "\"For our choice of resist and mask set, the line CD increases as the exposure dose increases,\" Dastidar said. […] If we look at these images at the top, we see almost all the broken lines, whereas at the bottom we have a lot of bridges present. Therefore, we can conclude that a CD-defined electrical window exists, which translates from breaks to functional, to bridges, and thereby points out the electrical failure modes.\"",
+      "zh": "“就我们选用的光刻胶与掩模组而言，线条CD会随曝光剂量的增加而增大，”Dastidar表示。[…] 如果观察上方的图像，几乎看到的都是断线，而下方则出现大量桥连。因此我们可以得出结论：存在一个由CD界定的电学窗口，线条状态从断线到功能正常、再到桥连依次转变，从而指明了电学失效模式。"
+    },
+    {
+      "type": "p",
+      "en": "To assess electrical yields, imec used test modules with 12 meander structures and 12 interdigitated fork-fork structures, each with a metal line length of 100 µm. The researchers measured resistance in the former to detect line breaks and leakage current in the latter to detect shorts. On multiple dies, all 24 test structures passed electrical tests (100% combined yield) with an aggregate metal line length of 1.2 mm per structure type. However, yields varied across the wafer, so there is clearly room for further optimization. Also, a 100% yield of test structures on several dies is obviously not the same as a 100% wafer-wide yield, let alone a 100% yield of complex curvilinear interconnects.",
+      "zh": "为评估电学良率，imec使用了包含12个蛇形结构和12个叉指型叉-叉结构的测试模块，每个结构的金属线长度均为100 µm。研究人员测量前者的电阻以检测断线，测量后者的漏电流以检测短路。在多枚管芯上，全部24个测试结构均通过电学测试（合计良率100%），每类结构的金属线累计长度达1.2 mm。不过，晶圆不同区域的良率存在差异，显然仍有进一步优化的空间。此外，几枚管芯上测试结构达到100%的良率，显然不等于整片晶圆100%的良率，更不用说复杂曲线互连实现100%的良率了。"
+    },
+    {
+      "type": "p",
+      "en": "While the researchers demonstrated electrically functional 18nm-pitch ruthenium interconnect test structures after the complete DME process, actual electrical yields of complex curvilinear layouts, stochastic defect densities, and exposure doses required to achieve commercially viable yields are yet to be achieved. Therefore, it remains to be seen whether chipmakers will be able to reap the benefits of curvilinear interconnects at acceptable production costs over time.",
+      "zh": "尽管研究人员在完成整套DME工艺流程后，已展示出具备电学功能的18nm间距钌互连测试结构，但复杂曲线版图的实际电学良率、随机缺陷密度，以及达到商业可行良率所需的曝光剂量，目前均尚未实现。因此，芯片制造商最终能否以可接受的生产成本收获曲线互连带来的收益，仍有待观察。"
+    }
+  ]
+}
