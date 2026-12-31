@@ -137,7 +137,7 @@ test('translateSelectedArticles: 端到端抓取→翻译→写盘→复用缓�
     if (u.includes('/chat/completions')) {
       llmCalls++;
       const body = JSON.parse(init.body);
-      const m = body.messages[0].content.match(/\{"segments":(\[[\s\S]*\])\}/);
+      const m = body.messages[0].content.match(/\{"segments":(\[[\s\S]*?\])\}/);
       const segs = JSON.parse(m[1]);
       return {
         ok: true,
@@ -180,13 +180,84 @@ test('translateSelectedArticles: 端到端抓取→翻译→写盘→复用缓�
   const docFull = JSON.parse(await fs.readFile(path.join(articlesDir, 'evt_full.json'), 'utf8'));
   assert.equal(docFull.status, 'translated');
   assert.equal(docFull.blocks.length, 2);
-  assert.equal(docFull.blocks[0].zh, '中文译文段落1');
+  assert.equal(docFull.titleZh, '中文译文段落1');
+  assert.equal(daily.items[0].title, '中文译文段落1');
+  assert.equal(docFull.blocks[0].zh, '中文译文段落2');
   assert.match(docFull.blocks[0].en, /UL-certified/);
 
   const docPaywall = JSON.parse(await fs.readFile(path.join(articlesDir, 'evt_paywall.json'), 'utf8'));
   assert.equal(docPaywall.status, 'excerpt_only');
   assert.equal(docPaywall.blocks.length, 1);
-  assert.equal(docPaywall.blocks[0].zh, '中文译文段落1');
+  assert.equal(docPaywall.titleZh, '中文译文段落1');
+  assert.equal(docPaywall.blocks[0].zh, '中文译文段落2');
+
+  // MyMemory 漏翻标题（ev.title 仍是英文）时，顺带用同一批 LLM 补翻并回填 ev.title
+  const dailyMissedTitle = {
+    date: '2026-12-31',
+    items: [{
+      id: 'evt_en_title',
+      title: 'NRG Energy to build $3.2 billion Texas plant for AI data center',
+      originalTitle: 'NRG Energy to build $3.2 billion Texas plant for AI data center',
+      url: 'https://news.example.com/eaton',
+      summary: 'NRG Energy will invest $3.2 billion.',
+      source: { name: 'DC Power Infra' },
+      importance: 92,
+    }],
+  };
+  await translateSelectedArticles(
+    { date: '2026-12-31', hotEventIds: ['evt_en_title'], featuredEventIds: ['evt_en_title'] },
+    dailyMissedTitle,
+    { articlesDir, cfg, fetchImpl, store, guard, useReceipts: true, useJinaFallback: false },
+  );
+  assert.equal(dailyMissedTitle.items[0].title, '中文译文段落1');
+  const docTitleFix = JSON.parse(await fs.readFile(path.join(articlesDir, 'evt_en_title.json'), 'utf8'));
+  assert.equal(docTitleFix.titleZh, '中文译文段落1');
+  assert.equal(docTitleFix.blocks.length, 2);
+
+  // 保守重试：首轮返回段落数不匹配时，用保守提示词重试一次并成功
+  let retryCount = 0;
+  const retryFetch = async (url, init) => {
+    const u = String(url);
+    if (u.includes('/chat/completions')) {
+      retryCount++;
+      const body = JSON.parse(init.body);
+      const m = body.messages[0].content.match(/\{"segments":(\[[\s\S]*?\])\}/);
+      const segs = JSON.parse(m[1]);
+      if (retryCount === 1) {
+        return {
+          ok: true,
+          status: 200,
+          json: async () => ({ choices: [{ message: { content: '{"t": ["条数少了"]}' } }] }),
+        };
+      }
+      assert.match(body.messages[0].content, /重要修正/);
+      return {
+        ok: true,
+        status: 200,
+        json: async () => ({ choices: [{ message: { content: JSON.stringify({ t: segs.map((_, i) => `重试译文${i + 1}`) }) } }] }),
+      };
+    }
+    return fetchImpl(url, init);
+  };
+  const dailyRetry = {
+    date: '2026-12-31',
+    items: [{
+      id: 'evt_retry_test',
+      title: 'Retry test',
+      originalTitle: 'Retry test article',
+      url: 'https://news.example.com/eaton',
+      source: { name: 'Power News' },
+      importance: 90,
+    }],
+  };
+  const sr = await translateSelectedArticles(
+    { date: '2026-12-31', hotEventIds: ['evt_retry_test'], featuredEventIds: ['evt_retry_test'] },
+    dailyRetry,
+    { articlesDir, cfg, fetchImpl: retryFetch, useReceipts: false, useJinaFallback: false },
+  );
+  assert.equal(retryCount, 2);
+  assert.equal(sr.translated, 1);
+  assert.equal(dailyRetry.items[0].title, '重试译文1');
 
   // 二次运行：evt_full 直接复用落盘文件，0 新增文章抓取、0 新增 LLM 调用
   const beforeFetches = articleFetches;

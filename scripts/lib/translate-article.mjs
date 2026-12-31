@@ -264,22 +264,31 @@ export async function fetchArticleBlocks(url, opts = {}) {
   return { blocks: [], via: 'excerpt', truncated: false };
 }
 
-/** 构建逐段翻译提示词（能源/储能/AIDC 领域 + 严格等长 JSON 数组输出）。 */
+/** 构建逐段翻译提示词（借鉴 AIHOT translate-body + 能源/储能/AIDC 术语与单位规范）。 */
 export function buildTranslatePrompt(segments, meta = {}) {
   return [
-    '你是资深能源、储能与 AI 数据中心行业科技新闻译者。请把下面 JSON 数组中的英文段落逐条翻译成自然流畅的简体中文。',
-    meta.titleEn ? `文章原标题（供语境参考，不要放进输出数组）：${meta.titleEn}` : '',
+    '你是资深能源、储能与 AI 数据中心行业科技新闻译者。请把下面 JSON 数组中的英文段落逐条翻译成简体中文。',
+    meta.titleEn ? `文章原标题（供语境参考，不要额外放进输出数组）：${meta.titleEn}` : '',
     '',
     '要求：',
-    '1. 读起来像中文专业能源/科技媒体直接写的稿件：按中文习惯调整语序，去翻译腔，不逐词生硬直译；意思、语气与原文一致。',
-    '2. 严格按输入顺序输出同等长度的译文数组，格式只允许一个 JSON 对象：{"t": ["译文1", "译文2", ...]}，不要输出任何额外解释或文字。',
-    '3. 数字、单位（GW/MW/MWh/GWh/kV/VDC/%/美元/亿元等）、日期、人名、公司名与项目名严格照原文保留，不得增删、四舍五入或臆测。',
-    '4. 行业通行术语保持一致（如 solid-state transformer 译作固态变压器、PCS 译作储能变流器、BESS 译作电池储能系统、interconnection 译作并网、hyperscaler 译作超大规模云厂商）。',
-    '5. 若某条本身已是中文或仅为符号/数字，原样返回。',
+    '1. 译文要读起来像中文专业能源/科技媒体直接写的稿件：按中文习惯组织语序，长句可以拆开，从句可以前后调整，不逐词对译，不留翻译腔（成串的“的”、生硬的被动句、照搬英文语序）；意思、语气和信息与原文一致，不增删信息，不加解释或译注。',
+    `2. 严格按原顺序输出恰好 ${segments.length} 条译文，放在 JSON 的 t 数组里：{"t": ["译文1", "译文2", ...]}，不要输出任何额外文字。`,
+    '3. 数字、日期、价格与单位严格照原文，不得增删、四舍五入或臆测；GW、MW、MWh、GWh、kV、VDC、Hz 等电力/储能国际单位统一保留英文符号（不要译成“吉瓦时/兆瓦时”）。',
+    '4. 行业术语全篇前后一致：solid-state transformer 译作固态变压器、PCS 译作储能变流器、BESS 译作电池储能系统、grid-forming 译作构网型、CSP 译作光热发电、IPP 译作独立发电商、interconnection 译作并网、hyperscaler 译作超大规模云厂商；公司、产品、项目与人名可保留英文原名。',
+    '5. 片段本身已是中文，或只有符号、数字时原样返回。',
     '',
     '【待翻译段落】',
     JSON.stringify({ segments }),
   ].filter(Boolean).join('\n');
+}
+
+/** 格式或条数不匹配时的保守重试提示词（借鉴 AIHOT translate-body-retry.md）。 */
+export function buildTranslateRetryPrompt(segments, meta = {}) {
+  return [
+    buildTranslatePrompt(segments, meta),
+    '',
+    `【重要修正】上一次输出的 JSON 格式非法或译文条数不等于 ${segments.length}。这次宁可贴近原文语序，也要保证严格输出合法 JSON 对象 {"t": [...]}，且数组长度必须恰好为 ${segments.length}，与输入逐条一一对应。`,
+  ].join('\n');
 }
 
 /** 解析翻译 JSON，要求数组长度与输入严格一致。 */
@@ -320,42 +329,57 @@ async function callTranslateBatch(segments, meta, opts = {}) {
 
   const doLive = async () => {
     const endpoint = fallbackEndpoint(cfg.baseUrl);
-    for (let attempt = 0; attempt < 2; attempt++) {
-      try {
-        const res = await fetchImpl(endpoint, {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            'Authorization': `Bearer ${cfg.apiKey}`,
-          },
-          body: JSON.stringify({
-            model: cfg.model,
-            messages: [{ role: 'user', content: prompt }],
-            temperature: 0.2,
-          }),
-          signal: AbortSignal.timeout(opts.timeoutMs ?? LLM_TIMEOUT_MS),
-        });
-        if (!res.ok) {
-          const err = new Error(`HTTP ${res.status}`);
-          err.status = res.status;
-          throw err;
+    const sendOnce = async (promptText) => {
+      for (let attempt = 0; attempt < 2; attempt++) {
+        try {
+          const res = await fetchImpl(endpoint, {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'Authorization': `Bearer ${cfg.apiKey}`,
+            },
+            body: JSON.stringify({
+              model: cfg.model,
+              messages: [{ role: 'user', content: promptText }],
+              temperature: 0.2,
+            }),
+            signal: AbortSignal.timeout(opts.timeoutMs ?? LLM_TIMEOUT_MS),
+          });
+          if (!res.ok) {
+            const err = new Error(`HTTP ${res.status}`);
+            err.status = res.status;
+            throw err;
+          }
+          const json = await res.json();
+          const content = json?.choices?.[0]?.message?.content;
+          const usage = json?.usage ? {
+            promptTokens: json.usage.prompt_tokens,
+            completionTokens: json.usage.completion_tokens,
+          } : undefined;
+          return { content, usage };
+        } catch (e) {
+          const retryable = e?.status === 429 || (e?.status >= 500 && e?.status < 600) || e?.name === 'AbortError';
+          if (attempt === 0 && retryable) {
+            await new Promise(r => setTimeout(r, 1500));
+            continue;
+          }
+          throw e;
         }
-        const json = await res.json();
-        const content = json?.choices?.[0]?.message?.content;
-        const usage = json?.usage ? {
-          promptTokens: json.usage.prompt_tokens,
-          completionTokens: json.usage.completion_tokens,
-        } : undefined;
-        return { value: content, usage, respondedBy: 'fallback' };
-      } catch (e) {
-        const retryable = e?.status === 429 || (e?.status >= 500 && e?.status < 600) || e?.name === 'AbortError';
-        if (attempt === 0 && retryable) {
-          await new Promise(r => setTimeout(r, 1500));
-          continue;
-        }
-        throw e;
       }
+    };
+
+    const first = await sendOnce(prompt);
+    if (parseTranslateContent(first.content, segments.length)) {
+      return { value: first.content, usage: first.usage, respondedBy: 'fallback' };
     }
+    // AIHOT translate-body-retry 策略：条数/JSON 校验失败时换保守提示词重试一次
+    const retryPrompt = buildTranslateRetryPrompt(segments, meta);
+    const second = await sendOnce(retryPrompt);
+    const totalUsage = (first.usage || second.usage) ? {
+      promptTokens: (first.usage?.promptTokens || 0) + (second.usage?.promptTokens || 0),
+      completionTokens: (first.usage?.completionTokens || 0) + (second.usage?.completionTokens || 0),
+    } : undefined;
+    return { value: second.content, usage: totalUsage, respondedBy: 'fallback' };
   };
 
   const parse = (raw) => {
@@ -539,6 +563,10 @@ export async function translateSelectedArticles(featured, daily, opts = {}) {
       try {
         const existing = JSON.parse(await fs.readFile(outPath, 'utf8'));
         if (existing?.url === ev.url && (existing.status === 'translated' || existing.status === 'partial') && Array.isArray(existing.blocks) && existing.blocks.length) {
+          if (existing.titleZh && isMostlyChinese(existing.titleZh)) {
+            if (!ev.originalTitle) ev.originalTitle = ev.title;
+            ev.title = existing.titleZh;
+          }
           ev.hasArticle = true;
           stats.reused++;
           continue;
@@ -564,11 +592,30 @@ export async function translateSelectedArticles(featured, daily, opts = {}) {
         isExcerpt = true;
       }
 
-      const tr = await translateBlocks(rawBlocks, ev, opts);
+      // 统一把英文原标题捎带进同一批 LLM 翻译（0 额外调用），替代 MyMemory 机翻并统一术语/单位风格
+      const titleSrc = cleanText(ev.originalTitle || ev.title || '');
+      const needTitleTr = Boolean(titleSrc && !isMostlyChinese(titleSrc));
+      const blocksToTranslate = needTitleTr
+        ? [{ type: '_title', text: titleSrc }, ...rawBlocks]
+        : rawBlocks;
+
+      const tr = await translateBlocks(blocksToTranslate, ev, opts);
       if (tr.budgetExhausted) stats.budgetExhausted = true;
       if (tr.translatedBatches === 0) {
         stats.failed++;
         continue;
+      }
+
+      let finalBlocks = tr.blocks;
+      let titleZh = ev.title || '';
+      if (needTitleTr && titleSrc && finalBlocks[0]?.type === '_title') {
+        const [titleBlock, ...rest] = finalBlocks;
+        finalBlocks = rest;
+        if (titleBlock.zh) {
+          titleZh = titleBlock.zh;
+          if (!ev.originalTitle) ev.originalTitle = ev.title;
+          ev.title = titleZh;
+        }
       }
 
       let status;
@@ -583,13 +630,13 @@ export async function translateSelectedArticles(featured, daily, opts = {}) {
         generatedAt: new Date().toISOString(),
         status,
         via,
-        titleZh: ev.title || '',
+        titleZh,
         titleEn: ev.originalTitle || ev.title || '',
         url: ev.url,
         source: typeof ev.source === 'string' ? { name: ev.source } : (ev.source || {}),
         topic: ev.topic || null,
         publishedAt: ev.publishedAt || null,
-        blocks: tr.blocks,
+        blocks: finalBlocks,
       };
       await writeAtomicJson(outPath, doc);
       ev.hasArticle = true;
