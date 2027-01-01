@@ -1,0 +1,87 @@
+{
+  "schemaVersion": 1,
+  "promptVersion": "941e787d8ae2-v4",
+  "id": "evt_1bc694352686",
+  "date": "2027-01-02",
+  "generatedAt": "2027-01-01T20:42:07.848Z",
+  "status": "translated",
+  "via": "readability",
+  "titleZh": "初创公司的免费 DLSS 竞品为 Nvidia、AMD 和 Intel GPU 带来 AI 超分辨率与光线重建",
+  "titleEn": " Startup's free DLSS rival brings AI upscaling and ray reconstruction to Nvidia, AMD, and Intel GPUs ",
+  "url": "https://www.tomshardware.com/pc-components/gpus/startups-free-dlss-rival-brings-ai-upscaling-and-ray-reconstruction-to-nvidia-amd-and-intel-gpus-claims-up-to-30-percent-speed-lead-over-nvidia-but-only-at-native-4k",
+  "source": {
+    "name": "Tom's Hardware",
+    "type": "media",
+    "isPrimary": false,
+    "id": "tomshardware.com"
+  },
+  "topic": "chips-compute",
+  "publishedAt": "2027-01-01T14:00:00.000Z",
+  "blocks": [
+    {
+      "type": "p",
+      "en": "Apex Compute, a chip startup, has released AI upscaling and ray reconstruction for its free DLSS alternative, Apex Neural Rendering (ANR). Both features run on Nvidia, AMD, and Intel GPUs, while Nvidia still officially limits DLSS to its own RTX cards. Apex Compute claims its upscaler is up to 30% faster than Nvidia’s DLSS Super Resolution, with better image quality to boot, but that gain only shows up in one mode, when the game already renders at native 4K; no other mode shows more than a 6% lead.",
+      "zh": "芯片初创公司 Apex Compute 已为其免费的 DLSS 替代方案 Apex Neural Rendering（ANR）推出 AI 超分辨率与光线重建功能。这两项功能可在 Nvidia、AMD 和 Intel GPU 上运行，而 Nvidia 官方仍将 DLSS 限定在自己的 RTX 显卡上。Apex Compute 声称其超分辨率方案比 Nvidia 的 DLSS Super Resolution 最快高出 30%，画质也更好，但这一优势只在一种模式下才能体现——即游戏本身已以原生 4K 渲染时；其他模式的领先幅度均不超过 6%。"
+    },
+    {
+      "type": "p",
+      "en": "Today we're launching ANR Super Resolution, ANR Ray Reconstruction, and the ANR SDK.Delivering up to 30% faster performance and higher-quality rendering than NVIDIA DLSS Super Resolution, and up to 10% faster performance than DLSS Ray Reconstruction.Built for DirectX 12 and… pic.twitter.com/6Nd47wxdIVDecember 30, 2026",
+      "zh": "今天我们发布 ANR Super Resolution、ANR Ray Reconstruction 和 ANR SDK。性能比 NVIDIA DLSS Super Resolution 最快提升 30%，渲染质量更高；比 DLSS Ray Reconstruction 最快提升 10%。支持 DirectX 12，并且…… pic.twitter.com/6Nd47wxdIV 2026年12月30日"
+    },
+    {
+      "type": "p",
+      "en": "Super resolution is a feature that renders a game at a low resolution before using AI to rebuild a sharper, full-size image. Ray reconstruction, on the other hand, cleans up the remnant noise of ray tracing and can upscale in the same step. ANR first launched in November with only frame generation — this inserts AI-created frames between rendered ones — but as of Dec. 30, it has added the other two, so it now has counterparts to all three.",
+      "zh": "超分辨率（super resolution）是一种先以低分辨率渲染游戏画面、再借助 AI 重建出更清晰的全尺寸图像的功能。光线重建（ray reconstruction）则用于清理光线追踪残留的噪点，并可在同一步骤中完成超分。ANR 于 11 月首次发布时只有帧生成——即在已渲染帧之间插入 AI 生成的帧——但自 12 月 30 日起，它加入了另外两项功能，因此如今已具备与 DLSS 三大功能对应的全部能力。"
+    },
+    {
+      "type": "p",
+      "en": "The technology works because a game with DLSS already prepares the data an upscaler would need, such as a low-resolution image, depth, and motion; ANR effectively takes DLSS’s place, using the same data. To install ANR, you have to run Apex’s installer for the game’s folder and enable DLSS in the game. For AMD and Intel cards, a bundled version with OptiScaler, a free tool that redirects DLSS calls, is used instead. Apex says that users should only engage it in single-player or offline games, likely because the files might trip anti-cheat.",
+      "zh": "这项技术之所以可行，是因为启用 DLSS 的游戏本身已经会准备好超分所需的数据，例如低分辨率图像、深度和运动信息；ANR 实际上就是取代 DLSS 的位置，使用同样的数据。安装 ANR 时，需要运行 Apex 的安装程序将其指向游戏的文件夹，并在游戏中启用 DLSS。对于 AMD 和 Intel 显卡，则改用捆绑的 OptiScaler——这是一款用于重定向 DLSS 调用的免费工具。Apex 表示，用户只应在单人或离线游戏中启用该功能，原因很可能是这些文件可能触发反作弊机制。"
+    },
+    {
+      "type": "p",
+      "en": "For the 30% number, Apex only timed the AI pass, and not the whole frame, on an RTX 5090 at 4K. The gain comes from DLAA — an Nvidia mode where the AI smooths edges but does not upscale. In that scenario, ANR took only 2.21 ms per frame, while DLSS required 2.83 ms. With upscaling, the Ultra Performance mode is 6% faster, the Quality and Balanced modes saw a 2% lead, and Performance actually saw a decline of 1%.",
+      "zh": "至于那个 30% 的数字，Apex 只是在 RTX 5090 上以 4K 运行时计时了 AI 处理环节，而非整帧。这一提升来自 DLAA——Nvidia 的一种模式，AI 只平滑边缘但不进行超分。在该场景下，ANR 每帧仅需 2.21 ms，而 DLSS 需要 2.83 ms。在超分模式下，Ultra Performance 模式快 6%，Quality 和 Balanced 模式领先 2%，Performance 模式反而下降 1%。"
+    },
+    {
+      "type": "p",
+      "en": "In the best case, then, improvement is 0.62 ms per frame, which would, in theory, take a game from 100 FPS with DLSS to roughly 107, not the 130 you might expect. In modes that actually upscale, the upscaler’s improvement is reduced to 0.05 ms per frame at most. On the other hand, ray reconstruction improves with upscaling: ANR only leads by 1% at native 4K, but gets 3–5% in Quality, Balanced, and Performance, and a more significant 10% in Ultra Performance, the last being the lowest-resolution mode. Check the table for a breakdown.",
+      "zh": "因此，在最理想的情况下，每帧可省下 0.62 ms，理论上能把游戏的帧率从 DLSS 下的 100 FPS 提到约 107 FPS，而不是你可能预期的 130。在实际进行超分的各模式中，该超分方案的优势最多缩减到每帧 0.05 ms。另一方面，光线重建的表现会随超分而提升：ANR 在原生 4K 下只领先 1%，但在 Quality、Balanced 和 Performance 模式下领先 3–5%，在分辨率最低的 Ultra Performance 模式下则领先幅度更为显著的 10%。具体数据可查看表格中的明细。"
+    },
+    {
+      "type": "p",
+      "en": "DLSS currently comes in multiple AI models, which Nvidia refers to as presets. Apex tested its upscaler against Preset M in every mode, while ray reconstruction was tested against Preset F instead. Nvidia itself only makes Preset M the default for Performance mode, and there the two approaches are comparable.",
+      "zh": "DLSS 目前包含多个 AI 模型，Nvidia 将其称为预设。Apex 在每种模式下都以 Preset M 为参照测试了自家的超分辨率，而光线重建则改用 Preset F 作为参照。Nvidia 自己只在性能模式下将 Preset M 设为默认，而在这个模式下，两种方案的表现不相上下。"
+    },
+    {
+      "type": "p",
+      "en": "For DLAA, where Apex gets its up-to-30% claim, the default is Preset K, an older and lighter model: Nvidia’s guide shows K as lighter in Performance mode, where it takes 0.87 ms versus M’s 1.05 ms, at 4K on an RTX 5090. The problem with the claim is that it’s against a version Nvidia doesn’t use by default for that mode, so a test against the default preset is needed for a proper comparison; see the table for details. The image-quality claim uses the same matchup.",
+      "zh": "Apex 那个最高提升 30% 的说法出自 DLAA，而 DLAA 的默认预设是 Preset K——一个更旧、更轻量的模型：Nvidia 的指南显示，在 RTX 5090 上以 4K 分辨率运行性能模式时，Preset K 耗时 0.87 ms，而 Preset M 为 1.05 ms。问题在于，这一说法对比的是 Nvidia 在该模式下默认并不使用的版本，因此要做公平比较，还需针对默认预设再测一次；详见表格。画质方面的说法用的也是同一组对比。"
+    },
+    {
+      "type": "p",
+      "en": "As for what cards it can run on, Apex lists the GeForce GTX 16 and RTX 20 series and newer, Radeon RX 5000 series and newer, Intel Arc, and the Steam Deck. However, the published numbers for the new features are only for the RTX 5090, which most people don’t own. Early reports from users on GitHub are a little rough, with various poor results. An RTX 2060 showed 16–17 ms just for the upscaler, which is pretty bad when a 60 FPS game has 16.7 ms for an entire frame. Check the table for a breakdown.",
+      "zh": "至于支持的显卡，Apex 列出了 GeForce GTX 16 和 RTX 20 系列及更新型号、Radeon RX 5000 系列及更新型号、Intel Arc 以及 Steam Deck。不过，新功能的公开数据仅来自 RTX 5090，而大多数人并没有这张卡。GitHub 上用户的早期反馈有些糟糕，出现了各种不理想的结果。一块 RTX 2060 仅超分辨率环节就耗时 16–17 ms，而 60 FPS 游戏渲染一整帧也只有 16.7 ms，相比之下这个成绩相当难看。详细拆分见表格。"
+    },
+    {
+      "type": "p",
+      "en": "Apex responded quickly to some concerns, putting out version 0.2.1 less than 14 hours after launch, with speedups for RX 5000 and 6000 cards. The RTX 20 series slowdown remains under investigation, as the RTX 2060 results came under the newer version. RX 6000 series owners have access to FSR 4.1 as of October, so this may be less interesting there. Intel also has XeSS for AI upscaling, which works on AMD and Nvidia cards, so ANR is really just another option.",
+      "zh": "Apex 对一些问题反应迅速，在发布后不到 14 小时就推出了 0.2.1 版本，为 RX 5000 和 6000 系显卡带来了提速。RTX 20 系的性能下降问题仍在调查中，因为 RTX 2060 的成绩是在新版本下测得的。RX 6000 系用户从 10 月起就能用上 FSR 4.1，所以这项功能对他们来说可能吸引力不大。Intel 也有用于 AI 超分辨率的 XeSS，而且能在 AMD 和 Nvidia 显卡上运行，因此 ANR 其实只是又一个选项。"
+    },
+    {
+      "type": "p",
+      "en": "Independent tests from the November frame generation beta are split. Digital Foundry places ANR ahead of DLSS in Marvel’s Spider-Man (130.5 FPS to 124.9), but DLSS was around 10% faster in Cyberpunk 2077 and about 4% faster in Crimson Desert, as measured on an RTX 5070 Ti. It also reported that ANR is the work of merely one developer at Apex, a company that is building AI chips and a GPU of its own.",
+      "zh": "针对 11 月帧生成 beta 的第三方独立测试结果并不一致。Digital Foundry 测出 ANR 在《漫威蜘蛛侠》中领先 DLSS（130.5 FPS 对 124.9 FPS），但在 RTX 5070 Ti 上的实测中，DLSS 在《赛博朋克 2077》里快了约 10%，在《红色沙漠》里快了约 4%。该媒体还报道称，ANR 仅出自 Apex 的一名开发者之手——这家公司正在打造自己的 AI 芯片和 GPU。"
+    },
+    {
+      "type": "p",
+      "en": "Wccftech tested the same feature, this time on an RTX 4060 laptop, where ANR averaged higher FPS than DLSS in all three games it tested, but motion was more jittery at 3x and 4x, and a mod was needed to run DLSS there — these are frame generation settings where you’re adding two or three frames for every real one, respectively. Check the table for a breakdown of results from both outlets.",
+      "zh": "Wccftech 也测试了同一功能，这次用的是一台 RTX 4060 笔记本。在其测试的三款游戏中，ANR 的平均 FPS 都高于 DLSS，但在 3x 和 4x 档位下运动画面更加抖动，而且 DLSS 要跑这两个档位还得靠 mod——这两个帧生成档位分别是给每一真实帧额外生成两帧和三帧。两家媒体的详细测试结果见表格。"
+    },
+    {
+      "type": "p",
+      "en": "The new upscaler and ray reconstruction feature have not yet been tested in this manner by a major outlet. Apex does, however, include a free recording tool, and that can run ANR and DLSS on identical game frames, as long as you provide the DLSS file. The DLSS half requires you to have an Nvidia RTX card as well. A developer kit for building ANR directly into games is also out. Apex is already working on its next feature, ANR ReLight, which is an AI relighting feature currently in development.",
+      "zh": "这款新的超分辨率技术与光线重建功能，目前还没有主流媒体以这种方式进行过测试。不过，Apex 自带一款免费的录制工具，只要用户提供 DLSS 文件，它就能在完全相同的游戏画面帧上运行 ANR 和 DLSS。其中 DLSS 部分还要求用户拥有一张 Nvidia RTX 显卡。用于将 ANR 直接集成到游戏中的开发者工具包也已推出。Apex 已经在开发下一个功能 ANR ReLight，这是一项目前仍在研发中的 AI 重打光功能。"
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "promptVersion": "941e787d8ae2-v4",
+  "id": "evt_4fd00b77a5eb",
+  "date": "2027-01-02",
+  "generatedAt": "2027-01-01T20:41:22.926Z",
+  "status": "translated",
+  "via": "readability",
+  "titleZh": "报告称：谷歌TPU成为英伟达在AI竞赛中的头号对手，2026年年中算力占比超25%",
+  "titleEn": " Google's TPUs emerge as Nvidia's chief rival in the AI race with over 25% of compute in mid-2026, report claims ",
+  "url": "https://www.tomshardware.com/tech-industry/artificial-intelligence/googles-tpus-emerge-as-nvidias-chief-rival-in-the-ai-race-with-over-25-percent-of-compute-in-mid-2026-report-claims-the-green-team-slid-slightly-but-still-provided-over-62-percent-of-ai-compute",
+  "source": {
+    "name": "Tom's Hardware",
+    "type": "media",
+    "isPrimary": false,
+    "id": "tomshardware.com"
+  },
+  "topic": "chips-compute",
+  "publishedAt": "2027-01-01T15:00:00.000Z",
+  "blocks": [
+    {
+      "type": "p",
+      "en": "Google is the AI accelerator company chipping away at Nvidia's AI compute market share, according to the latest estimates from nonprofit research group Epoch AI. By those numbers, Nvidia came out on top at 62.5% in the second quarter of 2026. Google has been nipping at Nvidia's heels, and for the first time, it crossed the quarter-share threshold at 25.4%. Meanwhile, Amazon held 4.6% of inference capacity, AMD 4.1%, and Huawei 3.2%.",
+      "zh": "非营利研究机构Epoch AI的最新估算显示，在AI加速器领域，谷歌正是那家不断蚕食英伟达AI算力市场份额的公司。按这组数据，2026年第二季度英伟达以62.5%的份额位居榜首；谷歌则一直紧咬英伟达，并首次跨过四分之一份额门槛，达到25.4%。与此同时，亚马逊占推理算力的4.6%，AMD占4.1%，华为占3.2%。"
+    },
+    {
+      "type": "p",
+      "en": "There are a few important notes to keep in mind while digging into this data. These numbers don't come from the number of chips shipping. Epoch AI is estimating shipments and sales, not the number of accelerators that are actually deployed in the data center. Rather, Epoch AI uses a unit it calls the \"H100e,\" or H100-equivalent compute capabilities metric, to measure share. That unit is based on the dense FP8 compute throughput available from each vendor.",
+      "zh": "深入分析这份数据时有几点需要注意。这些数字并非来自实际出货的芯片数量。Epoch AI估算的是出货量和销量，而不是数据中心里实际部署的加速器数量。确切地说，Epoch AI采用一种名为“H100e”的单位，即H100等效算力指标，来衡量份额。该单位基于各厂商可提供的稠密FP8算力吞吐量。"
+    },
+    {
+      "type": "p",
+      "en": "Those throughput figures are also theoretical, not representative of delivered performance: \"H100-equivalents measure paper specifications, not real-world performance,\" reads the report. Additionally, Epoch AI doesn't track \"smaller players\" in the space, such as Meta's MTIA or consumer GPUs, meaning that market share is higher for each brand than it might otherwise be. In other words, the percentages are relative only to the vendors Epoch tracks, not the whole of the AI market.",
+      "zh": "这些吞吐量数据也只是理论值，并不代表实际交付性能。报告写道：“H100等效值衡量的是纸面规格，而非真实世界性能。”此外，Epoch AI并未追踪该领域的“较小玩家”，例如Meta的MTIA或消费级GPU，这意味着各品牌的市场份额比把所有玩家都计入时要高。换言之，这些百分比只是相对于Epoch追踪的厂商而言，并不代表整个AI市场。"
+    },
+    {
+      "type": "p",
+      "en": "For the market share, also note that the overall quarterly size of the market may grow. Even if one vendor's relative market share drops from one quarter to the next, its overall amount of compute in the market may still be growing. Epoch AI notes that the market has grown around 2.5x per year since 2024, so even if a brand's market share is dropping, it's possible they're actually shipping more capacity from one quarter to the next.",
+      "zh": "关于市场份额，还需注意市场的整体季度规模可能会增长。即使某家厂商的相对市场份额环比下滑，其在市场中的算力总量可能仍在增长。Epoch AI指出，自2024年以来该市场每年约以2.5倍的速度增长，因此即使某品牌的市场份额在下降，其每季度实际出货的算力也可能在增加。"
+    },
+    {
+      "type": "p",
+      "en": "Google rolled out its eighth-generation TPU family in April, and it further expanded its lineup in November with the TPU 8tx for confidential inference in regulated industries and the TPU 8i Max, which stitches two 8i TPUs together for long-context agentic workflows. This is the first generation where Google has shipped multiple chips in the same generation, aside from a brief attempt at a separate, efficient accelerator with the TPU 5 family. The strategy of going wider on the back of the AI boom should be clear.",
+      "zh": "谷歌于4月推出了第八代TPU系列，并在11月进一步扩充产品线：新增面向受监管行业机密推理的TPU 8tx，以及将两颗8i TPU拼接而成、面向长上下文智能体工作流的TPU 8i Max。除曾借TPU 5系列短暂尝试推出一款独立的能效型加速器外，这是谷歌首次在同一代产品中出货多款芯片。借AI热潮之势拓宽产品线的战略意图已相当明显。"
+    },
+    {
+      "type": "p",
+      "en": "Epoch AI's estimates align with a DigiTimes report that suggests shipments of custom AI accelerators will surpass shipments of AI GPUs for the first time next year. The same report suggests Google will consume nearly as much HBM as Nvidia in 2027 for its accelerators. By DigiTimes' numbers, Nvidia will gobble up 38.6% of global HBM supply and Google will be close behind at 33.3%. For 2026, the same research suggested that 59.7% of global HBM would go to Nvidia and 19.3% to Google, so 2027 would represent a drastic swing if the numbers hold up.",
+      "zh": "Epoch AI的估算与DigiTimes的一份报告相吻合，后者认为定制AI加速器的出货量将在明年首次超过AI GPU。该报告还预计，2027年谷歌为其加速器消耗的HBM将几乎与英伟达相当。按DigiTimes的数字，英伟达将吞下全球HBM供应量的38.6%，谷歌以33.3%紧随其后。而针对2026年，同一研究曾预计全球HBM的59.7%将流向英伟达，19.3%流向谷歌；如果这些数字成立，2027年将是一次剧烈的逆转。"
+    },
+    {
+      "type": "p",
+      "en": "Although Google is emerging as a major player two in the AI compute space, other copmanies are building custom accelerators. OpenAI debuted its Jalapeño ASIC earlier this year alongside Broadcom, and the company launched its Voyager program just a week ago. Chip design is the first of many features touted for that frontier-level AI model, and it could spur more development of custom ASICs going forward.",
+      "zh": "尽管谷歌正在成为AI算力领域的第二大主要玩家，其他公司也在打造定制加速器。OpenAI今年早些时候与博通联合发布了其Jalapeño ASIC，并于一周前启动了Voyager计划。芯片设计只是这款前沿级AI模型众多宣传特性中的第一项，未来或将推动更多定制ASIC的开发。"
+    }
+  ]
+}
