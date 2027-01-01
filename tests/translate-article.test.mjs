@@ -8,6 +8,7 @@ import {
   isSignInUrl,
   extractBlocksFromHtml,
   extractBlocksFromMarkdown,
+  trimTrailingChrome,
   parseTranslateContent,
   selectArticleTargets,
   translateSelectedArticles,
@@ -308,6 +309,63 @@ test('translateSelectedArticles: 端到端抓取→翻译→写盘→复用缓�
   assert.equal(ss.translated, 1);
   const docSplit = JSON.parse(await fs.readFile(path.join(articlesDir, 'evt_split_test.json'), 'utf8'));
   assert.equal(docSplit.blocks.every(b => b.zh.startsWith('拆批译文')), true);
+
+  // 尾部导流剥离（AIHOT trimTrailingChrome）
+  const trimmed = trimTrailingChrome([
+    { type: 'p', text: 'Eaton launched a 13.8 kV solid-state transformer.' },
+    { type: 'h2', text: 'Related Articles' },
+    { type: 'p', text: 'Subscribe for daily energy news' },
+    { type: 'p', text: 'Topics' },
+  ]);
+  assert.equal(trimmed.length, 1);
+  assert.match(trimmed[0].text, /13\.8 kV/);
+
+  // 偷懒原样照抄长英文 → 第二轮定向补译修复
+  let echoCalls = 0;
+  const echoFetch = async (url, init) => {
+    const u = String(url);
+    if (u.includes('/chat/completions')) {
+      echoCalls++;
+      const body = JSON.parse(init.body);
+      const m = body.messages[0].content.match(/\{"segments":(\[[\s\S]*?\])\}/);
+      const segs = JSON.parse(m[1]);
+      if (echoCalls === 1) {
+        // 第 2 段原样照抄英文
+        return {
+          ok: true,
+          status: 200,
+          json: async () => ({ choices: [{ message: { content: JSON.stringify({ t: ['标题译文', segs[1], '第二段正常译文'] }) } }] }),
+        };
+      }
+      return {
+        ok: true,
+        status: 200,
+        json: async () => ({ choices: [{ message: { content: JSON.stringify({ t: segs.map(() => '补译成功段落') }) } }] }),
+      };
+    }
+    return fetchImpl(url, init);
+  };
+  const dailyEcho = {
+    date: '2026-12-31',
+    items: [{
+      id: 'evt_echo_test',
+      title: 'Echo test',
+      originalTitle: 'Echo test article',
+      url: 'https://news.example.com/eaton',
+      source: { name: 'Power News' },
+      importance: 90,
+    }],
+  };
+  const se = await translateSelectedArticles(
+    { date: '2026-12-31', hotEventIds: ['evt_echo_test'], featuredEventIds: ['evt_echo_test'] },
+    dailyEcho,
+    { articlesDir, cfg, fetchImpl: echoFetch, useReceipts: false, useJinaFallback: false },
+  );
+  assert.equal(se.translated, 1);
+  assert.equal(echoCalls, 2);
+  const docEcho = JSON.parse(await fs.readFile(path.join(articlesDir, 'evt_echo_test.json'), 'utf8'));
+  assert.equal(docEcho.blocks[0].zh, '补译成功段落');
+  assert.equal(docEcho.blocks[1].zh, '第二段正常译文');
 });
 
 test('pruneArticles: 清理超期双语文件、保留近期文件', async () => {

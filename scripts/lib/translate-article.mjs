@@ -30,7 +30,7 @@ const BATCH_CHARS = 3_000;
 const MAX_BLOCKS_PER_BATCH = 8;
 const FETCH_TIMEOUT_MS = 15_000;
 const JINA_TIMEOUT_MS = 20_000;
-const LLM_TIMEOUT_MS = 90_000;
+const LLM_TIMEOUT_MS = 120_000;
 const ARTICLE_SCHEMA_VERSION = 1;
 const DEFAULT_CONCURRENCY = 3;
 const DEFAULT_KEEP_DAYS = 30;
@@ -41,6 +41,24 @@ const CONTAINER_RE = /^(p|h[1-6]|li|blockquote|ul|ol|div|section|article|table|f
 const AUTH_PATH = /(?:^|\/)(?:login|log-in|log_in|signin|sign-in|sign_in|register|signup|sign-up|sign_up|authorize|oauth2?|sso|auth|wp-login(?:\.php)?)(?:\/|$|\.(?:php|aspx?|html?|jsp))/i;
 const NOISE_CLASS_RE = /\b(newsletter|signup|sign-up|subscribe|related|recommend|comment|share|social|promo|affiliate|advert|ad-slot|sidebar|author-bio|breadcrumb|pagination|tag-list|cookie|consent)\b/i;
 const NOISE_TEXT_RE = /^(when you purchase through links on our site|stay on the cutting edge|get .* newsletter|sign up for .* newsletter|contact me with news and offers|receive email from us|follow .* on google news|download the .* app|read more:|also read:|related articles?|advertisement|sponsored content)|straight to your inbox\.?$/i;
+
+// 借鉴 AIHOT sanitize.ts TRAILING_CHROME：只从文章末尾逐块剥离无句号的导流/推荐/订阅尾块
+const TRAILING_CHROME_RE = [
+  /^topics$/i,
+  /^tags?$/i,
+  /^latest in [\p{L}\s&-]{1,30}$/iu,
+  /^latest (?:news|stories)$/i,
+  /^most (?:popular|read)$/i,
+  /^related (?:articles|posts|stories|content|reading|coverage)$/i,
+  /^more (?:stories|articles|news)$/i,
+  /^(?:keep reading|read next|up next)$/i,
+  /^(?:you (?:might|may) also like|recommended(?: for you)?)$/i,
+  /^(?:subscribe|sign up)\b.{0,80}$/i,
+  /^share (?:this|on)\b.{0,40}$/i,
+  /^follow us\b.{0,40}$/i,
+  /^advertisement$/i,
+];
+const AUTHOR_WORD_RE = /^(?:authors?|byline|dateline|writtenby)$/;
 
 const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36';
 
@@ -71,12 +89,38 @@ function cleanText(s) {
 
 function isNoiseNode(node) {
   const tag = String(node?.tagName || '').toLowerCase();
-  if (['pre', 'code', 'script', 'style', 'nav', 'aside', 'footer', 'header', 'form', 'noscript', 'svg', 'iframe', 'button'].includes(tag)) {
+  if (['pre', 'code', 'script', 'style', 'nav', 'aside', 'footer', 'header', 'form', 'noscript', 'svg', 'iframe', 'button', 'template', 'textarea', 'select'].includes(tag)) {
     return true;
   }
+  if (node?.hasAttribute?.('hidden') || node?.getAttribute?.('aria-hidden') === 'true') return true;
+  const style = String(node?.getAttribute?.('style') || '').replace(/\s+/g, '').toLowerCase();
+  if (/(?:^|;)(?:display:none|visibility:hidden)(?:;|$)/.test(style)) return true;
   const cls = String(node?.getAttribute?.('class') || '');
   const id = String(node?.getAttribute?.('id') || '');
-  return NOISE_CLASS_RE.test(cls) || NOISE_CLASS_RE.test(id);
+  if (NOISE_CLASS_RE.test(cls) || NOISE_CLASS_RE.test(id)) return true;
+  // 借鉴 AIHOT readable.ts dropAuthorCards：正文流里的短作者名片块（<1000 字）不入正文
+  const words = `${cls} ${id}`.replace(/([a-z])([A-Z])/g, '$1 $2').toLowerCase().split(/[^a-z0-9]+/);
+  if (tag !== 'p' && words.some(w => AUTHOR_WORD_RE.test(w)) && cleanText(node?.textContent).length < 1000) {
+    return true;
+  }
+  return false;
+}
+
+/** 借鉴 AIHOT sanitize.ts trimTrailingChrome：从末尾逐块剥离非句子的导流/推荐/订阅块。 */
+export function trimTrailingChrome(blocks) {
+  const out = [...blocks];
+  while (out.length > 1) {
+    const last = out[out.length - 1];
+    const t = cleanText(last?.text);
+    if (!t) { out.pop(); continue; }
+    const endsWithStop = /[.。!！?？:：]$/.test(t);
+    if (!endsWithStop && TRAILING_CHROME_RE.some(re => re.test(t))) {
+      out.pop();
+      continue;
+    }
+    break;
+  }
+  return out;
 }
 
 function collectBlocksFromRoot(root) {
@@ -141,8 +185,10 @@ export function extractBlocksFromHtml(html, url = 'https://example.com') {
 
   const rLen = blocksCharLen(readabilityBlocks);
   const sLen = blocksCharLen(semanticBlocks);
-  if (sLen >= 600 && sLen >= rLen * 1.5) return semanticBlocks;
-  return readabilityBlocks.length ? readabilityBlocks : semanticBlocks;
+  const chosen = (sLen >= 600 && sLen >= rLen * 1.5)
+    ? semanticBlocks
+    : (readabilityBlocks.length ? readabilityBlocks : semanticBlocks);
+  return trimTrailingChrome(chosen);
 }
 
 /** 从 Jina Reader 返回的 Markdown 中解析有序段落块。 */
@@ -217,7 +263,7 @@ export function extractBlocksFromMarkdown(md) {
     para.push(line);
   }
   flushPara();
-  return blocks;
+  return trimTrailingChrome(blocks);
 }
 
 /** 截断超出 MAX_BODY_CHARS 的段落列表，防止超长文耗尽预算。 */
@@ -347,13 +393,28 @@ export function batchBlocks(blocks, batchChars = BATCH_CHARS, maxPerBatch = MAX_
   return batches;
 }
 
-const EXTRACTOR_VERSION = 'v3';
+const EXTRACTOR_VERSION = 'v4';
 const PROMPT_VERSION = `${sha256String(buildTranslatePrompt(['sample'], { titleEn: 't' })).slice(0, 12)}-${EXTRACTOR_VERSION}`;
+
+/** 检测模型是否偷懒把长英文段落原样照抄返回（视为未翻译，交补译兜底）。 */
+function isEchoedEnglish(en, zh) {
+  const a = cleanText(en);
+  const b = cleanText(zh);
+  if (!b) return true;
+  if (isMostlyChinese(a)) return false;
+  const latinLen = (a.match(/[a-zA-Z]/g) || []).length;
+  return latinLen >= 25 && a.toLowerCase() === b.toLowerCase();
+}
 
 async function callTranslateBatch(segments, meta, opts = {}) {
   const cfg = opts.cfg || fallbackConfig();
   const fetchImpl = opts.fetchImpl || globalThis.fetch;
-  const prompt = buildTranslatePrompt(segments, meta);
+  const prompt = opts.useRetryPrompt
+    ? buildTranslateRetryPrompt(segments, meta)
+    : buildTranslatePrompt(segments, meta);
+  const charsTotal = segments.reduce((s, x) => s + x.length, 0);
+  // 借鉴 AIHOT translate.ts：按输入长度动态给足 max_tokens（兼顾思维链模型余量）
+  const maxTokens = Math.min(8000, Math.ceil(charsTotal * 1.5) + 1200);
 
   const doLive = async () => {
     const endpoint = fallbackEndpoint(cfg.baseUrl);
@@ -370,6 +431,7 @@ async function callTranslateBatch(segments, meta, opts = {}) {
               model: cfg.model,
               messages: [{ role: 'user', content: promptText }],
               temperature: 0.2,
+              max_tokens: maxTokens,
             }),
             signal: AbortSignal.timeout(opts.timeoutMs ?? LLM_TIMEOUT_MS),
           });
@@ -442,58 +504,117 @@ async function callTranslateBatch(segments, meta, opts = {}) {
   return { translated: parse(value), fromCache: false };
 }
 
-/** 逐批翻译全部段落；单批失败时自动二分拆小重译（防长批超时/条数错位），预算耗尽立即止损。 */
+/**
+ * 逐批翻译全部段落（全面对齐 AIHOT translate.ts 容错机制）：
+ *   1. 先探针式执行第 0 批：若首批连二分拆批后都彻底失败，直接中止本文不浪费后续并发调用；
+ *   2. 其余批次小并发（2）执行，单批失败自动二分拆批（8→4→2）重译；
+ *   3. 检出空译文或原样照抄长英文的段落，统一收集后做第二轮定向补译（保守重试提示词）。
+ */
 export async function translateBlocks(blocks, event, opts = {}) {
   const batches = batchBlocks(blocks, opts.batchChars ?? BATCH_CHARS, opts.maxPerBatch ?? MAX_BLOCKS_PER_BATCH);
-  const out = [];
+  const zhByIdx = new Array(blocks.length).fill('');
   let translatedBatches = 0;
   let cachedBatches = 0;
   let budgetExhausted = false;
-  let totalBatches = batches.length;
 
-  const translateChunk = async (chunk, depth = 0) => {
-    if (budgetExhausted) {
-      for (const b of chunk) out.push({ type: b.type, en: b.text, zh: '' });
-      return false;
-    }
+  // 计算每批对应的起始索引，保证并发写回原顺序
+  const indexedBatches = [];
+  let offset = 0;
+  for (const batch of batches) {
+    indexedBatches.push({ start: offset, batch });
+    offset += batch.length;
+  }
+
+  const translateChunk = async (startIdx, chunk, depth = 0, extraOpts = {}) => {
+    if (budgetExhausted) return false;
     if (chunk.every(b => isMostlyChinese(b.text))) {
-      for (const b of chunk) out.push({ type: b.type, en: b.text, zh: b.text });
+      for (let i = 0; i < chunk.length; i++) zhByIdx[startIdx + i] = chunk[i].text;
       return true;
     }
     try {
       const { translated, fromCache } = await callTranslateBatch(
         chunk.map(b => b.text),
         { titleEn: event.originalTitle || event.title },
-        opts,
+        { ...opts, ...extraOpts },
       );
+      let allClean = true;
       for (let i = 0; i < chunk.length; i++) {
-        out.push({ type: chunk[i].type, en: chunk[i].text, zh: translated[i] || '' });
+        const candidate = translated[i] || '';
+        if (isEchoedEnglish(chunk[i].text, candidate)) {
+          zhByIdx[startIdx + i] = '';
+          allClean = false;
+        } else {
+          zhByIdx[startIdx + i] = candidate;
+        }
       }
       if (fromCache) cachedBatches++;
-      return true;
+      return allClean;
     } catch (e) {
       if (e?.budgetExhausted) {
         budgetExhausted = true;
-        for (const b of chunk) out.push({ type: b.type, en: b.text, zh: '' });
         return false;
       }
-      // 二分拆批兜底：单批超过 1 段且尚未拆到底时，对半拆成两小批分别重译
       if (chunk.length > 1 && depth < 2) {
         const mid = Math.ceil(chunk.length / 2);
-        const ok1 = await translateChunk(chunk.slice(0, mid), depth + 1);
-        const ok2 = await translateChunk(chunk.slice(mid), depth + 1);
+        const ok1 = await translateChunk(startIdx, chunk.slice(0, mid), depth + 1, extraOpts);
+        const ok2 = await translateChunk(startIdx + mid, chunk.slice(mid), depth + 1, extraOpts);
         return ok1 && ok2;
       }
-      for (const b of chunk) out.push({ type: b.type, en: b.text, zh: '' });
       return false;
     }
   };
 
-  for (const batch of batches) {
-    if (await translateChunk(batch, 0)) translatedBatches++;
+  if (indexedBatches.length) {
+    // 探针第 0 批：确认网关/模型可用再发后续批次
+    const b0 = indexedBatches[0];
+    const ok0 = await translateChunk(b0.start, b0.batch, 0);
+    const anyB0Done = b0.batch.some((_, i) => Boolean(zhByIdx[b0.start + i]));
+    if (ok0) translatedBatches++;
+
+    if (anyB0Done && !budgetExhausted && indexedBatches.length > 1) {
+      const rest = indexedBatches.slice(1);
+      let cursor = 0;
+      const batchConc = Math.min(opts.batchConcurrency ?? 2, rest.length);
+      await Promise.all(Array.from({ length: batchConc }, async () => {
+        while (cursor < rest.length && !budgetExhausted) {
+          const item = rest[cursor++];
+          if (await translateChunk(item.start, item.batch, 0)) translatedBatches++;
+        }
+      }));
+    }
+
+    // 第二轮定向补译：收集全部缺失或照抄英文的段落，用保守提示词小批补翻（AIHOT missing pass）
+    if (anyB0Done && !budgetExhausted) {
+      const missingIdx = [];
+      for (let i = 0; i < blocks.length; i++) {
+        if (!zhByIdx[i]) missingIdx.push(i);
+      }
+      if (missingIdx.length > 0 && missingIdx.length <= Math.ceil(blocks.length * 0.5)) {
+        for (let p = 0; p < missingIdx.length && !budgetExhausted; p += 2) {
+          const sliceIdx = missingIdx.slice(p, p + 2);
+          const sliceBlocks = sliceIdx.map(i => blocks[i]);
+          try {
+            const { translated } = await callTranslateBatch(
+              sliceBlocks.map(b => b.text),
+              { titleEn: event.originalTitle || event.title },
+              { ...opts, useRetryPrompt: true },
+            );
+            for (let k = 0; k < sliceIdx.length; k++) {
+              const cand = translated[k] || '';
+              if (!isEchoedEnglish(sliceBlocks[k].text, cand)) {
+                zhByIdx[sliceIdx[k]] = cand;
+              }
+            }
+          } catch (e) {
+            if (e?.budgetExhausted) budgetExhausted = true;
+          }
+        }
+      }
+    }
   }
 
-  return { blocks: out, translatedBatches, cachedBatches, totalBatches, budgetExhausted };
+  const out = blocks.map((b, i) => ({ type: b.type, en: b.text, zh: zhByIdx[i] || '' }));
+  return { blocks: out, translatedBatches, cachedBatches, totalBatches: batches.length, budgetExhausted };
 }
 
 /** 选出需要生成双语页的英文事件（热点榜 5 + 科研前 3 + 精选 12，去重）。 */
@@ -646,10 +767,6 @@ export async function translateSelectedArticles(featured, daily, opts = {}) {
 
       const tr = await translateBlocks(blocksToTranslate, ev, opts);
       if (tr.budgetExhausted) stats.budgetExhausted = true;
-      if (tr.translatedBatches === 0) {
-        stats.failed++;
-        continue;
-      }
 
       let finalBlocks = tr.blocks;
       let titleZh = ev.title || '';
