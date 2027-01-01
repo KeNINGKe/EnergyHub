@@ -40,7 +40,15 @@ const BLOCK_TAGS = new Set(['p', 'h2', 'h3', 'h4', 'li', 'blockquote']);
 const CONTAINER_RE = /^(p|h[1-6]|li|blockquote|ul|ol|div|section|article|table|figure|pre)$/i;
 const AUTH_PATH = /(?:^|\/)(?:login|log-in|log_in|signin|sign-in|sign_in|register|signup|sign-up|sign_up|authorize|oauth2?|sso|auth|wp-login(?:\.php)?)(?:\/|$|\.(?:php|aspx?|html?|jsp))/i;
 const NOISE_CLASS_RE = /\b(newsletter|signup|sign-up|subscribe|related|recommend|comment|share|social|promo|affiliate|advert|ad-slot|sidebar|author-bio|breadcrumb|pagination|tag-list|cookie|consent)\b/i;
-const NOISE_TEXT_RE = /^(when you purchase through links on our site|stay on the cutting edge|get .* newsletter|sign up for .* newsletter|contact me with news and offers|receive email from us|follow .* on google news|download the .* app|ftc:\s*we use income earning|read more:|also read:|related articles?|advertisement|sponsored content)|straight to your inbox\.?$/i;
+const NOISE_TEXT_RE = /^(when you purchase through links on our site|stay on the cutting edge|get .* newsletter|sign up for .* newsletter|subscribe to get the latest|contact me with news and offers|receive email from us|follow .* on google news|download the .* app|ftc:\s*we use income earning|read more:|also read:|related articles?|advertisement|sponsored content)|straight to your inbox\.?$/i;
+
+// 拦截反爬/人机验证页（HTTP 200 但正文其实是 Anubis / Cloudflare / JS 验证提示，不能当新闻翻译）
+const BOT_CHALLENGE_RE = /(?:measure against bots|anubis requires the use of modern javascript|checking if the site connection is secure|verify you are human|enable javascript and cookies to continue|please enable cookies|just a moment\.\.\.|attention required!\s*\|\s*cloudflare|ddos protection by cloudflare)/i;
+
+export function isBotChallengeText(text) {
+  const s = String(text || '');
+  return s.length < 2500 && BOT_CHALLENGE_RE.test(s);
+}
 
 // 借鉴 AIHOT sanitize.ts TRAILING_CHROME：只从文章末尾逐块剥离无句号的导流/推荐/订阅尾块
 const TRAILING_CHROME_RE = [
@@ -59,6 +67,7 @@ const TRAILING_CHROME_RE = [
   /^advertisement$/i,
   /^[←<-]\s*back to (?:all )?news$/i,
   /^open free account$/i,
+  /^view .{1,40}['’]s profile$/i,
 ];
 const AUTHOR_WORD_RE = /^(?:authors?|byline|dateline|writtenby)$/;
 
@@ -309,7 +318,7 @@ export async function fetchArticleBlocks(url, opts = {}) {
         const html = await res.text();
         const rawBlocks = extractBlocksFromHtml(html, res.url || url);
         const { blocks, totalChars, truncated } = capBlocks(rawBlocks, maxChars);
-        if (totalChars >= MIN_BODY_CHARS) {
+        if (totalChars >= MIN_BODY_CHARS && !isBotChallengeText(blocks.map(b => b.text).join(' '))) {
           return { blocks, via: 'readability', truncated };
         }
       }
@@ -331,7 +340,7 @@ export async function fetchArticleBlocks(url, opts = {}) {
         const md = await res.text();
         const rawBlocks = extractBlocksFromMarkdown(md);
         const { blocks, totalChars, truncated } = capBlocks(rawBlocks, maxChars);
-        if (totalChars >= MIN_BODY_CHARS) {
+        if (totalChars >= MIN_BODY_CHARS && !isBotChallengeText(blocks.map(b => b.text).join(' '))) {
           return { blocks, via: 'jina', truncated };
         }
       }

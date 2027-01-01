@@ -6,6 +6,7 @@ import path from 'node:path';
 import {
   isMostlyChinese,
   isSignInUrl,
+  isBotChallengeText,
   extractBlocksFromHtml,
   extractBlocksFromMarkdown,
   trimTrailingChrome,
@@ -33,6 +34,12 @@ test('isSignInUrl: 识别登录/注册路径，不误伤普通文章', () => {
   assert.equal(isSignInUrl('https://example.com/wp-login.php'), true);
   assert.equal(isSignInUrl('https://example.com/news/sso-products-update'), false);
   assert.equal(isSignInUrl('https://example.com/authors/jane-doe'), false);
+});
+
+test('isBotChallengeText: 拦截 Anubis/Cloudflare 人机验证页，不误杀正常长文', () => {
+  assert.equal(isBotChallengeText('This is a measure against bots and malicious requests. Please note that Anubis requires the use of modern JavaScript features.'), true);
+  assert.equal(isBotChallengeText('Checking if the site connection is secure. Enable JavaScript and cookies to continue.'), true);
+  assert.equal(isBotChallengeText('Eaton launched a 13.8 kV solid-state transformer for AI data centers.'), false);
 });
 
 test('extractBlocksFromHtml: Readability 提取正文段落与小标题', () => {
