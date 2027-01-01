@@ -26,14 +26,15 @@ export const DEFAULT_ARTICLES_DIR = path.join(ROOT, 'feeds', 'articles');
 
 export const MIN_BODY_CHARS = 200;
 export const MAX_BODY_CHARS = 30_000;
-const BATCH_CHARS = 8_000;
-const MAX_BLOCKS_PER_BATCH = 25;
+const BATCH_CHARS = 3_000;
+const MAX_BLOCKS_PER_BATCH = 8;
 const FETCH_TIMEOUT_MS = 15_000;
 const JINA_TIMEOUT_MS = 20_000;
-const LLM_TIMEOUT_MS = 60_000;
+const LLM_TIMEOUT_MS = 90_000;
 const ARTICLE_SCHEMA_VERSION = 1;
 const DEFAULT_CONCURRENCY = 3;
 const DEFAULT_KEEP_DAYS = 30;
+const MIN_TRANSLATED_RATIO = 0.8;
 
 const BLOCK_TAGS = new Set(['p', 'h2', 'h3', 'h4', 'li', 'blockquote']);
 const CONTAINER_RE = /^(p|h[1-6]|li|blockquote|ul|ol|div|section|article|table|figure|pre)$/i;
@@ -346,7 +347,7 @@ export function batchBlocks(blocks, batchChars = BATCH_CHARS, maxPerBatch = MAX_
   return batches;
 }
 
-const EXTRACTOR_VERSION = 'v2';
+const EXTRACTOR_VERSION = 'v3';
 const PROMPT_VERSION = `${sha256String(buildTranslatePrompt(['sample'], { titleEn: 't' })).slice(0, 12)}-${EXTRACTOR_VERSION}`;
 
 async function callTranslateBatch(segments, meta, opts = {}) {
@@ -441,43 +442,58 @@ async function callTranslateBatch(segments, meta, opts = {}) {
   return { translated: parse(value), fromCache: false };
 }
 
-/** 逐批翻译全部段落；单批失败保留英文原段，预算耗尽立即止损。 */
+/** 逐批翻译全部段落；单批失败时自动二分拆小重译（防长批超时/条数错位），预算耗尽立即止损。 */
 export async function translateBlocks(blocks, event, opts = {}) {
   const batches = batchBlocks(blocks, opts.batchChars ?? BATCH_CHARS, opts.maxPerBatch ?? MAX_BLOCKS_PER_BATCH);
   const out = [];
   let translatedBatches = 0;
   let cachedBatches = 0;
   let budgetExhausted = false;
+  let totalBatches = batches.length;
 
-  for (const batch of batches) {
+  const translateChunk = async (chunk, depth = 0) => {
     if (budgetExhausted) {
-      for (const b of batch) out.push({ type: b.type, en: b.text, zh: '' });
-      continue;
+      for (const b of chunk) out.push({ type: b.type, en: b.text, zh: '' });
+      return false;
     }
-    // 全中文批次无需调用模型
-    if (batch.every(b => isMostlyChinese(b.text))) {
-      for (const b of batch) out.push({ type: b.type, en: b.text, zh: b.text });
-      translatedBatches++;
-      continue;
+    if (chunk.every(b => isMostlyChinese(b.text))) {
+      for (const b of chunk) out.push({ type: b.type, en: b.text, zh: b.text });
+      return true;
     }
     try {
       const { translated, fromCache } = await callTranslateBatch(
-        batch.map(b => b.text),
+        chunk.map(b => b.text),
         { titleEn: event.originalTitle || event.title },
         opts,
       );
-      for (let i = 0; i < batch.length; i++) {
-        out.push({ type: batch[i].type, en: batch[i].text, zh: translated[i] || '' });
+      for (let i = 0; i < chunk.length; i++) {
+        out.push({ type: chunk[i].type, en: chunk[i].text, zh: translated[i] || '' });
       }
-      translatedBatches++;
       if (fromCache) cachedBatches++;
+      return true;
     } catch (e) {
-      if (e?.budgetExhausted) budgetExhausted = true;
-      for (const b of batch) out.push({ type: b.type, en: b.text, zh: '' });
+      if (e?.budgetExhausted) {
+        budgetExhausted = true;
+        for (const b of chunk) out.push({ type: b.type, en: b.text, zh: '' });
+        return false;
+      }
+      // 二分拆批兜底：单批超过 1 段且尚未拆到底时，对半拆成两小批分别重译
+      if (chunk.length > 1 && depth < 2) {
+        const mid = Math.ceil(chunk.length / 2);
+        const ok1 = await translateChunk(chunk.slice(0, mid), depth + 1);
+        const ok2 = await translateChunk(chunk.slice(mid), depth + 1);
+        return ok1 && ok2;
+      }
+      for (const b of chunk) out.push({ type: b.type, en: b.text, zh: '' });
+      return false;
     }
+  };
+
+  for (const batch of batches) {
+    if (await translateChunk(batch, 0)) translatedBatches++;
   }
 
-  return { blocks: out, translatedBatches, cachedBatches, totalBatches: batches.length, budgetExhausted };
+  return { blocks: out, translatedBatches, cachedBatches, totalBatches, budgetExhausted };
 }
 
 /** 选出需要生成双语页的英文事件（热点榜 5 + 科研前 3 + 精选 12，去重）。 */
@@ -586,10 +602,12 @@ export async function translateSelectedArticles(featured, daily, opts = {}) {
       const ev = targets[cursor++];
       const outPath = path.join(articlesDir, `${ev.id}.json`);
 
-      // 已有同 URL 且同提示词版本的完整双语缓存文件直接复用（跨日重复上榜 0 抓取 0 计费；改提示词后自动重译）
+      // 已有同 URL 且同版本的完整双语缓存文件才复用（存在空译文段落的坏 partial 不复用，强制重译）
       try {
         const existing = JSON.parse(await fs.readFile(outPath, 'utf8'));
-        if (existing?.url === ev.url && existing?.promptVersion === PROMPT_VERSION && (existing.status === 'translated' || existing.status === 'partial') && Array.isArray(existing.blocks) && existing.blocks.length) {
+        const allBlocksTranslated = Array.isArray(existing?.blocks) && existing.blocks.length > 0
+          && existing.blocks.every(b => typeof b?.zh === 'string' && b.zh.trim().length > 0);
+        if (existing?.url === ev.url && existing?.promptVersion === PROMPT_VERSION && allBlocksTranslated && (existing.status === 'translated' || existing.status === 'partial')) {
           if (existing.titleZh && isMostlyChinese(existing.titleZh)) {
             if (!ev.originalTitle) ev.originalTitle = ev.title;
             ev.title = existing.titleZh;
@@ -645,9 +663,16 @@ export async function translateSelectedArticles(featured, daily, opts = {}) {
         }
       }
 
+      const translatedBlockCount = finalBlocks.filter(b => b.zh && b.zh.trim()).length;
+      const translatedRatio = finalBlocks.length ? translatedBlockCount / finalBlocks.length : 0;
+      if (translatedBlockCount === 0 || translatedRatio < MIN_TRANSLATED_RATIO) {
+        stats.failed++;
+        continue;
+      }
+
       let status;
       if (isExcerpt) status = 'excerpt_only';
-      else if (truncated || tr.translatedBatches < tr.totalBatches) status = 'partial';
+      else if (truncated || translatedBlockCount < finalBlocks.length) status = 'partial';
       else status = 'translated';
 
       const doc = {

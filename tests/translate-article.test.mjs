@@ -270,6 +270,44 @@ test('translateSelectedArticles: 端到端抓取→翻译→写盘→复用缓�
   assert.equal(s2.reused, 1);
   assert.equal(articleFetches, beforeFetches);
   assert.equal(llmCalls, beforeLlm);
+
+  // 二分拆批兜底：单批 > 2 段时强制失败，拆小后全部成功，不留空译文
+  const splitFetch = async (url, init) => {
+    const u = String(url);
+    if (u.includes('/chat/completions')) {
+      const body = JSON.parse(init.body);
+      const m = body.messages[0].content.match(/\{"segments":(\[[\s\S]*?\])\}/);
+      const segs = JSON.parse(m[1]);
+      if (segs.length > 2) {
+        return { ok: true, status: 200, json: async () => ({ choices: [{ message: { content: 'bad json' } }] }) };
+      }
+      return {
+        ok: true,
+        status: 200,
+        json: async () => ({ choices: [{ message: { content: JSON.stringify({ t: segs.map((_, i) => `拆批译文${i + 1}`) }) } }] }),
+      };
+    }
+    return fetchImpl(url, init);
+  };
+  const dailySplit = {
+    date: '2026-12-31',
+    items: [{
+      id: 'evt_split_test',
+      title: 'Split test',
+      originalTitle: 'Split test article',
+      url: 'https://news.example.com/eaton',
+      source: { name: 'Power News' },
+      importance: 90,
+    }],
+  };
+  const ss = await translateSelectedArticles(
+    { date: '2026-12-31', hotEventIds: ['evt_split_test'], featuredEventIds: ['evt_split_test'] },
+    dailySplit,
+    { articlesDir, cfg, fetchImpl: splitFetch, useReceipts: false, useJinaFallback: false },
+  );
+  assert.equal(ss.translated, 1);
+  const docSplit = JSON.parse(await fs.readFile(path.join(articlesDir, 'evt_split_test.json'), 'utf8'));
+  assert.equal(docSplit.blocks.every(b => b.zh.startsWith('拆批译文')), true);
 });
 
 test('pruneArticles: 清理超期双语文件、保留近期文件', async () => {
