@@ -68,6 +68,9 @@ const TRAILING_CHROME_RE = [
   /^[←<-]\s*back to (?:all )?news$/i,
   /^open free account$/i,
   /^view .{1,40}['’]s profile$/i,
+  /^©\s*.{1,60}$/,
+  /^next story\b/i,
+  /^(?:增值电信业务经营许可证|.*(?:ICP备|公网安备)).{0,80}$/,
 ];
 const AUTHOR_WORD_RE = /^(?:authors?|byline|dateline|writtenby)$/;
 
