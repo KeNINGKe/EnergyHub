@@ -40,7 +40,7 @@ const BLOCK_TAGS = new Set(['p', 'h2', 'h3', 'h4', 'li', 'blockquote']);
 const CONTAINER_RE = /^(p|h[1-6]|li|blockquote|ul|ol|div|section|article|table|figure|pre)$/i;
 const AUTH_PATH = /(?:^|\/)(?:login|log-in|log_in|signin|sign-in|sign_in|register|signup|sign-up|sign_up|authorize|oauth2?|sso|auth|wp-login(?:\.php)?)(?:\/|$|\.(?:php|aspx?|html?|jsp))/i;
 const NOISE_CLASS_RE = /\b(newsletter|signup|sign-up|subscribe|related|recommend|comment|share|social|promo|affiliate|advert|ad-slot|sidebar|author-bio|breadcrumb|pagination|tag-list|cookie|consent)\b/i;
-const NOISE_TEXT_RE = /^(when you purchase through links on our site|stay on the cutting edge|get .* newsletter|sign up for .* newsletter|contact me with news and offers|receive email from us|follow .* on google news|download the .* app|read more:|also read:|related articles?|advertisement|sponsored content)|straight to your inbox\.?$/i;
+const NOISE_TEXT_RE = /^(when you purchase through links on our site|stay on the cutting edge|get .* newsletter|sign up for .* newsletter|contact me with news and offers|receive email from us|follow .* on google news|download the .* app|ftc:\s*we use income earning|read more:|also read:|related articles?|advertisement|sponsored content)|straight to your inbox\.?$/i;
 
 // 借鉴 AIHOT sanitize.ts TRAILING_CHROME：只从文章末尾逐块剥离无句号的导流/推荐/订阅尾块
 const TRAILING_CHROME_RE = [
@@ -57,6 +57,8 @@ const TRAILING_CHROME_RE = [
   /^share (?:this|on)\b.{0,40}$/i,
   /^follow us\b.{0,40}$/i,
   /^advertisement$/i,
+  /^[←<-]\s*back to (?:all )?news$/i,
+  /^open free account$/i,
 ];
 const AUTHOR_WORD_RE = /^(?:authors?|byline|dateline|writtenby)$/;
 
@@ -92,7 +94,9 @@ function isNoiseNode(node) {
   if (['pre', 'code', 'script', 'style', 'nav', 'aside', 'footer', 'header', 'form', 'noscript', 'svg', 'iframe', 'button', 'template', 'textarea', 'select'].includes(tag)) {
     return true;
   }
-  if (node?.hasAttribute?.('hidden') || node?.getAttribute?.('aria-hidden') === 'true') return true;
+  if (node?.hasAttribute?.('hidden')) return true;
+  // aria-hidden="true" 只跳过非正文容器（如装饰图标/菜单）；部分媒体（如 Tom's Hardware）会给正文 <p class="kiosq-b"> 标 aria-hidden
+  if (!BLOCK_TAGS.has(tag) && node?.getAttribute?.('aria-hidden') === 'true') return true;
   const style = String(node?.getAttribute?.('style') || '').replace(/\s+/g, '').toLowerCase();
   if (/(?:^|;)(?:display:none|visibility:hidden)(?:;|$)/.test(style)) return true;
   const cls = String(node?.getAttribute?.('class') || '');
