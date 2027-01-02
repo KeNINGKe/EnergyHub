@@ -36,9 +36,10 @@ test('isSignInUrl: 识别登录/注册路径，不误伤普通文章', () => {
   assert.equal(isSignInUrl('https://example.com/authors/jane-doe'), false);
 });
 
-test('isBotChallengeText: 拦截 Anubis/Cloudflare 人机验证页，不误杀正常长文', () => {
+test('isBotChallengeText: 拦截 Anubis/Cloudflare 人机验证页与排障提示，不误杀正常长文', () => {
   assert.equal(isBotChallengeText('This is a measure against bots and malicious requests. Please note that Anubis requires the use of modern JavaScript features.'), true);
   assert.equal(isBotChallengeText('Checking if the site connection is secure. Enable JavaScript and cookies to continue.'), true);
+  assert.equal(isBotChallengeText('If the steps above fail, please refer to Cloudflare troubleshooting documentation on how to disable browser extensions.'), true);
   assert.equal(isBotChallengeText('Eaton launched a 13.8 kV solid-state transformer for AI data centers.'), false);
 });
 
@@ -182,8 +183,9 @@ test('translateSelectedArticles: 端到端抓取→翻译→写盘→复用缓�
   assert.equal(s1.excerptOnly, 1);
   assert.equal(s1.failed, 0);
   assert.equal(daily.items[0].hasArticle, true);
-  assert.equal(daily.items[1].hasArticle, true);
-  assert.equal(llmCalls, 2);
+  // 抓不到真实正文时不再生成空壳双语页，保留直链原文（hasArticle 不为 true）
+  assert.equal(Boolean(daily.items[1].hasArticle), false);
+  assert.equal(llmCalls, 1);
 
   const docFull = JSON.parse(await fs.readFile(path.join(articlesDir, 'evt_full.json'), 'utf8'));
   assert.equal(docFull.status, 'translated');
@@ -193,11 +195,8 @@ test('translateSelectedArticles: 端到端抓取→翻译→写盘→复用缓�
   assert.equal(docFull.blocks[0].zh, '中文译文段落2');
   assert.match(docFull.blocks[0].en, /UL-certified/);
 
-  const docPaywall = JSON.parse(await fs.readFile(path.join(articlesDir, 'evt_paywall.json'), 'utf8'));
-  assert.equal(docPaywall.status, 'excerpt_only');
-  assert.equal(docPaywall.blocks.length, 1);
-  assert.equal(docPaywall.titleZh, '中文译文段落1');
-  assert.equal(docPaywall.blocks[0].zh, '中文译文段落2');
+  const paywallExists = await fs.access(path.join(articlesDir, 'evt_paywall.json')).then(() => true, () => false);
+  assert.equal(paywallExists, false, '抓不到正文时不落盘空壳文件');
 
   // MyMemory 漏翻标题（ev.title 仍是英文）时，顺带用同一批 LLM 补翻并回填 ev.title
   const dailyMissedTitle = {

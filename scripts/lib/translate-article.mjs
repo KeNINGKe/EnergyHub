@@ -40,14 +40,14 @@ const BLOCK_TAGS = new Set(['p', 'h2', 'h3', 'h4', 'li', 'blockquote']);
 const CONTAINER_RE = /^(p|h[1-6]|li|blockquote|ul|ol|div|section|article|table|figure|pre)$/i;
 const AUTH_PATH = /(?:^|\/)(?:login|log-in|log_in|signin|sign-in|sign_in|register|signup|sign-up|sign_up|authorize|oauth2?|sso|auth|wp-login(?:\.php)?)(?:\/|$|\.(?:php|aspx?|html?|jsp))/i;
 const NOISE_CLASS_RE = /\b(newsletter|signup|sign-up|subscribe|related|recommend|comment|share|social|promo|affiliate|advert|ad-slot|sidebar|author-bio|breadcrumb|pagination|tag-list|cookie|consent)\b/i;
-const NOISE_TEXT_RE = /^(when you purchase through links on our site|stay on the cutting edge|get .* newsletter|sign up for .* newsletter|subscribe to get the latest|contact me with news and offers|receive email from us|follow .* on google news|download the .* app|ftc:\s*we use income earning|read more:|also read:|related articles?|advertisement|sponsored content)|straight to your inbox\.?$/i;
+const NOISE_TEXT_RE = /^(when you purchase through links on our site|stay on the cutting edge|get .* newsletter|sign up for .* newsletter|subscribe to get the latest|contact me with news and offers|receive email from us|follow .* on google news|download the .* app|ftc:\s*we use income earning|this content is protected by copyright|read more:|also read:|related articles?|advertisement|sponsored content)|straight to your inbox\.?$/i;
 
-// 拦截反爬/人机验证页（HTTP 200 但正文其实是 Anubis / Cloudflare / JS 验证提示，不能当新闻翻译）
-const BOT_CHALLENGE_RE = /(?:measure against bots|anubis requires the use of modern javascript|checking if the site connection is secure|verify you are human|enable javascript and cookies to continue|please enable cookies|just a moment\.\.\.|attention required!\s*\|\s*cloudflare|ddos protection by cloudflare)/i;
+// 拦截反爬/人机验证页（HTTP 200 或 Jina 抓回的 Anubis / Cloudflare / WAF 验证与排障提示，不能当新闻翻译）
+const BOT_CHALLENGE_RE = /(?:measure against bots|anubis requires the use of modern javascript|checking if the site connection is secure|verify you are human|enable javascript and cookies to continue|please enable cookies|just a moment\.\.\.|attention required!\s*\|\s*cloudflare|ddos protection by cloudflare|cloudflare.{0,40}troubleshoot|disable browser extensions|performance\s*&\s*security by cloudflare|sorry,\s*you have been blocked|please complete the security check|ray id:\s*[0-9a-f]+)/i;
 
 export function isBotChallengeText(text) {
   const s = String(text || '');
-  return s.length < 2500 && BOT_CHALLENGE_RE.test(s);
+  return s.length < 4000 && BOT_CHALLENGE_RE.test(s);
 }
 
 // 借鉴 AIHOT sanitize.ts TRAILING_CHROME：只从文章末尾逐块剥离无句号的导流/推荐/订阅尾块
@@ -71,6 +71,7 @@ const TRAILING_CHROME_RE = [
   /^©\s*.{1,60}$/,
   /^next story\b/i,
   /^(?:增值电信业务经营许可证|.*(?:ICP备|公网安备)).{0,80}$/,
+  /^[\p{Emoji}\s]*explore related coverage$/iu,
 ];
 const AUTHOR_WORD_RE = /^(?:authors?|byline|dateline|writtenby)$/;
 
@@ -409,7 +410,7 @@ export function batchBlocks(blocks, batchChars = BATCH_CHARS, maxPerBatch = MAX_
   return batches;
 }
 
-const EXTRACTOR_VERSION = 'v4';
+const EXTRACTOR_VERSION = 'v5';
 const PROMPT_VERSION = `${sha256String(buildTranslatePrompt(['sample'], { titleEn: 't' })).slice(0, 12)}-${EXTRACTOR_VERSION}`;
 
 /** 检测模型是否偷懒把长英文段落原样照抄返回（视为未翻译，交补译兜底）。 */
@@ -758,20 +759,15 @@ export async function translateSelectedArticles(featured, daily, opts = {}) {
       if (stats.budgetExhausted) continue;
 
       const fetched = await fetchArticleBlocks(ev.url, opts);
-      let rawBlocks = fetched.blocks;
-      let via = fetched.via;
-      let truncated = fetched.truncated;
-      let isExcerpt = false;
+      const rawBlocks = fetched.blocks;
+      const via = fetched.via;
+      const truncated = fetched.truncated;
 
+      // 抓不到真实正文（付费墙/强反爬）时不再生成只有一句标题重复的空壳双语页，
+      // 直接跳过并保持 hasArticle=false，让钉钉和首页直链原文。
       if (!rawBlocks.length) {
-        const fallbackText = cleanText(ev.summary || '');
-        if (!fallbackText) {
-          stats.failed++;
-          continue;
-        }
-        rawBlocks = [{ type: 'p', text: fallbackText }];
-        via = 'excerpt';
-        isExcerpt = true;
+        stats.excerptOnly++;
+        continue;
       }
 
       // 统一把英文原标题捎带进同一批 LLM 翻译（0 额外调用），替代 MyMemory 机翻并统一术语/单位风格
@@ -804,8 +800,7 @@ export async function translateSelectedArticles(featured, daily, opts = {}) {
       }
 
       let status;
-      if (isExcerpt) status = 'excerpt_only';
-      else if (truncated || translatedBlockCount < finalBlocks.length) status = 'partial';
+      if (truncated || translatedBlockCount < finalBlocks.length) status = 'partial';
       else status = 'translated';
 
       const doc = {
