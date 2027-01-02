@@ -1,0 +1,162 @@
+{
+  "schemaVersion": 1,
+  "promptVersion": "941e787d8ae2-v6",
+  "id": "evt_ad5d4f26b1d3",
+  "date": "2027-01-03",
+  "generatedAt": "2027-01-02T20:41:31.654Z",
+  "status": "translated",
+  "via": "readability",
+  "titleZh": "施耐德：AI 供电“已触及物理极限”",
+  "titleEn": "‘We’ve reached the limits of physics’ on AI power, Schneider says",
+  "url": "https://thenextweb.com/news/ai-data-centres-800-volt-power-solid-state-transformers",
+  "source": {
+    "name": "SST 机构动态",
+    "type": "media",
+    "isPrimary": false,
+    "id": "thenextweb.com"
+  },
+  "topic": "chips-compute",
+  "publishedAt": "2027-01-02T12:09:19.000Z",
+  "blocks": [
+    {
+      "type": "p",
+      "en": "Some data centre operators are planning AI racks that will use 1 megawatt of power each, The Register reports. A traditional server rack needs 10 kilowatts or less. Today’s data centre wiring was not built for that, so the industry is getting ready to move to 800-volt power.",
+      "zh": "据 The Register 报道，一些数据中心运营商正在规划每个功耗将达 1 MW 的 AI 机柜。传统服务器机柜的功耗在 10 kW 或以下。如今的数据中心布线并非为此而建，因此行业正准备转向 800 V 供电。"
+    },
+    {
+      "type": "p",
+      "en": "“We’ve reached the limits of physics,” Steve Carlini, a vice president at French energy company Schneider Electric, told The Register.",
+      "zh": "法国能源公司施耐德电气（Schneider Electric）副总裁 Steve Carlini 告诉 The Register：“我们已经触及物理极限。”"
+    },
+    {
+      "type": "p",
+      "en": "Cooling is not the main problem, he said. Getting the power to the servers is.",
+      "zh": "他表示，散热并不是主要问题，如何把电力输送到服务器才是。"
+    },
+    {
+      "type": "h2",
+      "en": "Why 800 volts",
+      "zh": "为什么是 800 V"
+    },
+    {
+      "type": "p",
+      "en": "Raise the voltage, and the same power needs less current. Less current means thinner cables and less energy lost as heat.",
+      "zh": "提高电压后，输送同样的功率所需的电流更小。电流更小，意味着电缆可以更细，以热量形式损耗的电能也更少。"
+    },
+    {
+      "type": "p",
+      "en": "Nvidia has pushed for the switch since May 2025. Its AI racks run on 54 volts inside. At that voltage, a 1-megawatt rack would need up to 200kg of copper bars just to carry the electricity, Nvidia says. Others want to replace the copper altogether, with superconducting cables.",
+      "zh": "自 2025 年 5 月以来，英伟达（Nvidia）一直在推动这一转变。其 AI 机柜内部以 54 V 电压运行。英伟达表示，在该电压下，一个 1 MW 机柜仅输送电力就需要多达 200kg 的铜排。另有一些厂商则希望用超导电缆彻底取代铜。"
+    },
+    {
+      "type": "h2",
+      "en": "A new kind of transformer",
+      "zh": "一种新型变压器"
+    },
+    {
+      "type": "p",
+      "en": "Electricity reaches a large data centre at tens of thousands of volts. It then goes through several machines that lower the voltage step by step, and each one wastes a little.",
+      "zh": "电力以数万伏的电压送达大型数据中心，随后要经过多台设备逐级降压，每经过一级都会损耗一点。"
+    },
+    {
+      "type": "p",
+      "en": "A solid-state transformer does most of that work in one step. It uses fast electronic switches, made from a material called silicon carbide, and can be smaller and lighter than a normal transformer. German companies Siemens and Reinhausen are developing one together. Chipmaker Infineon is working with US company SolarEdge. Infineon listed silicon carbide among the products of its new Dresden chip factory. Their rival Eaton already has one on the market, since 16 December.",
+      "zh": "固态变压器可以一步完成其中大部分工作。它采用由碳化硅制成的快速电子开关，体积可以比传统变压器更小、重量更轻。德国西门子（Siemens）与Reinhausen正在联合开发这种设备；芯片制造商英飞凌（Infineon）则与美国公司SolarEdge合作。英飞凌已将碳化硅列入其德累斯顿新芯片工厂的产品清单。而它们的竞争对手伊顿（Eaton）自12月16日起已有产品上市。"
+    },
+    {
+      "type": "p",
+      "en": "There is also a simpler option, called a sidecar. Here is how the two compare.",
+      "zh": "还有一种更简单的方案，叫做sidecar（边车）。下面是两者的对比。"
+    },
+    {
+      "type": "table",
+      "headersEn": [
+        "",
+        "Sidecar",
+        "Solid-state transformer"
+      ],
+      "headersZh": [
+        "",
+        "Sidecar",
+        "固态变压器"
+      ],
+      "rows": [
+        [
+          "What it is",
+          "A rack of power supplies next to the servers",
+          "One device between the grid and the servers"
+        ],
+        [
+          "Changes to the building",
+          "Few",
+          "Many"
+        ],
+        [
+          "Energy saved",
+          "Little",
+          "More, its makers say"
+        ],
+        [
+          "Who goes first",
+          "Most early projects, from 2027",
+          "Very few in 2027"
+        ]
+      ]
+    },
+    {
+      "type": "p",
+      "en": "SolarEdge says that its design will cut the power lost on the way to the rack from 12% to less than 1%. It wants to sell these machines, so that is a sales claim too. Nvidia’s own estimate for 800 volts is more modest: up to 5% better efficiency from end to end.",
+      "zh": "SolarEdge 表示，其设计能把电力输送到机柜途中的损耗从 12% 降到 1% 以下。该公司要销售这类设备，所以这话也带有销售宣传的成分。英伟达自己对 800 伏的估计则更为保守：端到端效率最多提升 5%。"
+    },
+    {
+      "type": "p",
+      "en": "Any saving would help. The biggest US power grid has fallen short of supply targets for 2029, and it says that data centres are the main reason demand is growing.",
+      "zh": "无论节省多少都有帮助。美国最大的电网未能实现 2029 年的供电目标，并表示数据中心是用电需求增长的主要原因。"
+    },
+    {
+      "type": "h2",
+      "en": "It will start small",
+      "zh": "初期规模有限"
+    },
+    {
+      "type": "p",
+      "en": "Even a company that makes the new transformers expects a slow start. Sites built around them are called “DC native”, because they run on direct current (DC) from the point where power comes in.",
+      "zh": "就连生产这种新型变压器的公司也预计起步阶段会比较缓慢。围绕这类变压器建设的站点被称为“直流原生”（DC native），因为从电力接入点开始，整个站点便依靠直流电（DC）运行。"
+    },
+    {
+      "type": "p",
+      "en": "“In 2027, DC native is very small because we expect the first wave to take the easier route,” SolarEdge co-founder Meir Adest told eeNews Europe in November.",
+      "zh": "“到2027年，原生直流的规模会非常小，因为我们预计第一波会走更容易的路线，”SolarEdge联合创始人Meir Adest于11月对eeNews Europe表示。"
+    },
+    {
+      "type": "p",
+      "en": "China may be ahead. Energy company Envision says that its 800-volt system has been running in a large AI data centre in Ulanqab since August.",
+      "zh": "中国可能已经领先。能源公司远景（Envision）表示，其800伏系统自8月起已在乌兰察布一座大型AI数据中心运行。"
+    },
+    {
+      "type": "p",
+      "en": "Nvidia’s schedule is another question. It planned full production of 800-volt data centres for 2027, together with its next big rack, Kyber. In July, research firm SemiAnalysis said that Kyber had slipped to 2028. Nvidia told Tom’s Hardware that its roadmap was “intact”, but gave no details.",
+      "zh": "英伟达（Nvidia）的时间表则是另一回事。该公司原计划在2027年实现800伏数据中心的全面量产，并同步推出其下一代大型机架Kyber。7月，研究机构SemiAnalysis表示，Kyber已推迟至2028年。英伟达对Tom's Hardware表示其路线图“完好无损”，但未透露细节。"
+    },
+    {
+      "type": "h2",
+      "en": "Safety rules are not ready",
+      "zh": "安全规则尚未就绪"
+    },
+    {
+      "type": "p",
+      "en": "Direct current also changes the risks. When a fault makes electricity jump through the air, alternating current helps to put out the spark. Direct current does not, so the spark can keep burning.",
+      "zh": "直流电也改变了风险。当故障导致电流在空气中跳弧时，交流电有助于熄灭电弧，直流电则不然，因此电弧可能持续燃烧。"
+    },
+    {
+      "type": "p",
+      "en": "The industry still has no agreed way to calculate how dangerous such an accident would be, trade publication DCD wrote in December. It added that fewer machines do not guarantee lower losses. Swapping a part in a server, a routine job today, might need a qualified technician in protective gear.",
+      "zh": "行业刊物DCD在12月撰文指出，业界至今没有一致认可的方法来计算此类事故会有多危险。文章还称，机器更少并不保证损失更低。在服务器中更换部件如今是例行工作，届时可能需要穿戴防护装备的合格技术人员来操作。"
+    },
+    {
+      "type": "p",
+      "en": "SolarEdge told The Register that it expects two-thirds of new data centre capacity to use 800 volts by 2030. First, its own transformer has to work outside the lab. It plans to start pilot projects with customers this year.",
+      "zh": "SolarEdge对The Register表示，预计到2030年，三分之二的新建数据中心容量将采用800伏。首先，其自研的变压器必须走出实验室投入实际应用。该公司计划今年启动客户试点项目。"
+    }
+  ]
+}
