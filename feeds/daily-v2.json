@@ -1,18 +1,18 @@
 {
   "schemaVersion": 2,
   "date": "2027-01-02",
-  "generatedAt": "2027-01-01T20:37:46.076Z",
+  "generatedAt": "2027-01-02T00:58:03.196Z",
   "status": "ok",
   "stats": {
     "sourcesTotal": 90,
     "sourcesSucceeded": 81,
-    "articlesFetched": 850,
-    "eventsPublished": 222
+    "articlesFetched": 845,
+    "eventsPublished": 225
   },
   "items": [
     {
       "id": "evt_4fd00b77a5eb",
-      "title": "报告称：谷歌TPU成为英伟达在AI竞赛中的头号对手，2026年年中算力占比超25%",
+      "title": "报告称，在人工智能竞赛中，谷歌的TPU已成为英伟达的主要竞争对手，到2026年中期，其计算量将超过25%。",
       "originalTitle": " Google's TPUs emerge as Nvidia's chief rival in the AI race with over 25% of compute in mid-2026, report claims ",
       "url": "https://www.tomshardware.com/tech-industry/artificial-intelligence/googles-tpus-emerge-as-nvidias-chief-rival-in-the-ai-race-with-over-25-percent-of-compute-in-mid-2026-report-claims-the-green-team-slid-slightly-but-still-provided-over-62-percent-of-ai-compute",
       "summary": "According to Epoch AI's market share estimates, Google's TPUs commanded more than a quarter of AI compute capacity in the middle of 2026, e…",
@@ -42,11 +42,10 @@
       },
       "independentSourceCount": 1,
       "publishedAt": "2027-01-01T15:00:00.000Z",
-      "discoveredAt": "2027-01-01T20:37:46.076Z",
+      "discoveredAt": "2027-01-02T00:58:03.196Z",
       "relatedSources": [],
       "wechat": false,
-      "research": false,
-      "hasArticle": true
+      "research": false
     },
     {
       "id": "evt_ead698d1fa3a",
@@ -83,7 +82,7 @@
       },
       "independentSourceCount": 4,
       "publishedAt": "2026-12-29T01:20:16.000Z",
-      "discoveredAt": "2027-01-01T20:37:46.076Z",
+      "discoveredAt": "2027-01-02T00:58:03.196Z",
       "relatedSources": [
         {
           "name": "英维克",
@@ -108,8 +107,46 @@
       "research": false
     },
     {
+      "id": "evt_ddadca87c667",
+      "title": "Kehua Tech在全球中国品牌PCS（>750 kW）出货量中排名第一，彰显其在大型储能领域的强劲实力",
+      "originalTitle": "Kehua Tech Ranks No. 1 in Global PCS (>750 kW) Shipments Among Chinese Brands, Reinforcing Its Strength in Utility-Scale Energy Storage",
+      "url": "https://cleantechnica.com/2027/01/01/kehua-tech-ranks-no-1-in-global-pcs-750-kw-shipments-among-chinese-brands-reinforcing-its-strength-in-utility-scale-energy-storage/",
+      "summary": "XIAMEN, China — According to the Energy Storage Inverter (PCS) Report 2026 published by S&P Global Energy, Kehua Tech ranks No. 1 in global…",
+      "whyItMatters": "储能；关键数字 750kW；关联 科华数据、Kehua、科华；地区 中国；媒体 CleanTechnica",
+      "topic": "energy-storage",
+      "tags": [],
+      "region": "中国",
+      "entities": [
+        "科华数据",
+        "Kehua",
+        "科华"
+      ],
+      "metrics": [
+        {
+          "label": "Global PCS (>",
+          "value": 750,
+          "unit": "kW"
+        }
+      ],
+      "impact": "unknown",
+      "importance": 5,
+      "source": {
+        "name": "CleanTechnica",
+        "type": "media",
+        "isPrimary": false,
+        "id": "cleantechnica.com"
+      },
+      "independentSourceCount": 1,
+      "publishedAt": "2027-01-01T21:30:18.000Z",
+      "discoveredAt": "2027-01-02T00:58:03.196Z",
+      "relatedSources": [],
+      "wechat": false,
+      "research": false,
+      "hasArticle": true
+    },
+    {
       "id": "evt_61d3b8c65d08",
-      "title": "2026年太阳能年鉴：日本押注钙钛矿，重塑太阳能产业",
+      "title": "《2026年太阳能年鉴》：日本押注钙钛矿，以重塑其太阳能产业",
       "originalTitle": "Solar Yearbook 2026: Japan bets on perovskites to reshape its solar industry",
       "url": "https://www.pv-magazine.com/2027/01/01/solar-yearbook-2026-japan-bets-on-perovskites-to-reshape-its-solar-industry/",
       "summary": "Japan accelerated its push into perovskite solar in 2026, prioritizing next-generation photovoltaics through new subsidies, research fundin…",
@@ -137,15 +174,14 @@
       },
       "independentSourceCount": 1,
       "publishedAt": "2027-01-01T15:00:00.000Z",
-      "discoveredAt": "2027-01-01T20:37:46.076Z",
+      "discoveredAt": "2027-01-02T00:58:03.196Z",
       "relatedSources": [],
       "wechat": false,
-      "research": false,
-      "hasArticle": true
+      "research": false
     },
     {
       "id": "evt_1bc694352686",
-      "title": "初创公司的免费 DLSS 竞品为 Nvidia、AMD 和 Intel GPU 带来 AI 超分辨率与光线重建",
+      "title": "初创公司的免费DLSS竞争对手将AI超分和光线重建技术带到Nvidia、AMD和Intel的GPU上",
       "originalTitle": " Startup's free DLSS rival brings AI upscaling and ray reconstruction to Nvidia, AMD, and Intel GPUs ",
       "url": "https://www.tomshardware.com/pc-components/gpus/startups-free-dlss-rival-brings-ai-upscaling-and-ray-reconstruction-to-nvidia-amd-and-intel-gpus-claims-up-to-30-percent-speed-lead-over-nvidia-but-only-at-native-4k",
       "summary": "Apex Compute adds Super Resolution and Ray Reconstruction to its free DLSS alternative for Nvidia, AMD, and Intel GPUs.",
@@ -169,11 +205,10 @@
       },
       "independentSourceCount": 1,
       "publishedAt": "2027-01-01T14:00:00.000Z",
-      "discoveredAt": "2027-01-01T20:37:46.076Z",
+      "discoveredAt": "2027-01-02T00:58:03.196Z",
       "relatedSources": [],
       "wechat": false,
-      "research": false,
-      "hasArticle": true
+      "research": false
     },
     {
       "id": "evt_1d7b6ca9a674",
@@ -205,7 +240,7 @@
       },
       "independentSourceCount": 2,
       "publishedAt": "2026-12-30T01:10:59.000Z",
-      "discoveredAt": "2027-01-01T20:37:46.076Z",
+      "discoveredAt": "2027-01-02T00:58:03.196Z",
       "relatedSources": [
         {
           "name": "曙光数创",
@@ -248,14 +283,14 @@
       },
       "independentSourceCount": 1,
       "publishedAt": "2027-01-01T14:27:10.000Z",
-      "discoveredAt": "2027-01-01T20:37:46.076Z",
+      "discoveredAt": "2027-01-02T00:58:03.196Z",
       "relatedSources": [],
       "wechat": false,
       "research": false
     },
     {
       "id": "evt_d931913b68a8",
-      "title": "德国电池电网费规则历经一年，最终以容量价格收尾",
+      "title": "德国的电池并网费用规则年以容量价格收官",
       "originalTitle": "Germany’s year of battery grid fee rules ends with a capacity price",
       "url": "https://www.ess-news.com/2027/01/01/germanys-year-of-battery-grid-fee-rules-ends-with-a-capacity-price/",
       "summary": "Germany has settled a year of successive drafts with a capacity-based grid charge for batteries from 2029, while only projects past a Dec.…",
@@ -281,11 +316,10 @@
       },
       "independentSourceCount": 1,
       "publishedAt": "2027-01-01T08:30:00.000Z",
-      "discoveredAt": "2027-01-01T20:37:46.076Z",
+      "discoveredAt": "2027-01-02T00:58:03.196Z",
       "relatedSources": [],
       "wechat": false,
-      "research": false,
-      "hasArticle": true
+      "research": false
     },
     {
       "id": "evt_f899d0b0463c",
@@ -314,7 +348,7 @@
       },
       "independentSourceCount": 1,
       "publishedAt": "2026-12-31T08:01:40.000Z",
-      "discoveredAt": "2027-01-01T20:37:46.076Z",
+      "discoveredAt": "2027-01-02T00:58:03.196Z",
       "relatedSources": [],
       "wechat": false,
       "research": false
@@ -349,7 +383,7 @@
       },
       "independentSourceCount": 2,
       "publishedAt": "2026-12-28T09:58:31.000Z",
-      "discoveredAt": "2027-01-01T20:37:46.076Z",
+      "discoveredAt": "2027-01-02T00:58:03.196Z",
       "relatedSources": [
         {
           "name": "储能变流器技术动态",
@@ -391,7 +425,7 @@
       },
       "independentSourceCount": 2,
       "publishedAt": "2026-12-28T15:54:49.000Z",
-      "discoveredAt": "2027-01-01T20:37:46.076Z",
+      "discoveredAt": "2027-01-02T00:58:03.196Z",
       "relatedSources": [
         {
           "name": "英维克",
@@ -405,7 +439,7 @@
     },
     {
       "id": "evt_42f6653bc4db",
-      "title": "特斯拉发布面向数据中心与太阳能的 Powercore 固态变压器",
+      "title": "特斯拉推出适用于数据中心和太阳能的Powercore固态变压器",
       "originalTitle": "Tesla Unveils Powercore Solid-State Transformer for Data Centers, Solar",
       "url": "https://eletric-vehicles.com/tesla/tesla-unveils-powercore-solid-state-transformer-for-data-centers-solar/",
       "summary": "Tesla Unveils Powercore Solid-State Transformer for Data Centers, Solar eletric-vehicles.com",
@@ -428,11 +462,10 @@
       },
       "independentSourceCount": 1,
       "publishedAt": "2026-12-30T13:10:42.000Z",
-      "discoveredAt": "2027-01-01T20:37:46.076Z",
+      "discoveredAt": "2027-01-02T00:58:03.196Z",
       "relatedSources": [],
       "wechat": false,
-      "research": false,
-      "hasArticle": true
+      "research": false
     },
     {
       "id": "evt_7d11db3332e7",
@@ -464,36 +497,7 @@
       },
       "independentSourceCount": 1,
       "publishedAt": "2026-12-29T01:07:37.000Z",
-      "discoveredAt": "2027-01-01T20:37:46.076Z",
-      "relatedSources": [],
-      "wechat": false,
-      "research": false
-    },
-    {
-      "id": "evt_3b2b9009b8a1",
-      "title": "上能电气中诚信ESG评级较上年下降至BBB+，位居申万三级逆变器行业10家公司第8名，高于首航新能等、低于昱能科技等",
-      "originalTitle": "上能电气中诚信ESG评级较上年下降至BBB+，位居申万三级逆变器行业10家公司第8名，高于首航新能等、低于昱能科技等",
-      "url": "https://m.sohu.com/a/1122615862_122014422?scm=10001.325_13-325_13.0.0-0-0-0-0.5_1334",
-      "summary": "上能电气中诚信ESG评级较上年下降至BBB+，位居申万三级逆变器行业10家公司第8名，高于首航新能等、低于昱能科技等 搜狐网",
-      "whyItMatters": "光伏与风电；关联 上能电气；媒体 上能电气",
-      "topic": "solar-wind",
-      "tags": [],
-      "region": "未知",
-      "entities": [
-        "上能电气"
-      ],
-      "metrics": [],
-      "impact": "unknown",
-      "importance": 4,
-      "source": {
-        "name": "上能电气",
-        "type": "media",
-        "isPrimary": false,
-        "id": "m.sohu.com"
-      },
-      "independentSourceCount": 1,
-      "publishedAt": "2026-12-31T21:25:14.000Z",
-      "discoveredAt": "2027-01-01T20:37:46.076Z",
+      "discoveredAt": "2027-01-02T00:58:03.196Z",
       "relatedSources": [],
       "wechat": false,
       "research": false
@@ -528,7 +532,7 @@
       },
       "independentSourceCount": 1,
       "publishedAt": "2026-12-29T02:15:37.000Z",
-      "discoveredAt": "2027-01-01T20:37:46.076Z",
+      "discoveredAt": "2027-01-02T00:58:03.196Z",
       "relatedSources": [],
       "wechat": false,
       "research": false
@@ -563,14 +567,14 @@
       },
       "independentSourceCount": 1,
       "publishedAt": "2026-12-28T04:46:39.000Z",
-      "discoveredAt": "2027-01-01T20:37:46.076Z",
+      "discoveredAt": "2027-01-02T00:58:03.196Z",
       "relatedSources": [],
       "wechat": false,
       "research": false
     },
     {
       "id": "evt_e98add12aa80",
-      "title": "中国刚给特斯拉出了一道电池难题",
+      "title": "中国刚刚给特斯拉出了一个电池难题",
       "originalTitle": "China just handed Tesla a battery problem",
       "url": "https://www.thestreet.com/automotive/china-just-handed-tesla-a-battery-problem",
       "summary": "China just handed Tesla a battery problem TheStreet",
@@ -593,15 +597,14 @@
       },
       "independentSourceCount": 1,
       "publishedAt": "2027-01-01T01:07:24.000Z",
-      "discoveredAt": "2027-01-01T20:37:46.076Z",
+      "discoveredAt": "2027-01-02T00:58:03.196Z",
       "relatedSources": [],
       "wechat": false,
-      "research": false,
-      "hasArticle": true
+      "research": false
     },
     {
       "id": "evt_8b81b0c71032",
-      "title": "特斯拉第三季度交付量超过瑞银的预期——但储能方面的失误让这位分析师保持中立态度",
+      "title": "特斯拉三季度交付量超 UBS 预期——但储能业务不及预期，该分析师维持中性评级",
       "originalTitle": "Tesla’s Q3 Deliveries Beat UBS’ Estimates — But Energy Storage Miss Keeps This Analyst Neutral",
       "url": "https://stocktwits.com/news-articles/markets/equity/tesla-s-q3-deliveries-beat-ubs-estimates-but-energy-storage-miss-keeps-this-analyst-neutral/cZDq2UtRBjj",
       "summary": "Tesla’s Q3 Deliveries Beat UBS’ Estimates — But Energy Storage Miss Keeps This Analyst Neutral Stocktwits",
@@ -624,10 +627,11 @@
       },
       "independentSourceCount": 1,
       "publishedAt": "2027-01-01T04:26:33.000Z",
-      "discoveredAt": "2027-01-01T20:37:46.076Z",
+      "discoveredAt": "2027-01-02T00:58:03.196Z",
       "relatedSources": [],
       "wechat": false,
-      "research": false
+      "research": false,
+      "hasArticle": true
     },
     {
       "id": "evt_79b6fead9046",
@@ -653,7 +657,7 @@
       },
       "independentSourceCount": 1,
       "publishedAt": "2026-12-28T06:54:50.000Z",
-      "discoveredAt": "2027-01-01T20:37:46.076Z",
+      "discoveredAt": "2027-01-02T00:58:03.196Z",
       "relatedSources": [],
       "wechat": false,
       "research": false
@@ -682,7 +686,7 @@
       },
       "independentSourceCount": 1,
       "publishedAt": "2026-12-28T05:08:17.000Z",
-      "discoveredAt": "2027-01-01T20:37:46.076Z",
+      "discoveredAt": "2027-01-02T00:58:03.196Z",
       "relatedSources": [],
       "wechat": false,
       "research": false
@@ -715,7 +719,7 @@
       },
       "independentSourceCount": 1,
       "publishedAt": "2026-12-31T06:12:00.000Z",
-      "discoveredAt": "2027-01-01T20:37:46.076Z",
+      "discoveredAt": "2027-01-02T00:58:03.196Z",
       "relatedSources": [],
       "wechat": false,
       "research": true
@@ -748,14 +752,14 @@
       },
       "independentSourceCount": 1,
       "publishedAt": "2027-01-01T13:00:00.000Z",
-      "discoveredAt": "2027-01-01T20:37:46.076Z",
+      "discoveredAt": "2027-01-02T00:58:03.196Z",
       "relatedSources": [],
       "wechat": false,
       "research": false
     },
     {
       "id": "evt_fdb704ddc1a6",
-      "title": "《2026年太阳能年鉴》：随着制造业的扩张，印度的光伏市场装机量创下历史新高",
+      "title": "2026太阳能年鉴：印度光伏市场装机量创纪录，制造业同步扩张",
       "originalTitle": "Solar Yearbook 2026: India’s PV market hits record installations as manufacturing expands",
       "url": "https://www.pv-magazine.com/2027/01/01/solar-yearbook-2026-indias-pv-market-hits-record-installations-as-manufacturing-expands/",
       "summary": "India’s solar market surged in 2026, with 35.2 GW installed in the first nine months, driven by utility-scale projects, rooftop PV and rapi…",
@@ -786,14 +790,15 @@
       },
       "independentSourceCount": 1,
       "publishedAt": "2027-01-01T11:45:00.000Z",
-      "discoveredAt": "2027-01-01T20:37:46.076Z",
+      "discoveredAt": "2027-01-02T00:58:03.196Z",
       "relatedSources": [],
       "wechat": false,
-      "research": false
+      "research": false,
+      "hasArticle": true
     },
     {
       "id": "evt_7a15b85c512a",
-      "title": "墨西哥在第二轮可再生能源招标中选定11个太阳能项目",
+      "title": "墨西哥第二轮可再生能源招标选定11个太阳能项目",
       "originalTitle": "Mexico selects 11 solar projects in second renewable energy tender",
       "url": "https://www.pv-magazine.com/2027/01/01/mexico-selects-11-solar-projects-in-second-renewable-energy-tender/",
       "summary": "The second round of Mexico's mixed-development program selected 11 solar projects and one wind project totaling 2,701 MW, with planned inve…",
@@ -819,10 +824,11 @@
       },
       "independentSourceCount": 1,
       "publishedAt": "2027-01-01T10:00:00.000Z",
-      "discoveredAt": "2027-01-01T20:37:46.076Z",
+      "discoveredAt": "2027-01-02T00:58:03.196Z",
       "relatedSources": [],
       "wechat": false,
-      "research": false
+      "research": false,
+      "hasArticle": true
     },
     {
       "id": "evt_f06df3508d12",
@@ -862,7 +868,7 @@
       },
       "independentSourceCount": 1,
       "publishedAt": "2027-01-01T08:30:00.000Z",
-      "discoveredAt": "2027-01-01T20:37:46.076Z",
+      "discoveredAt": "2027-01-02T00:58:03.196Z",
       "relatedSources": [],
       "wechat": false,
       "research": false
@@ -900,7 +906,7 @@
       },
       "independentSourceCount": 1,
       "publishedAt": "2027-01-01T07:45:00.000Z",
-      "discoveredAt": "2027-01-01T20:37:46.076Z",
+      "discoveredAt": "2027-01-02T00:58:03.196Z",
       "relatedSources": [],
       "wechat": false,
       "research": false
@@ -938,7 +944,7 @@
       },
       "independentSourceCount": 1,
       "publishedAt": "2027-01-01T10:00:00.000Z",
-      "discoveredAt": "2027-01-01T20:37:46.076Z",
+      "discoveredAt": "2027-01-02T00:58:03.196Z",
       "relatedSources": [],
       "wechat": false,
       "research": false
@@ -971,7 +977,7 @@
       },
       "independentSourceCount": 1,
       "publishedAt": "2027-01-01T07:45:00.000Z",
-      "discoveredAt": "2027-01-01T20:37:46.076Z",
+      "discoveredAt": "2027-01-02T00:58:03.196Z",
       "relatedSources": [],
       "wechat": false,
       "research": false
@@ -1009,14 +1015,14 @@
       },
       "independentSourceCount": 1,
       "publishedAt": "2026-12-28T09:48:32.000Z",
-      "discoveredAt": "2027-01-01T20:37:46.076Z",
+      "discoveredAt": "2027-01-02T00:58:03.196Z",
       "relatedSources": [],
       "wechat": false,
       "research": false
     },
     {
       "id": "evt_3e8ef14c0479",
-      "title": "Inch Cape 海上风电项目首次送电",
+      "title": "Inch Cape首次并网发电",
       "originalTitle": "Inch Cape delivers first power",
       "url": "https://transformer-magazine.com/news/inch-cape-delivers-first-power/",
       "summary": "Onshore and offshore substations are energised at the 1.1 GW wind farm, with full commercial operation targeted for late 2027",
@@ -1042,11 +1048,10 @@
       },
       "independentSourceCount": 1,
       "publishedAt": "2027-01-01T06:01:18.000Z",
-      "discoveredAt": "2027-01-01T20:37:46.076Z",
+      "discoveredAt": "2027-01-02T00:58:03.196Z",
       "relatedSources": [],
       "wechat": false,
-      "research": false,
-      "hasArticle": true
+      "research": false
     },
     {
       "id": "evt_fc023a5accb5",
@@ -1081,7 +1086,7 @@
       },
       "independentSourceCount": 1,
       "publishedAt": "2026-12-29T07:41:05.000Z",
-      "discoveredAt": "2027-01-01T20:37:46.076Z",
+      "discoveredAt": "2027-01-02T00:58:03.196Z",
       "relatedSources": [],
       "wechat": false,
       "research": false
@@ -1111,7 +1116,7 @@
       },
       "independentSourceCount": 1,
       "publishedAt": "2026-12-31T18:00:24.000Z",
-      "discoveredAt": "2027-01-01T20:37:46.076Z",
+      "discoveredAt": "2027-01-02T00:58:03.196Z",
       "relatedSources": [],
       "wechat": false,
       "research": false
@@ -1149,7 +1154,7 @@
       },
       "independentSourceCount": 1,
       "publishedAt": "2027-01-01T16:00:00.000Z",
-      "discoveredAt": "2027-01-01T20:37:46.076Z",
+      "discoveredAt": "2027-01-02T00:58:03.196Z",
       "relatedSources": [],
       "wechat": false,
       "research": false
@@ -1178,7 +1183,7 @@
       },
       "independentSourceCount": 1,
       "publishedAt": "2026-12-30T05:57:09.000Z",
-      "discoveredAt": "2027-01-01T20:37:46.076Z",
+      "discoveredAt": "2027-01-02T00:58:03.196Z",
       "relatedSources": [],
       "wechat": false,
       "research": false
@@ -1208,7 +1213,36 @@
       },
       "independentSourceCount": 1,
       "publishedAt": "2026-12-30T12:07:38.000Z",
-      "discoveredAt": "2027-01-01T20:37:46.076Z",
+      "discoveredAt": "2027-01-02T00:58:03.196Z",
+      "relatedSources": [],
+      "wechat": false,
+      "research": false
+    },
+    {
+      "id": "evt_3b2b9009b8a1",
+      "title": "上能电气中诚信ESG评级较上年下降至BBB+，位居申万三级逆变器行业10家公司第8名，高于首航新能等、低于昱能科技等",
+      "originalTitle": "上能电气中诚信ESG评级较上年下降至BBB+，位居申万三级逆变器行业10家公司第8名，高于首航新能等、低于昱能科技等",
+      "url": "https://m.sohu.com/a/1122615862_122014422?scm=10001.325_13-325_13.0.0-0-0-0-0.5_1334",
+      "summary": "上能电气中诚信ESG评级较上年下降至BBB+，位居申万三级逆变器行业10家公司第8名，高于首航新能等、低于昱能科技等 搜狐网",
+      "whyItMatters": "光伏与风电；关联 上能电气；媒体 上能电气",
+      "topic": "solar-wind",
+      "tags": [],
+      "region": "未知",
+      "entities": [
+        "上能电气"
+      ],
+      "metrics": [],
+      "impact": "unknown",
+      "importance": 3.5,
+      "source": {
+        "name": "上能电气",
+        "type": "media",
+        "isPrimary": false,
+        "id": "m.sohu.com"
+      },
+      "independentSourceCount": 1,
+      "publishedAt": "2026-12-31T21:25:14.000Z",
+      "discoveredAt": "2027-01-02T00:58:03.196Z",
       "relatedSources": [],
       "wechat": false,
       "research": false
@@ -1237,7 +1271,7 @@
       },
       "independentSourceCount": 1,
       "publishedAt": "2026-12-31T12:39:07.000Z",
-      "discoveredAt": "2027-01-01T20:37:46.076Z",
+      "discoveredAt": "2027-01-02T00:58:03.196Z",
       "relatedSources": [],
       "wechat": false,
       "research": false
@@ -1266,7 +1300,7 @@
       },
       "independentSourceCount": 1,
       "publishedAt": "2026-12-31T06:57:14.000Z",
-      "discoveredAt": "2027-01-01T20:37:46.076Z",
+      "discoveredAt": "2027-01-02T00:58:03.196Z",
       "relatedSources": [],
       "wechat": false,
       "research": false
@@ -1295,7 +1329,7 @@
       },
       "independentSourceCount": 1,
       "publishedAt": "2026-12-31T07:16:00.000Z",
-      "discoveredAt": "2027-01-01T20:37:46.076Z",
+      "discoveredAt": "2027-01-02T00:58:03.196Z",
       "relatedSources": [],
       "wechat": false,
       "research": false
@@ -1324,7 +1358,7 @@
       },
       "independentSourceCount": 1,
       "publishedAt": "2026-12-31T05:56:25.000Z",
-      "discoveredAt": "2027-01-01T20:37:46.076Z",
+      "discoveredAt": "2027-01-02T00:58:03.196Z",
       "relatedSources": [],
       "wechat": false,
       "research": false
@@ -1362,7 +1396,7 @@
       },
       "independentSourceCount": 1,
       "publishedAt": "2026-12-29T08:38:49.000Z",
-      "discoveredAt": "2027-01-01T20:37:46.076Z",
+      "discoveredAt": "2027-01-02T00:58:03.196Z",
       "relatedSources": [],
       "wechat": false,
       "research": false
@@ -1395,7 +1429,7 @@
       },
       "independentSourceCount": 2,
       "publishedAt": "2026-12-31T12:50:00.000Z",
-      "discoveredAt": "2027-01-01T20:37:46.076Z",
+      "discoveredAt": "2027-01-02T00:58:03.196Z",
       "relatedSources": [
         {
           "name": "AIDC 项目动态",
@@ -1409,7 +1443,7 @@
     },
     {
       "id": "evt_8b8258411e2f",
-      "title": "AI数据中心排队抢购其燃料电池，Bloom Energy 2026年股价飙升137%。2027年BE股价能否冲上250美元？",
+      "title": "随着人工智能数据中心争相购买其燃料电池，Bloom Energy 的股价在 2026 年飙升了 137%。BE 股票在 2027 年能否达到 250 美元？",
       "originalTitle": "Bloom Energy Soared 137% in 2026 as AI Data Centers Lined Up for Its Fuel Cells. Can BE Stock Hit $250 in 2027?",
       "url": "https://www.theglobeandmail.com/investing/markets/stocks/FCEL/pressreleases/9505837/bloom-energy-soared-137-in-2026-as-ai-data-centers-lined-up-for-its-fuel-cells-can-be-stock-hit-250-in-2027/",
       "summary": "Bloom Energy Soared 137% in 2026 as AI Data Centers Lined Up for Its Fuel Cells. Can BE Stock Hit $250 in 2027? The Globe and Mail",
@@ -1435,15 +1469,14 @@
       },
       "independentSourceCount": 1,
       "publishedAt": "2027-01-01T15:24:25.000Z",
-      "discoveredAt": "2027-01-01T20:37:46.076Z",
+      "discoveredAt": "2027-01-02T00:58:03.196Z",
       "relatedSources": [],
       "wechat": false,
-      "research": false,
-      "hasArticle": true
+      "research": false
     },
     {
       "id": "evt_eea92fd00f40",
-      "title": "2027年顶尖技术",
+      "title": "2027年度顶尖科技",
       "originalTitle": "Top Tech 2027",
       "url": "https://spectrum.ieee.org/special-reports/top-tech-2027/",
       "summary": "2026 will go down as one of the weirder years in tech. On the doorstep of 2027, nobody is quite sure what to expect. But let’s make a few p…",
@@ -1469,49 +1502,11 @@
       },
       "independentSourceCount": 1,
       "publishedAt": "2026-12-30T13:51:35.000Z",
-      "discoveredAt": "2027-01-01T20:37:46.076Z",
+      "discoveredAt": "2027-01-02T00:58:03.196Z",
       "relatedSources": [],
       "wechat": false,
       "research": true,
       "hasArticle": true
-    },
-    {
-      "id": "evt_c48639b7c7ae",
-      "title": "山西省忻州市静乐县首期100MW/100.4MWh共享构网型储能电站项目顺利完成并网",
-      "originalTitle": "山西省忻州市静乐县首期100MW/100.4MWh共享构网型储能电站项目顺利完成并网",
-      "url": "https://mcn.solarbe.com/news/20270101/50042089.html",
-      "summary": "山西省忻州市静乐县首期100MW/100.4MWh共享构网型储能电站项目顺利完成并网 碳索储能网",
-      "whyItMatters": "储能；关键数字 100MW、100.4MWh；媒体 储能变流器技术动态",
-      "topic": "energy-storage",
-      "tags": [],
-      "region": "未知",
-      "entities": [],
-      "metrics": [
-        {
-          "label": "市静乐县首期",
-          "value": 100,
-          "unit": "MW"
-        },
-        {
-          "label": "100MW/",
-          "value": 100.4,
-          "unit": "MWh"
-        }
-      ],
-      "impact": "unknown",
-      "importance": 3.5,
-      "source": {
-        "name": "储能变流器技术动态",
-        "type": "media",
-        "isPrimary": false,
-        "id": "mcn.solarbe.com"
-      },
-      "independentSourceCount": 1,
-      "publishedAt": "2027-01-01T00:22:35.000Z",
-      "discoveredAt": "2027-01-01T20:37:46.076Z",
-      "relatedSources": [],
-      "wechat": false,
-      "research": true
     },
     {
       "id": "evt_c490e026e045",
@@ -1546,7 +1541,7 @@
       },
       "independentSourceCount": 1,
       "publishedAt": "2026-12-29T09:43:21.000Z",
-      "discoveredAt": "2027-01-01T20:37:46.076Z",
+      "discoveredAt": "2027-01-02T00:58:03.196Z",
       "relatedSources": [],
       "wechat": false,
       "research": true
@@ -1579,7 +1574,7 @@
       },
       "independentSourceCount": 1,
       "publishedAt": "2026-12-30T08:30:00.000Z",
-      "discoveredAt": "2027-01-01T20:37:46.076Z",
+      "discoveredAt": "2027-01-02T00:58:03.196Z",
       "relatedSources": [],
       "wechat": false,
       "research": false
@@ -1627,7 +1622,7 @@
       },
       "independentSourceCount": 1,
       "publishedAt": "2026-12-31T02:55:40.000Z",
-      "discoveredAt": "2027-01-01T20:37:46.076Z",
+      "discoveredAt": "2027-01-02T00:58:03.196Z",
       "relatedSources": [],
       "wechat": false,
       "research": false
@@ -1665,7 +1660,7 @@
       },
       "independentSourceCount": 1,
       "publishedAt": "2026-12-30T23:13:41.000Z",
-      "discoveredAt": "2027-01-01T20:37:46.076Z",
+      "discoveredAt": "2027-01-02T00:58:03.196Z",
       "relatedSources": [],
       "wechat": false,
       "research": false
@@ -1692,7 +1687,7 @@
       },
       "independentSourceCount": 1,
       "publishedAt": "2026-12-31T13:00:00.000Z",
-      "discoveredAt": "2027-01-01T20:37:46.076Z",
+      "discoveredAt": "2027-01-02T00:58:03.196Z",
       "relatedSources": [],
       "wechat": false,
       "research": false
@@ -1725,7 +1720,7 @@
       },
       "independentSourceCount": 1,
       "publishedAt": "2026-12-31T09:30:00.000Z",
-      "discoveredAt": "2027-01-01T20:37:46.076Z",
+      "discoveredAt": "2027-01-02T00:58:03.196Z",
       "relatedSources": [],
       "wechat": false,
       "research": false
@@ -1763,7 +1758,7 @@
       },
       "independentSourceCount": 1,
       "publishedAt": "2026-12-31T07:00:00.000Z",
-      "discoveredAt": "2027-01-01T20:37:46.076Z",
+      "discoveredAt": "2027-01-02T00:58:03.196Z",
       "relatedSources": [],
       "wechat": false,
       "research": false
@@ -1806,7 +1801,7 @@
       },
       "independentSourceCount": 1,
       "publishedAt": "2026-12-31T06:20:42.000Z",
-      "discoveredAt": "2027-01-01T20:37:46.076Z",
+      "discoveredAt": "2027-01-02T00:58:03.196Z",
       "relatedSources": [],
       "wechat": false,
       "research": false
@@ -1839,7 +1834,7 @@
       },
       "independentSourceCount": 1,
       "publishedAt": "2026-12-31T07:54:58.000Z",
-      "discoveredAt": "2027-01-01T20:37:46.076Z",
+      "discoveredAt": "2027-01-02T00:58:03.196Z",
       "relatedSources": [],
       "wechat": false,
       "research": false
@@ -1872,7 +1867,7 @@
       },
       "independentSourceCount": 1,
       "publishedAt": "2026-12-30T09:46:14.000Z",
-      "discoveredAt": "2027-01-01T20:37:46.076Z",
+      "discoveredAt": "2027-01-02T00:58:03.196Z",
       "relatedSources": [],
       "wechat": false,
       "research": false
@@ -1899,7 +1894,7 @@
       },
       "independentSourceCount": 2,
       "publishedAt": "2026-12-29T10:12:08.000Z",
-      "discoveredAt": "2027-01-01T20:37:46.076Z",
+      "discoveredAt": "2027-01-02T00:58:03.196Z",
       "relatedSources": [
         {
           "name": "Transformer Magazine",
@@ -1933,14 +1928,14 @@
       },
       "independentSourceCount": 1,
       "publishedAt": "2026-12-31T08:24:08.000Z",
-      "discoveredAt": "2027-01-01T20:37:46.076Z",
+      "discoveredAt": "2027-01-02T00:58:03.196Z",
       "relatedSources": [],
       "wechat": false,
       "research": false
     },
     {
       "id": "evt_a486514c127f",
-      "title": "EVNNPT 洗修古芝变电站投运",
+      "title": "EVNNPT为古芝变电站通电",
       "originalTitle": "EVNNPT energises Cu Chi substation",
       "url": "https://transformer-magazine.com/news/evnnpt-energises-cu-chi-substation/",
       "summary": "New 500 / 220 kV substation in Ho Chi Minh City enters service with a 900 MVA transformer and 220 kV connecting lines",
@@ -1971,11 +1966,10 @@
       },
       "independentSourceCount": 1,
       "publishedAt": "2026-12-31T07:15:58.000Z",
-      "discoveredAt": "2027-01-01T20:37:46.076Z",
+      "discoveredAt": "2027-01-02T00:58:03.196Z",
       "relatedSources": [],
       "wechat": false,
-      "research": false,
-      "hasArticle": true
+      "research": false
     },
     {
       "id": "evt_c77ea8617038",
@@ -2005,7 +1999,7 @@
       },
       "independentSourceCount": 1,
       "publishedAt": "2026-12-30T09:52:56.000Z",
-      "discoveredAt": "2027-01-01T20:37:46.076Z",
+      "discoveredAt": "2027-01-02T00:58:03.196Z",
       "relatedSources": [],
       "wechat": false,
       "research": false
@@ -2038,14 +2032,14 @@
       },
       "independentSourceCount": 1,
       "publishedAt": "2026-12-30T09:33:59.000Z",
-      "discoveredAt": "2027-01-01T20:37:46.076Z",
+      "discoveredAt": "2027-01-02T00:58:03.196Z",
       "relatedSources": [],
       "wechat": false,
       "research": false
     },
     {
       "id": "evt_7a62dfb5821a",
-      "title": "农业泵和工厂不惧严寒，将印度的冬季用电高峰需求推高至252吉瓦",
+      "title": "农用水泵和工厂，而非寒冷天气，将印度冬季峰值用电推升至252 GW",
       "originalTitle": "Farm pumps and factories, not cold, lift India’s winter peak demand to 252 GW",
       "url": "https://www.energycentral.com/r-announcements-l1zjzoox/post/farm-pumps-and-factories-not-cold-lift-india-s-winter-peak-demand-to-KcN7Uc3Y7Wdd8bR",
       "summary": "India’s winter peak has reached about 252 GW, a record built on groundwater pumping and factory load rather than cold weather. On the excha…",
@@ -2076,10 +2070,11 @@
       },
       "independentSourceCount": 1,
       "publishedAt": "2026-12-31T15:23:11.000Z",
-      "discoveredAt": "2027-01-01T20:37:46.076Z",
+      "discoveredAt": "2027-01-02T00:58:03.196Z",
       "relatedSources": [],
       "wechat": false,
-      "research": false
+      "research": false,
+      "hasArticle": true
     },
     {
       "id": "evt_5b8eb4e63011",
@@ -2114,14 +2109,14 @@
       },
       "independentSourceCount": 1,
       "publishedAt": "2026-12-31T17:03:00.000Z",
-      "discoveredAt": "2027-01-01T20:37:46.076Z",
+      "discoveredAt": "2027-01-02T00:58:03.196Z",
       "relatedSources": [],
       "wechat": false,
       "research": false
     },
     {
       "id": "evt_e75895f2b6ca",
-      "title": "超越摩尔定律：展望未来五年的芯片发展和台积电的战略主导地位",
+      "title": "超越摩尔定律：绘制未来五年芯片格局与台积电的战略主导地位",
       "originalTitle": "Beyond Moore’s Law: Mapping the Next Five Years of Chips and TSMC’s Strategic Dominance",
       "url": "https://semiwiki.com/semiconductor-manufacturers/tsmc/378103-beyond-moores-law-mapping-the-next-five-years-of-chips-and-tsmcs-strategic-dominance/",
       "summary": "The semiconductor industry is undergoing a fundamental architectural transition as conventional transistor scaling encounters increasingly…",
@@ -2144,14 +2139,15 @@
       },
       "independentSourceCount": 1,
       "publishedAt": "2027-01-01T14:00:28.000Z",
-      "discoveredAt": "2027-01-01T20:37:46.076Z",
+      "discoveredAt": "2027-01-02T00:58:03.196Z",
       "relatedSources": [],
       "wechat": false,
-      "research": false
+      "research": false,
+      "hasArticle": true
     },
     {
       "id": "evt_7f29a62e1f5f",
-      "title": "AMD 的下一代 RDNA 5 GPU 的计算单元数量可能是旗舰级 RX 9070 XT 的 3 倍——据报道，最新的 Adrenalin 驱动程序最多可容纳 192 个计算单元",
+      "title": "AMD 下一代 RDNA 5 GPU 的计算单元数量或达旗舰 RX 9070 XT 的 3 倍——据称最新 Adrenalin 驱动为多达 192 个计算单元留出了空间",
       "originalTitle": " AMD’s next-gen RDNA 5 GPUs could pack 3X the compute units of the flagship RX 9070 XT — latest Adrenalin driver reportedly leaves room for up to 192 ",
       "url": "https://www.tomshardware.com/pc-components/gpus/amds-next-gen-rdna-5-gpus-could-pack-3x-the-compute-units-of-the-flagship-rx-9070-xt-latest-adrenalin-driver-reportedly-leaves-room-for-up-to-192",
       "summary": "AMD’s Adrenalin 26.12.1 driver reportedly allows 12 shader engines on RDNA 5, enough for a theoretical 192 compute units on next-generation…",
@@ -2173,14 +2169,15 @@
       },
       "independentSourceCount": 1,
       "publishedAt": "2027-01-01T19:10:18.000Z",
-      "discoveredAt": "2027-01-01T20:37:46.076Z",
+      "discoveredAt": "2027-01-02T00:58:03.196Z",
       "relatedSources": [],
       "wechat": false,
-      "research": false
+      "research": false,
+      "hasArticle": true
     },
     {
       "id": "evt_2e5cac0aeaf7",
-      "title": "Anthropic持续不断的隐私风波考验着本地运行人工智能的案例",
+      "title": "Anthropic 持续发酵的隐私风波，正在考验本地运行 AI 的价值",
       "originalTitle": " Anthropic's ongoing privacy firestorm tests the case for locally run AI ",
       "url": "https://www.tomshardware.com/tech-industry/artificial-intelligence/anthropics-ongoing-privacy-firestorm-tests-the-case-for-locally-run-ai-2027-sets-the-stage-for-a-fierce-battle-between-open-weights-and-cloud-models",
       "summary": "Anthropic's ongoing privacy firestorm opens up an important question that's embroiled in regulatory red-tape. Is it worth investing in a lo…",
@@ -2202,10 +2199,11 @@
       },
       "independentSourceCount": 1,
       "publishedAt": "2027-01-01T16:20:00.000Z",
-      "discoveredAt": "2027-01-01T20:37:46.076Z",
+      "discoveredAt": "2027-01-02T00:58:03.196Z",
       "relatedSources": [],
       "wechat": false,
-      "research": false
+      "research": false,
+      "hasArticle": true
     },
     {
       "id": "evt_ffcb6c67c939",
@@ -2232,7 +2230,7 @@
       },
       "independentSourceCount": 1,
       "publishedAt": "2026-12-28T04:19:38.000Z",
-      "discoveredAt": "2027-01-01T20:37:46.076Z",
+      "discoveredAt": "2027-01-02T00:58:03.196Z",
       "relatedSources": [],
       "wechat": false,
       "research": false
@@ -2261,7 +2259,7 @@
       },
       "independentSourceCount": 1,
       "publishedAt": "2026-12-29T01:31:21.000Z",
-      "discoveredAt": "2027-01-01T20:37:46.076Z",
+      "discoveredAt": "2027-01-02T00:58:03.196Z",
       "relatedSources": [],
       "wechat": false,
       "research": false
@@ -2290,7 +2288,7 @@
       },
       "independentSourceCount": 1,
       "publishedAt": "2026-12-26T23:18:28.000Z",
-      "discoveredAt": "2027-01-01T20:37:46.076Z",
+      "discoveredAt": "2027-01-02T00:58:03.196Z",
       "relatedSources": [],
       "wechat": false,
       "research": false
@@ -2321,7 +2319,7 @@
       },
       "independentSourceCount": 1,
       "publishedAt": "2026-12-28T06:13:19.000Z",
-      "discoveredAt": "2027-01-01T20:37:46.076Z",
+      "discoveredAt": "2027-01-02T00:58:03.196Z",
       "relatedSources": [],
       "wechat": false,
       "research": false
@@ -2350,7 +2348,7 @@
       },
       "independentSourceCount": 1,
       "publishedAt": "2026-12-28T08:00:00.000Z",
-      "discoveredAt": "2027-01-01T20:37:46.076Z",
+      "discoveredAt": "2027-01-02T00:58:03.196Z",
       "relatedSources": [],
       "wechat": false,
       "research": false
@@ -2388,7 +2386,7 @@
       },
       "independentSourceCount": 1,
       "publishedAt": "2026-12-30T05:52:00.000Z",
-      "discoveredAt": "2027-01-01T20:37:46.076Z",
+      "discoveredAt": "2027-01-02T00:58:03.196Z",
       "relatedSources": [],
       "wechat": false,
       "research": false
@@ -2415,51 +2413,8 @@
       },
       "independentSourceCount": 1,
       "publishedAt": "2026-12-31T06:12:53.000Z",
-      "discoveredAt": "2027-01-01T20:37:46.076Z",
+      "discoveredAt": "2027-01-02T00:58:03.196Z",
       "relatedSources": [],
-      "wechat": false,
-      "research": false
-    },
-    {
-      "id": "evt_0d25e9286bf1",
-      "title": "12月28日光伏ETF汇添富基金份额增加400万份，重仓股特变电工、隆基绿能、阳光电源_基金提醒_雷达",
-      "originalTitle": "12月28日光伏ETF汇添富基金份额增加400万份，重仓股特变电工、隆基绿能、阳光电源_基金提醒_雷达",
-      "url": "https://stock.stockstar.com/RB2026122900006192.shtml",
-      "summary": "12月28日光伏ETF汇添富基金份额增加400万份，重仓股特变电工、隆基绿能、阳光电源_基金提醒_雷达 证券之星",
-      "whyItMatters": "光伏与风电；关联 阳光电源、特变电工；媒体 特变电工",
-      "topic": "solar-wind",
-      "tags": [],
-      "region": "未知",
-      "entities": [
-        "阳光电源",
-        "特变电工"
-      ],
-      "metrics": [],
-      "impact": "unknown",
-      "importance": 3,
-      "source": {
-        "name": "特变电工",
-        "type": "media",
-        "isPrimary": false,
-        "id": "stock.stockstar.com"
-      },
-      "independentSourceCount": 1,
-      "publishedAt": "2026-12-28T22:45:21.000Z",
-      "discoveredAt": "2027-01-01T20:37:46.076Z",
-      "relatedSources": [
-        {
-          "name": "特变电工",
-          "url": "https://stock.stockstar.com/RB2026123100006871.shtml",
-          "sourceId": "stock.stockstar.com",
-          "publishedAt": "2026-12-30T22:40:49.000Z"
-        },
-        {
-          "name": "特变电工",
-          "url": "https://stock.stockstar.com/RB2027010100002497.shtml",
-          "sourceId": "stock.stockstar.com",
-          "publishedAt": "2026-12-31T22:40:34.000Z"
-        }
-      ],
       "wechat": false,
       "research": false
     },
@@ -2491,7 +2446,7 @@
       },
       "independentSourceCount": 1,
       "publishedAt": "2026-12-30T11:01:39.000Z",
-      "discoveredAt": "2027-01-01T20:37:46.076Z",
+      "discoveredAt": "2027-01-02T00:58:03.196Z",
       "relatedSources": [],
       "wechat": false,
       "research": false
@@ -2524,7 +2479,7 @@
       },
       "independentSourceCount": 1,
       "publishedAt": "2026-12-30T06:41:38.000Z",
-      "discoveredAt": "2027-01-01T20:37:46.076Z",
+      "discoveredAt": "2027-01-02T00:58:03.196Z",
       "relatedSources": [],
       "wechat": false,
       "research": false
@@ -2556,7 +2511,7 @@
       },
       "independentSourceCount": 1,
       "publishedAt": "2026-12-28T07:33:00.000Z",
-      "discoveredAt": "2027-01-01T20:37:46.076Z",
+      "discoveredAt": "2027-01-02T00:58:03.196Z",
       "relatedSources": [],
       "wechat": false,
       "research": false
@@ -2585,7 +2540,7 @@
       },
       "independentSourceCount": 1,
       "publishedAt": "2026-12-27T13:44:02.000Z",
-      "discoveredAt": "2027-01-01T20:37:46.076Z",
+      "discoveredAt": "2027-01-02T00:58:03.196Z",
       "relatedSources": [
         {
           "name": "Fluence",
@@ -2623,7 +2578,7 @@
       },
       "independentSourceCount": 1,
       "publishedAt": "2026-12-26T08:00:00.000Z",
-      "discoveredAt": "2027-01-01T20:37:46.076Z",
+      "discoveredAt": "2027-01-02T00:58:03.196Z",
       "relatedSources": [],
       "wechat": false,
       "research": false
@@ -2652,7 +2607,7 @@
       },
       "independentSourceCount": 1,
       "publishedAt": "2026-12-28T12:29:55.000Z",
-      "discoveredAt": "2027-01-01T20:37:46.076Z",
+      "discoveredAt": "2027-01-02T00:58:03.196Z",
       "relatedSources": [],
       "wechat": false,
       "research": false
@@ -2682,7 +2637,7 @@
       },
       "independentSourceCount": 1,
       "publishedAt": "2026-12-26T12:00:00.000Z",
-      "discoveredAt": "2027-01-01T20:37:46.076Z",
+      "discoveredAt": "2027-01-02T00:58:03.196Z",
       "relatedSources": [],
       "wechat": false,
       "research": false
@@ -2712,7 +2667,7 @@
       },
       "independentSourceCount": 1,
       "publishedAt": "2026-12-28T14:57:39.000Z",
-      "discoveredAt": "2027-01-01T20:37:46.076Z",
+      "discoveredAt": "2027-01-02T00:58:03.196Z",
       "relatedSources": [],
       "wechat": false,
       "research": false
@@ -2745,40 +2700,7 @@
       },
       "independentSourceCount": 1,
       "publishedAt": "2026-12-30T17:15:25.000Z",
-      "discoveredAt": "2027-01-01T20:37:46.076Z",
-      "relatedSources": [],
-      "wechat": false,
-      "research": false
-    },
-    {
-      "id": "evt_3dd15dc46ef0",
-      "title": "NRG Energy签署协议，将为德克萨斯州约1 GW的AI数据中心负荷供电",
-      "originalTitle": "NRG Energy签署协议，将为德克萨斯州约1 GW的AI数据中心负荷供电",
-      "url": "https://www.unite.ai/zh-cn/nrg-energy-signs-deal-to-serve-about-1-gw-of-texas-ai-data-center-load/",
-      "summary": "NRG Energy签署协议，将为德克萨斯州约1 GW的AI数据中心负荷供电 Unite.AI",
-      "whyItMatters": "数据中心电力需求；关键数字 1GW；媒体 AIDC 政策标准",
-      "topic": "data-center-power",
-      "tags": [],
-      "region": "未知",
-      "entities": [],
-      "metrics": [
-        {
-          "label": "德克萨斯州约",
-          "value": 1,
-          "unit": "GW"
-        }
-      ],
-      "impact": "unknown",
-      "importance": 3,
-      "source": {
-        "name": "AIDC 政策标准",
-        "type": "media",
-        "isPrimary": false,
-        "id": "unite.ai"
-      },
-      "independentSourceCount": 1,
-      "publishedAt": "2026-12-30T13:46:02.000Z",
-      "discoveredAt": "2027-01-01T20:37:46.076Z",
+      "discoveredAt": "2027-01-02T00:58:03.196Z",
       "relatedSources": [],
       "wechat": false,
       "research": false
@@ -2811,45 +2733,7 @@
       },
       "independentSourceCount": 1,
       "publishedAt": "2026-12-30T01:07:28.000Z",
-      "discoveredAt": "2027-01-01T20:37:46.076Z",
-      "relatedSources": [],
-      "wechat": false,
-      "research": false
-    },
-    {
-      "id": "evt_9517a0e13c6d",
-      "title": "宁夏配套150MW/300MWh储能电站EPC工程中标候选人公示",
-      "originalTitle": "宁夏配套150MW/300MWh储能电站EPC工程中标候选人公示",
-      "url": "https://www.ne21.com/news/show-238433.html",
-      "summary": "宁夏配套150MW/300MWh储能电站EPC工程中标候选人公示 世纪新能源网",
-      "whyItMatters": "储能；关键数字 150MW、300MWh；媒体 数据中心供电招标",
-      "topic": "energy-storage",
-      "tags": [],
-      "region": "未知",
-      "entities": [],
-      "metrics": [
-        {
-          "label": "宁夏配套",
-          "value": 150,
-          "unit": "MW"
-        },
-        {
-          "label": "150MW/",
-          "value": 300,
-          "unit": "MWh"
-        }
-      ],
-      "impact": "unknown",
-      "importance": 3,
-      "source": {
-        "name": "数据中心供电招标",
-        "type": "media",
-        "isPrimary": false,
-        "id": "ne21.com"
-      },
-      "independentSourceCount": 1,
-      "publishedAt": "2026-12-30T02:47:52.000Z",
-      "discoveredAt": "2027-01-01T20:37:46.076Z",
+      "discoveredAt": "2027-01-02T00:58:03.196Z",
       "relatedSources": [],
       "wechat": false,
       "research": false
@@ -2882,7 +2766,7 @@
       },
       "independentSourceCount": 1,
       "publishedAt": "2026-12-30T05:24:36.000Z",
-      "discoveredAt": "2027-01-01T20:37:46.076Z",
+      "discoveredAt": "2027-01-02T00:58:03.196Z",
       "relatedSources": [],
       "wechat": false,
       "research": false
@@ -2917,7 +2801,7 @@
       },
       "independentSourceCount": 1,
       "publishedAt": "2026-12-26T17:49:00.000Z",
-      "discoveredAt": "2027-01-01T20:37:46.076Z",
+      "discoveredAt": "2027-01-02T00:58:03.196Z",
       "relatedSources": [],
       "wechat": false,
       "research": false
@@ -2952,14 +2836,14 @@
       },
       "independentSourceCount": 1,
       "publishedAt": "2026-12-28T20:44:00.000Z",
-      "discoveredAt": "2027-01-01T20:37:46.076Z",
+      "discoveredAt": "2027-01-02T00:58:03.196Z",
       "relatedSources": [],
       "wechat": false,
       "research": false
     },
     {
       "id": "evt_57c860290835",
-      "title": "NRG Energy将斥资32亿美元在德州建造人工智能数据中心电厂",
+      "title": "NRG Energy 将斥资 32 亿美元在得克萨斯州建设电厂，为 AI 数据中心供电",
       "originalTitle": "NRG Energy to build $3.2 billion Texas plant for AI data center",
       "url": "https://americanbazaaronline.com/2026/12/30/nrg-energy-to-build-3-2-billion-texas-plant-for-ai-data-center-495713/",
       "summary": "NRG Energy to build $3.2 billion Texas plant for AI data center The American Bazaar",
@@ -2985,10 +2869,11 @@
       },
       "independentSourceCount": 1,
       "publishedAt": "2026-12-30T23:12:40.000Z",
-      "discoveredAt": "2027-01-01T20:37:46.076Z",
+      "discoveredAt": "2027-01-02T00:58:03.196Z",
       "relatedSources": [],
       "wechat": false,
-      "research": false
+      "research": false,
+      "hasArticle": true
     },
     {
       "id": "evt_e842f521a2ac",
@@ -3018,7 +2903,7 @@
       },
       "independentSourceCount": 1,
       "publishedAt": "2026-12-31T08:41:19.000Z",
-      "discoveredAt": "2027-01-01T20:37:46.076Z",
+      "discoveredAt": "2027-01-02T00:58:03.196Z",
       "relatedSources": [],
       "wechat": false,
       "research": false
@@ -3061,40 +2946,7 @@
       },
       "independentSourceCount": 1,
       "publishedAt": "2026-12-31T00:00:00.000Z",
-      "discoveredAt": "2027-01-01T20:37:46.076Z",
-      "relatedSources": [],
-      "wechat": false,
-      "research": false
-    },
-    {
-      "id": "evt_dc5db3fe7c4c",
-      "title": "Xcel Energy计划为超大规模数据中心合同投资约80亿美元",
-      "originalTitle": "Xcel Energy Plans Roughly $8 Billion of Investment for Hyperscaler Contract",
-      "url": "https://www.securities.io/xcel-energy-plans-roughly-8-billion-of-investment-for-hyperscaler-contract/",
-      "summary": "Xcel Energy Plans Roughly $8 Billion of Investment for Hyperscaler Contract Securities.io",
-      "whyItMatters": "数据中心电力需求；关键数字 80亿美元；媒体 DC Power Infra",
-      "topic": "data-center-power",
-      "tags": [],
-      "region": "未知",
-      "entities": [],
-      "metrics": [
-        {
-          "label": "心合同投资约",
-          "value": 80,
-          "unit": "亿美元"
-        }
-      ],
-      "impact": "unknown",
-      "importance": 3,
-      "source": {
-        "name": "DC Power Infra",
-        "type": "media",
-        "isPrimary": false,
-        "id": "securities.io"
-      },
-      "independentSourceCount": 1,
-      "publishedAt": "2026-12-31T15:38:14.000Z",
-      "discoveredAt": "2027-01-01T20:37:46.076Z",
+      "discoveredAt": "2027-01-02T00:58:03.196Z",
       "relatedSources": [],
       "wechat": false,
       "research": false
@@ -3119,21 +2971,33 @@
         "isPrimary": false,
         "id": "middleeasteye.net"
       },
-      "independentSourceCount": 3,
+      "independentSourceCount": 5,
       "publishedAt": "2026-12-29T21:19:00.000Z",
-      "discoveredAt": "2027-01-01T20:37:46.076Z",
+      "discoveredAt": "2027-01-02T00:58:03.196Z",
       "relatedSources": [
         {
           "name": "沙特储能与AIDC",
-          "url": "https://english.news.cn/20261230/2ae0abbf021248ea9a5b9b2e663b2257/c.html",
-          "sourceId": "english.news.cn",
-          "publishedAt": "2026-12-29T21:33:15.000Z"
+          "url": "https://www.aa.com.tr/en/middle-east/yemen-s-houthis-claim-4-attacks-on-saudi-energy-facilities-airport/4175126",
+          "sourceId": "aa.com.tr",
+          "publishedAt": "2026-12-29T21:32:30.000Z"
+        },
+        {
+          "name": "沙特储能与AIDC",
+          "url": "https://www.dailysabah.com/world/mid-east/yemens-houthis-claim-attacks-on-saudi-energy-facilities-airport",
+          "sourceId": "dailysabah.com",
+          "publishedAt": "2026-12-29T21:40:00.000Z"
         },
         {
           "name": "沙特储能与AIDC",
           "url": "https://www.yahoo.com/news/world/articles/yemen-houthis-claim-attacks-energy-091835152.html",
           "sourceId": "yahoo.com",
           "publishedAt": "2026-12-30T09:18:35.000Z"
+        },
+        {
+          "name": "沙特储能与AIDC",
+          "url": "https://english.news.cn/20261230/2ae0abbf021248ea9a5b9b2e663b2257/c.html",
+          "sourceId": "english.news.cn",
+          "publishedAt": "2026-12-29T21:33:15.000Z"
         }
       ],
       "wechat": false,
@@ -3172,16 +3036,16 @@
       },
       "independentSourceCount": 1,
       "publishedAt": "2026-12-30T12:44:58.000Z",
-      "discoveredAt": "2027-01-01T20:37:46.076Z",
+      "discoveredAt": "2027-01-02T00:58:03.196Z",
       "relatedSources": [],
       "wechat": false,
       "research": false
     },
     {
-      "id": "evt_84f3829d83b2",
+      "id": "evt_e6cd6e882bfb",
       "title": "埃尼合资公司获得4.081亿美元的意大利电池厂国家激励资金",
       "originalTitle": "Eni JV Secures $408.1M In State Incentives For Italy Battery Facility",
-      "url": "https://www.forbesmiddleeast.com/industry/business/eni-jv-secures-385-million-in-state-incentives-for-italy-battery-plant",
+      "url": "https://forbesmiddleeast.com/industry/business/eni-jv-secures-385-million-in-state-incentives-for-italy-battery-plant",
       "summary": "Eni JV Secures $408.1M In State Incentives For Italy Battery Facility Forbes Middle East",
       "whyItMatters": "储能；关键数字 4.081亿美元；地区 意大利；媒体 中东新能源项目",
       "topic": "energy-storage",
@@ -3205,7 +3069,7 @@
       },
       "independentSourceCount": 1,
       "publishedAt": "2026-12-30T19:52:25.000Z",
-      "discoveredAt": "2027-01-01T20:37:46.076Z",
+      "discoveredAt": "2027-01-02T00:58:03.196Z",
       "relatedSources": [],
       "wechat": false,
       "research": false
@@ -3232,7 +3096,7 @@
       },
       "independentSourceCount": 1,
       "publishedAt": "2026-12-28T00:20:10.000Z",
-      "discoveredAt": "2027-01-01T20:37:46.076Z",
+      "discoveredAt": "2027-01-02T00:58:03.196Z",
       "relatedSources": [],
       "wechat": false,
       "research": true
@@ -3270,14 +3134,52 @@
       },
       "independentSourceCount": 1,
       "publishedAt": "2026-12-27T14:00:01.000Z",
-      "discoveredAt": "2027-01-01T20:37:46.076Z",
+      "discoveredAt": "2027-01-02T00:58:03.196Z",
+      "relatedSources": [],
+      "wechat": false,
+      "research": true
+    },
+    {
+      "id": "evt_c48639b7c7ae",
+      "title": "山西省忻州市静乐县首期100MW/100.4MWh共享构网型储能电站项目顺利完成并网",
+      "originalTitle": "山西省忻州市静乐县首期100MW/100.4MWh共享构网型储能电站项目顺利完成并网",
+      "url": "https://mcn.solarbe.com/news/20270101/50042089.html",
+      "summary": "山西省忻州市静乐县首期100MW/100.4MWh共享构网型储能电站项目顺利完成并网 碳索储能网",
+      "whyItMatters": "储能；关键数字 100MW、100.4MWh；媒体 储能变流器技术动态",
+      "topic": "energy-storage",
+      "tags": [],
+      "region": "未知",
+      "entities": [],
+      "metrics": [
+        {
+          "label": "市静乐县首期",
+          "value": 100,
+          "unit": "MW"
+        },
+        {
+          "label": "100MW/",
+          "value": 100.4,
+          "unit": "MWh"
+        }
+      ],
+      "impact": "unknown",
+      "importance": 3,
+      "source": {
+        "name": "储能变流器技术动态",
+        "type": "media",
+        "isPrimary": false,
+        "id": "mcn.solarbe.com"
+      },
+      "independentSourceCount": 1,
+      "publishedAt": "2027-01-01T00:22:35.000Z",
+      "discoveredAt": "2027-01-02T00:58:03.196Z",
       "relatedSources": [],
       "wechat": false,
       "research": true
     },
     {
       "id": "evt_0a19029dea23",
-      "title": "2026年，美国民众对数据中心及其能源需求日益反感",
+      "title": "2026年，美国人对数据中心及其能源需求感到不满",
       "originalTitle": "In 2026, Americans soured on data centers and their energy demands",
       "url": "https://www.canarymedia.com/articles/data-centers/americans-soured-on-data-centers",
       "summary": "If 2026 was a popularity contest, data centers lost. Badly. That growing public backlash promises to influence the scale of the AI buildout…",
@@ -3303,11 +3205,10 @@
       },
       "independentSourceCount": 1,
       "publishedAt": "2026-12-28T08:30:00.000Z",
-      "discoveredAt": "2027-01-01T20:37:46.076Z",
+      "discoveredAt": "2027-01-02T00:58:03.196Z",
       "relatedSources": [],
       "wechat": false,
-      "research": false,
-      "hasArticle": true
+      "research": false
     },
     {
       "id": "evt_620c3e31b007",
@@ -3337,7 +3238,7 @@
       },
       "independentSourceCount": 1,
       "publishedAt": "2026-12-28T08:30:00.000Z",
-      "discoveredAt": "2027-01-01T20:37:46.076Z",
+      "discoveredAt": "2027-01-02T00:58:03.196Z",
       "relatedSources": [],
       "wechat": false,
       "research": false
@@ -3364,7 +3265,7 @@
       },
       "independentSourceCount": 1,
       "publishedAt": "2027-01-01T13:00:00.000Z",
-      "discoveredAt": "2027-01-01T20:37:46.076Z",
+      "discoveredAt": "2027-01-02T00:58:03.196Z",
       "relatedSources": [],
       "wechat": false,
       "research": false
@@ -3391,7 +3292,7 @@
       },
       "independentSourceCount": 1,
       "publishedAt": "2027-01-01T13:00:00.000Z",
-      "discoveredAt": "2027-01-01T20:37:46.076Z",
+      "discoveredAt": "2027-01-02T00:58:03.196Z",
       "relatedSources": [],
       "wechat": false,
       "research": false
@@ -3418,7 +3319,7 @@
       },
       "independentSourceCount": 1,
       "publishedAt": "2026-12-28T13:00:00.000Z",
-      "discoveredAt": "2027-01-01T20:37:46.076Z",
+      "discoveredAt": "2027-01-02T00:58:03.196Z",
       "relatedSources": [],
       "wechat": false,
       "research": false
@@ -3456,7 +3357,7 @@
       },
       "independentSourceCount": 1,
       "publishedAt": "2026-12-29T10:02:42.000Z",
-      "discoveredAt": "2027-01-01T20:37:46.076Z",
+      "discoveredAt": "2027-01-02T00:58:03.196Z",
       "relatedSources": [],
       "wechat": false,
       "research": false
@@ -3499,34 +3400,7 @@
       },
       "independentSourceCount": 1,
       "publishedAt": "2026-12-28T09:37:21.000Z",
-      "discoveredAt": "2027-01-01T20:37:46.076Z",
-      "relatedSources": [],
-      "wechat": false,
-      "research": false
-    },
-    {
-      "id": "evt_4639cd059328",
-      "title": "对电力日益强烈的追求：2027年塑造电力时代的六大力量",
-      "originalTitle": "The Intensifying Pursuit of Power: Six Forces Shaping the Electricity Era in 2027",
-      "url": "https://www.powermag.com/the-intensifying-pursuit-of-power-six-forces-shaping-the-electricity-era-in-2027/",
-      "summary": "If one geopolitical event defined global energy markets in 2026, it was the disruption of energy flows through the Strait of Hormuz. Coming…",
-      "whyItMatters": "地区 俄罗斯；媒体 POWER Magazine",
-      "topic": "other-energy",
-      "tags": [],
-      "region": "俄罗斯",
-      "entities": [],
-      "metrics": [],
-      "impact": "unknown",
-      "importance": 2.5,
-      "source": {
-        "name": "POWER Magazine",
-        "type": "media",
-        "isPrimary": false,
-        "id": "powermag.com"
-      },
-      "independentSourceCount": 1,
-      "publishedAt": "2026-12-31T21:00:00.000Z",
-      "discoveredAt": "2027-01-01T20:37:46.076Z",
+      "discoveredAt": "2027-01-02T00:58:03.196Z",
       "relatedSources": [],
       "wechat": false,
       "research": false
@@ -3555,37 +3429,7 @@
       },
       "independentSourceCount": 1,
       "publishedAt": "2026-12-30T16:45:50.000Z",
-      "discoveredAt": "2027-01-01T20:37:46.076Z",
-      "relatedSources": [],
-      "wechat": false,
-      "research": false
-    },
-    {
-      "id": "evt_036fe94eb315",
-      "title": "专家表示，美国能源部拟议的大规模电力系统安全规则可能会增加采购风险",
-      "originalTitle": "DOE’s Proposed Bulk-Power System Security Rules May Raise Procurement Risks, Experts Say",
-      "url": "https://www.powermag.com/doe-proposed-bulk-power-system-security-rules-procurement-risks/",
-      "summary": "Legal and energy finance experts examine how the DOE’s proposed bulk-power system security rules could affect equipment procurement, projec…",
-      "whyItMatters": "关联 DOE、美国能源部；地区 美国；媒体 POWER Magazine",
-      "topic": "other-energy",
-      "tags": [],
-      "region": "美国",
-      "entities": [
-        "DOE",
-        "美国能源部"
-      ],
-      "metrics": [],
-      "impact": "unknown",
-      "importance": 2.5,
-      "source": {
-        "name": "POWER Magazine",
-        "type": "media",
-        "isPrimary": false,
-        "id": "powermag.com"
-      },
-      "independentSourceCount": 1,
-      "publishedAt": "2026-12-29T22:31:39.000Z",
-      "discoveredAt": "2027-01-01T20:37:46.076Z",
+      "discoveredAt": "2027-01-02T00:58:03.196Z",
       "relatedSources": [],
       "wechat": false,
       "research": false
@@ -3614,7 +3458,7 @@
       },
       "independentSourceCount": 1,
       "publishedAt": null,
-      "discoveredAt": "2027-01-01T20:37:46.076Z",
+      "discoveredAt": "2027-01-02T00:58:03.196Z",
       "relatedSources": [],
       "wechat": false,
       "research": false
@@ -3643,7 +3487,7 @@
       },
       "independentSourceCount": 1,
       "publishedAt": "2026-12-30T08:00:49.000Z",
-      "discoveredAt": "2027-01-01T20:37:46.076Z",
+      "discoveredAt": "2027-01-02T00:58:03.196Z",
       "relatedSources": [],
       "wechat": false,
       "research": false
@@ -3672,7 +3516,7 @@
       },
       "independentSourceCount": 1,
       "publishedAt": "2026-12-30T18:00:23.000Z",
-      "discoveredAt": "2027-01-01T20:37:46.076Z",
+      "discoveredAt": "2027-01-02T00:58:03.196Z",
       "relatedSources": [],
       "wechat": false,
       "research": false
@@ -3699,50 +3543,44 @@
       },
       "independentSourceCount": 1,
       "publishedAt": "2027-01-01T18:02:37.000Z",
-      "discoveredAt": "2027-01-01T20:37:46.076Z",
+      "discoveredAt": "2027-01-02T00:58:03.196Z",
       "relatedSources": [],
       "wechat": false,
       "research": false
     },
     {
-      "id": "evt_d32f57249751",
-      "title": "储能5GWh集采开标 10家企业入围单价0.479至0.526元每Wh",
-      "originalTitle": "储能5GWh集采开标 10家企业入围单价0.479至0.526元每Wh",
-      "url": "https://www.gessey.com/h-nd-53459.html",
-      "summary": "储能5GWh集采开标 10家企业入围单价0.479至0.526元每Wh https://www.gessey.com/",
-      "whyItMatters": "储能；关键数字 5GWh；媒体 宁德时代",
-      "topic": "energy-storage",
+      "id": "evt_ecb308346328",
+      "title": "全球三相组串式逆变器出货量第一是谁？拆解大功率组串的散热、防护与智能诊断逻辑",
+      "originalTitle": "全球三相组串式逆变器出货量第一是谁？拆解大功率组串的散热、防护与智能诊断逻辑",
+      "url": "https://www.csdn.net/article/2026-12-28/173196980",
+      "summary": "全球三相组串式逆变器出货量第一是谁？拆解大功率组串的散热、防护与智能诊断逻辑 CSDN",
+      "whyItMatters": "储能变流器（PCS）；地区 全球；媒体 上能电气",
+      "topic": "pcs",
       "tags": [],
-      "region": "未知",
+      "region": "全球",
       "entities": [],
-      "metrics": [
-        {
-          "label": "储能",
-          "value": 5,
-          "unit": "GWh"
-        }
-      ],
+      "metrics": [],
       "impact": "unknown",
       "importance": 2.5,
       "source": {
-        "name": "宁德时代",
+        "name": "上能电气",
         "type": "media",
         "isPrimary": false,
-        "id": "gessey.com"
+        "id": "csdn.net"
       },
       "independentSourceCount": 1,
-      "publishedAt": "2026-12-28T13:43:38.000Z",
-      "discoveredAt": "2027-01-01T20:37:46.076Z",
+      "publishedAt": "2026-12-28T06:02:53.000Z",
+      "discoveredAt": "2027-01-02T00:58:03.196Z",
       "relatedSources": [],
       "wechat": false,
       "research": false
     },
     {
-      "id": "evt_bcc023fd4575",
-      "title": "0调试、20天并网！远景790Ah助力白云鄂博构网型储能电站刷新全国纪录",
-      "originalTitle": "0调试、20天并网！远景790Ah助力白云鄂博构网型储能电站刷新全国纪录",
-      "url": "https://www.itdcw.com/news/focus/12311602142026.html",
-      "summary": "0调试、20天并网！远景790Ah助力白云鄂博构网型储能电站刷新全国纪录 https://www.itdcw.com/",
+      "id": "evt_964dc420f7e7",
+      "title": "0调试、20天并网！ 远景790Ah助力白云鄂博构网型储能电站刷新全国纪录_大湾区经济网_媒体广场_财经",
+      "originalTitle": "0调试、20天并网！ 远景790Ah助力白云鄂博构网型储能电站刷新全国纪录_大湾区经济网_媒体广场_财经",
+      "url": "https://wap.stockstar.com/detail/IG2026123100031524",
+      "summary": "0调试、20天并网！ 远景790Ah助力白云鄂博构网型储能电站刷新全国纪录_大湾区经济网_媒体广场_财经 证券之星",
       "whyItMatters": "储能；媒体 远景能源",
       "topic": "energy-storage",
       "tags": [],
@@ -3755,17 +3593,17 @@
         "name": "远景能源",
         "type": "media",
         "isPrimary": false,
-        "id": "itdcw.com"
+        "id": "wap.stockstar.com"
       },
       "independentSourceCount": 2,
-      "publishedAt": "2026-12-31T07:06:00.000Z",
-      "discoveredAt": "2027-01-01T20:37:46.076Z",
+      "publishedAt": "2026-12-31T09:24:28.000Z",
+      "discoveredAt": "2027-01-02T00:58:03.196Z",
       "relatedSources": [
         {
           "name": "远景能源",
-          "url": "https://wap.stockstar.com/detail/IG2026123100031524",
-          "sourceId": "wap.stockstar.com",
-          "publishedAt": "2026-12-31T09:24:28.000Z"
+          "url": "https://mcn.solarbe.com/share/50042084.html",
+          "sourceId": "mcn.solarbe.com",
+          "publishedAt": "2027-01-01T00:11:19.000Z"
         }
       ],
       "wechat": false,
@@ -3799,7 +3637,7 @@
       },
       "independentSourceCount": 1,
       "publishedAt": "2026-12-29T11:21:18.000Z",
-      "discoveredAt": "2027-01-01T20:37:46.076Z",
+      "discoveredAt": "2027-01-02T00:58:03.196Z",
       "relatedSources": [],
       "wechat": false,
       "research": false
@@ -3826,7 +3664,7 @@
       },
       "independentSourceCount": 1,
       "publishedAt": "2026-12-27T11:34:00.000Z",
-      "discoveredAt": "2027-01-01T20:37:46.076Z",
+      "discoveredAt": "2027-01-02T00:58:03.196Z",
       "relatedSources": [],
       "wechat": false,
       "research": false
@@ -3859,7 +3697,34 @@
       },
       "independentSourceCount": 1,
       "publishedAt": "2026-12-29T03:40:00.000Z",
-      "discoveredAt": "2027-01-01T20:37:46.076Z",
+      "discoveredAt": "2027-01-02T00:58:03.196Z",
+      "relatedSources": [],
+      "wechat": false,
+      "research": false
+    },
+    {
+      "id": "evt_0dd10b57ff03",
+      "title": "沙特阿拉伯签署谅解备忘录，将可再生能源和绿色氢能出口至欧洲",
+      "originalTitle": "Saudi Arabia signs MoUs to export renewable energy, green hydrogen to Europe",
+      "url": "https://www.kuna.net.kw/en/News?newsId=3241476",
+      "summary": "Saudi Arabia signs MoUs to export renewable energy, green hydrogen to Europe كونا",
+      "whyItMatters": "其他能源动态；地区 沙特；媒体 ACWA Power",
+      "topic": "other-energy",
+      "tags": [],
+      "region": "沙特",
+      "entities": [],
+      "metrics": [],
+      "impact": "unknown",
+      "importance": 2.5,
+      "source": {
+        "name": "ACWA Power",
+        "type": "media",
+        "isPrimary": false,
+        "id": "kuna.net.kw"
+      },
+      "independentSourceCount": 1,
+      "publishedAt": "2027-01-01T02:51:22.000Z",
+      "discoveredAt": "2027-01-02T00:58:03.196Z",
       "relatedSources": [],
       "wechat": false,
       "research": false
@@ -3897,7 +3762,7 @@
       },
       "independentSourceCount": 1,
       "publishedAt": "2026-12-28T10:39:45.000Z",
-      "discoveredAt": "2027-01-01T20:37:46.076Z",
+      "discoveredAt": "2027-01-02T00:58:03.196Z",
       "relatedSources": [],
       "wechat": false,
       "research": false
@@ -3935,7 +3800,7 @@
       },
       "independentSourceCount": 1,
       "publishedAt": "2026-12-29T07:44:48.000Z",
-      "discoveredAt": "2027-01-01T20:37:46.076Z",
+      "discoveredAt": "2027-01-02T00:58:03.196Z",
       "relatedSources": [],
       "wechat": false,
       "research": false
@@ -3964,7 +3829,34 @@
       },
       "independentSourceCount": 1,
       "publishedAt": "2026-12-30T10:03:27.000Z",
-      "discoveredAt": "2027-01-01T20:37:46.076Z",
+      "discoveredAt": "2027-01-02T00:58:03.196Z",
+      "relatedSources": [],
+      "wechat": false,
+      "research": false
+    },
+    {
+      "id": "evt_71e2cfffee59",
+      "title": "服务器DDR5供电新方案！艾为电子发布CLDPM5000电源管理芯片",
+      "originalTitle": "服务器DDR5供电新方案！艾为电子发布CLDPM5000电源管理芯片",
+      "url": "https://news.mydrivers.com/1/1176/1176630.htm",
+      "summary": "服务器DDR5供电新方案！艾为电子发布CLDPM5000电源管理芯片 驱动之家",
+      "whyItMatters": "芯片、服务器与算力基础设施；媒体 AIDC 政策标准",
+      "topic": "chips-compute",
+      "tags": [],
+      "region": "未知",
+      "entities": [],
+      "metrics": [],
+      "impact": "unknown",
+      "importance": 2.5,
+      "source": {
+        "name": "AIDC 政策标准",
+        "type": "media",
+        "isPrimary": false,
+        "id": "news.mydrivers.com"
+      },
+      "independentSourceCount": 1,
+      "publishedAt": "2026-12-28T23:44:00.000Z",
+      "discoveredAt": "2027-01-02T00:58:03.196Z",
       "relatedSources": [],
       "wechat": false,
       "research": false
@@ -3991,7 +3883,7 @@
       },
       "independentSourceCount": 1,
       "publishedAt": "2027-01-01T03:23:00.000Z",
-      "discoveredAt": "2027-01-01T20:37:46.076Z",
+      "discoveredAt": "2027-01-02T00:58:03.196Z",
       "relatedSources": [],
       "wechat": false,
       "research": false
@@ -4018,7 +3910,7 @@
       },
       "independentSourceCount": 1,
       "publishedAt": "2026-12-29T06:15:35.000Z",
-      "discoveredAt": "2027-01-01T20:37:46.076Z",
+      "discoveredAt": "2027-01-02T00:58:03.196Z",
       "relatedSources": [],
       "wechat": false,
       "research": false
@@ -4045,7 +3937,7 @@
       },
       "independentSourceCount": 1,
       "publishedAt": "2026-12-27T14:59:08.000Z",
-      "discoveredAt": "2027-01-01T20:37:46.076Z",
+      "discoveredAt": "2027-01-02T00:58:03.196Z",
       "relatedSources": [],
       "wechat": false,
       "research": false
@@ -4078,7 +3970,34 @@
       },
       "independentSourceCount": 1,
       "publishedAt": "2026-12-28T02:30:59.000Z",
-      "discoveredAt": "2027-01-01T20:37:46.076Z",
+      "discoveredAt": "2027-01-02T00:58:03.196Z",
+      "relatedSources": [],
+      "wechat": false,
+      "research": false
+    },
+    {
+      "id": "evt_1ac7126bc252",
+      "title": "美国科技企业探索SMR供电，核能与AI数据中心加速融合",
+      "originalTitle": "美国科技企业探索SMR供电，核能与AI数据中心加速融合",
+      "url": "https://www.wedoany.com/shortnews/563145.html",
+      "summary": "美国科技企业探索SMR供电，核能与AI数据中心加速融合 维度网",
+      "whyItMatters": "核电与 SMR；地区 美国；媒体 数据中心供电招标",
+      "topic": "nuclear-smr",
+      "tags": [],
+      "region": "美国",
+      "entities": [],
+      "metrics": [],
+      "impact": "unknown",
+      "importance": 2.5,
+      "source": {
+        "name": "数据中心供电招标",
+        "type": "media",
+        "isPrimary": false,
+        "id": "wedoany.com"
+      },
+      "independentSourceCount": 1,
+      "publishedAt": "2027-01-01T20:15:05.000Z",
+      "discoveredAt": "2027-01-02T00:58:03.196Z",
       "relatedSources": [],
       "wechat": false,
       "research": false
@@ -4111,7 +4030,34 @@
       },
       "independentSourceCount": 1,
       "publishedAt": "2026-12-27T05:16:07.000Z",
-      "discoveredAt": "2027-01-01T20:37:46.076Z",
+      "discoveredAt": "2027-01-02T00:58:03.196Z",
+      "relatedSources": [],
+      "wechat": false,
+      "research": false
+    },
+    {
+      "id": "evt_45a49b28ad29",
+      "title": "马萨诸塞州将要求新建数据中心使用清洁能源",
+      "originalTitle": "Massachusetts Will Require New Data Centers to Use Clean Energy",
+      "url": "https://energynow.com/2026/09/massachusetts-will-require-new-data-centers-to-use-clean-energy/",
+      "summary": "Massachusetts Will Require New Data Centers to Use Clean Energy EnergyNow.com",
+      "whyItMatters": "数据中心电力需求；媒体 DC Energy Storage",
+      "topic": "data-center-power",
+      "tags": [],
+      "region": "未知",
+      "entities": [],
+      "metrics": [],
+      "impact": "unknown",
+      "importance": 2.5,
+      "source": {
+        "name": "DC Energy Storage",
+        "type": "media",
+        "isPrimary": false,
+        "id": "energynow.com"
+      },
+      "independentSourceCount": 1,
+      "publishedAt": "2027-01-01T14:18:59.000Z",
+      "discoveredAt": "2027-01-02T00:58:03.196Z",
       "relatedSources": [],
       "wechat": false,
       "research": false
@@ -4140,7 +4086,7 @@
       },
       "independentSourceCount": 1,
       "publishedAt": "2026-12-30T15:56:26.000Z",
-      "discoveredAt": "2027-01-01T20:37:46.076Z",
+      "discoveredAt": "2027-01-02T00:58:03.196Z",
       "relatedSources": [],
       "wechat": false,
       "research": false
@@ -4170,19 +4116,19 @@
       },
       "independentSourceCount": 1,
       "publishedAt": "2026-12-30T18:32:54.000Z",
-      "discoveredAt": "2027-01-01T20:37:46.076Z",
+      "discoveredAt": "2027-01-02T00:58:03.196Z",
       "relatedSources": [],
       "wechat": false,
       "research": false
     },
     {
-      "id": "evt_0398ab7dcff3",
-      "title": "内华达州监管机构批准NV Energy扩建，以应对数据中心蓬勃发展",
-      "originalTitle": "Nevada regulators approve NV Energy expansion amid data center boom",
-      "url": "https://www.reviewjournal.com/business/nevada-regulators-approve-nv-energy-expansion-amid-data-center-boom-3933594/",
-      "summary": "Nevada regulators approve NV Energy expansion amid data center boom Las Vegas Review-Journal",
-      "whyItMatters": "数据中心电力需求；媒体 DC Energy Storage",
-      "topic": "data-center-power",
+      "id": "evt_33a56f880388",
+      "title": "人工智能数据中心与环境",
+      "originalTitle": "AI Data Centers & the Environment",
+      "url": "https://newpol.org/ai-data-centers-the-environment/",
+      "summary": "AI Data Centers & the Environment New Politics",
+      "whyItMatters": "AIDC 项目与区域布局；媒体 DC Energy Storage",
+      "topic": "aidc-project",
       "tags": [],
       "region": "未知",
       "entities": [],
@@ -4193,44 +4139,38 @@
         "name": "DC Energy Storage",
         "type": "media",
         "isPrimary": false,
-        "id": "reviewjournal.com"
+        "id": "newpol.org"
       },
       "independentSourceCount": 1,
-      "publishedAt": "2026-12-31T23:05:00.000Z",
-      "discoveredAt": "2027-01-01T20:37:46.076Z",
+      "publishedAt": "2027-01-01T21:55:29.000Z",
+      "discoveredAt": "2027-01-02T00:58:03.196Z",
       "relatedSources": [],
       "wechat": false,
       "research": false
     },
     {
-      "id": "evt_ab0a81d4798b",
-      "title": "卡拉马祖将于2027年出台数据中心和电池储能系统法规",
-      "originalTitle": "Data center, battery energy storage system regulations coming in Kalamazoo in 2027",
-      "url": "https://wkzo.com/2026/12/29/1002580/",
-      "summary": "Data center, battery energy storage system regulations coming in Kalamazoo in 2027 WKZO",
-      "whyItMatters": "储能；关键数字 2027W；媒体 DC Energy Storage",
-      "topic": "energy-storage",
+      "id": "evt_c1d8ab65fe2d",
+      "title": "人工智能数据中心的隐性环境成本",
+      "originalTitle": "The hidden environmental cost of AI data centers",
+      "url": "https://www.dw.com/en/the-hidden-environmental-cost-of-ai-data-centers/a-78789889",
+      "summary": "The hidden environmental cost of AI data centers DW.com",
+      "whyItMatters": "AIDC 项目与区域布局；媒体 DC Energy Storage",
+      "topic": "aidc-project",
       "tags": [],
       "region": "未知",
       "entities": [],
-      "metrics": [
-        {
-          "label": "in Kalamazoo in",
-          "value": 2027,
-          "unit": "W"
-        }
-      ],
+      "metrics": [],
       "impact": "unknown",
       "importance": 2.5,
       "source": {
         "name": "DC Energy Storage",
         "type": "media",
         "isPrimary": false,
-        "id": "wkzo.com"
+        "id": "dw.com"
       },
       "independentSourceCount": 1,
-      "publishedAt": "2026-12-29T17:09:20.000Z",
-      "discoveredAt": "2027-01-01T20:37:46.076Z",
+      "publishedAt": "2027-01-01T07:26:17.000Z",
+      "discoveredAt": "2027-01-02T00:58:03.196Z",
       "relatedSources": [],
       "wechat": false,
       "research": false
@@ -4263,7 +4203,50 @@
       },
       "independentSourceCount": 1,
       "publishedAt": "2026-12-28T18:15:00.000Z",
-      "discoveredAt": "2027-01-01T20:37:46.076Z",
+      "discoveredAt": "2027-01-02T00:58:03.196Z",
+      "relatedSources": [],
+      "wechat": false,
+      "research": false
+    },
+    {
+      "id": "evt_b0c93f59c5d5",
+      "title": "Digi Power X 收到 2140 万美元客户押金，用于执行价值 1.716 亿美元、1.6 兆瓦的 AI 计算合同",
+      "originalTitle": "Digi Power X Receives $21.4 Million Customer Deposit for $171.6 Million, 1.6 MW AI Compute Contract",
+      "url": "https://www.columbiatribune.com/press-release/story/183306/digi-power-x-receives-21-4-million-customer-deposit-for-171-6-million-1-6-mw-ai-compute-contract/",
+      "summary": "Digi Power X Receives $21.4 Million Customer Deposit for $171.6 Million, 1.6 MW AI Compute Contract Columbia Daily Tribune",
+      "whyItMatters": "芯片、服务器与算力基础设施；关键数字 1.6MW、1.716亿美元、1.6兆瓦；媒体 DC Power Infra",
+      "topic": "chips-compute",
+      "tags": [],
+      "region": "未知",
+      "entities": [],
+      "metrics": [
+        {
+          "label": "for $171.6 Million,",
+          "value": 1.6,
+          "unit": "MW"
+        },
+        {
+          "label": "用于执行价值",
+          "value": 1.716,
+          "unit": "亿美元"
+        },
+        {
+          "label": "6 亿美元、",
+          "value": 1.6,
+          "unit": "兆瓦"
+        }
+      ],
+      "impact": "unknown",
+      "importance": 2.5,
+      "source": {
+        "name": "DC Power Infra",
+        "type": "media",
+        "isPrimary": false,
+        "id": "columbiatribune.com"
+      },
+      "independentSourceCount": 1,
+      "publishedAt": "2026-12-29T13:29:04.000Z",
+      "discoveredAt": "2027-01-02T00:58:03.196Z",
       "relatedSources": [],
       "wechat": false,
       "research": false
@@ -4290,7 +4273,7 @@
       },
       "independentSourceCount": 2,
       "publishedAt": "2026-12-30T04:31:16.000Z",
-      "discoveredAt": "2027-01-01T20:37:46.076Z",
+      "discoveredAt": "2027-01-02T00:58:03.196Z",
       "relatedSources": [
         {
           "name": "沙特储能与AIDC",
@@ -4299,35 +4282,6 @@
           "publishedAt": "2026-12-30T10:30:07.000Z"
         }
       ],
-      "wechat": false,
-      "research": false
-    },
-    {
-      "id": "evt_1f08d9972b00",
-      "title": "美国能源部长表示，沙特阿拉伯的输油管道应在几天内恢复运行",
-      "originalTitle": "US Energy Chief Says Saudi Arabia Oil Pipeline Should Be Back Online Within Days",
-      "url": "https://energynow.com/2026/09/us-energy-chief-says-saudi-arabia-oil-pipeline-should-be-back-online-within-days/",
-      "summary": "US Energy Chief Says Saudi Arabia Oil Pipeline Should Be Back Online Within Days EnergyNow.com",
-      "whyItMatters": "其他能源动态；关联 美国能源部；地区 美国；媒体 沙特储能与AIDC",
-      "topic": "other-energy",
-      "tags": [],
-      "region": "美国",
-      "entities": [
-        "美国能源部"
-      ],
-      "metrics": [],
-      "impact": "unknown",
-      "importance": 2.5,
-      "source": {
-        "name": "沙特储能与AIDC",
-        "type": "media",
-        "isPrimary": false,
-        "id": "energynow.com"
-      },
-      "independentSourceCount": 1,
-      "publishedAt": "2026-12-31T15:04:36.000Z",
-      "discoveredAt": "2027-01-01T20:37:46.076Z",
-      "relatedSources": [],
       "wechat": false,
       "research": false
     },
@@ -4353,7 +4307,7 @@
       },
       "independentSourceCount": 1,
       "publishedAt": "2027-01-01T08:59:06.000Z",
-      "discoveredAt": "2027-01-01T20:37:46.076Z",
+      "discoveredAt": "2027-01-02T00:58:03.196Z",
       "relatedSources": [],
       "wechat": false,
       "research": false
@@ -4391,7 +4345,7 @@
       },
       "independentSourceCount": 1,
       "publishedAt": "2026-12-28T13:31:49.000Z",
-      "discoveredAt": "2027-01-01T20:37:46.076Z",
+      "discoveredAt": "2027-01-02T00:58:03.196Z",
       "relatedSources": [],
       "wechat": false,
       "research": false
@@ -4429,40 +4383,7 @@
       },
       "independentSourceCount": 1,
       "publishedAt": "2026-12-28T08:10:36.000Z",
-      "discoveredAt": "2027-01-01T20:37:46.076Z",
-      "relatedSources": [],
-      "wechat": false,
-      "research": false
-    },
-    {
-      "id": "evt_38fb35b2aab3",
-      "title": "Emerge与沙特农业集团签署17兆瓦太阳能PPA协议",
-      "originalTitle": "Emerge signs 17-MWp solar PPA with Saudi agricultural group",
-      "url": "https://renewablesnow.com/news/emerge-signs-17-mwp-solar-ppa-with-saudi-agricultural-group-1307521/",
-      "summary": "Emerge signs 17-MWp solar PPA with Saudi agricultural group Renewables Now",
-      "whyItMatters": "光伏与风电；关键数字 17兆瓦；地区 沙特；媒体 中东新能源项目",
-      "topic": "solar-wind",
-      "tags": [],
-      "region": "沙特",
-      "entities": [],
-      "metrics": [
-        {
-          "label": "农业集团签署",
-          "value": 17,
-          "unit": "兆瓦"
-        }
-      ],
-      "impact": "unknown",
-      "importance": 2.5,
-      "source": {
-        "name": "中东新能源项目",
-        "type": "media",
-        "isPrimary": false,
-        "id": "renewablesnow.com"
-      },
-      "independentSourceCount": 1,
-      "publishedAt": "2026-12-29T09:53:43.000Z",
-      "discoveredAt": "2027-01-01T20:37:46.076Z",
+      "discoveredAt": "2027-01-02T00:58:03.196Z",
       "relatedSources": [],
       "wechat": false,
       "research": false
@@ -4500,7 +4421,7 @@
       },
       "independentSourceCount": 1,
       "publishedAt": "2026-12-28T04:19:38.000Z",
-      "discoveredAt": "2027-01-01T20:37:46.076Z",
+      "discoveredAt": "2027-01-02T00:58:03.196Z",
       "relatedSources": [],
       "wechat": false,
       "research": true
@@ -4533,34 +4454,40 @@
       },
       "independentSourceCount": 1,
       "publishedAt": "2026-12-28T13:16:04.000Z",
-      "discoveredAt": "2027-01-01T20:37:46.076Z",
+      "discoveredAt": "2027-01-02T00:58:03.196Z",
       "relatedSources": [],
       "wechat": false,
       "research": true
     },
     {
-      "id": "evt_416299c3e08a",
-      "title": "双奖加冕，创新领航| 时代天源获“储能产业年度创新企业”和“储能产业卓越储能PCS供应商奖”行业荣誉",
-      "originalTitle": "双奖加冕，创新领航| 时代天源获“储能产业年度创新企业”和“储能产业卓越储能PCS供应商奖”行业荣誉",
-      "url": "https://mcn.solarbe.com/news/20261229/50041944.html",
-      "summary": "双奖加冕，创新领航| 时代天源获“储能产业年度创新企业”和“储能产业卓越储能PCS供应商奖”行业荣誉 碳索储能网",
-      "whyItMatters": "储能变流器（PCS）；媒体 储能变流器技术动态",
-      "topic": "pcs",
+      "id": "evt_0f17e673928d",
+      "title": "储能系统安全性和可靠性哪家更优？从电芯防线到 110kV 电网短路的工程拆解",
+      "originalTitle": "储能系统安全性和可靠性哪家更优？从电芯防线到 110kV 电网短路的工程拆解",
+      "url": "https://www.csdn.net/article/2026-12-28/173197083",
+      "summary": "储能系统安全性和可靠性哪家更优？从电芯防线到 110kV 电网短路的工程拆解 CSDN",
+      "whyItMatters": "电网与并网；关键数字 110kV；媒体 储能变流器技术动态",
+      "topic": "grid",
       "tags": [],
       "region": "未知",
       "entities": [],
-      "metrics": [],
+      "metrics": [
+        {
+          "label": "从电芯防线到",
+          "value": 110,
+          "unit": "kV"
+        }
+      ],
       "impact": "unknown",
       "importance": 2.5,
       "source": {
         "name": "储能变流器技术动态",
         "type": "media",
         "isPrimary": false,
-        "id": "mcn.solarbe.com"
+        "id": "csdn.net"
       },
       "independentSourceCount": 1,
-      "publishedAt": "2026-12-29T08:32:10.000Z",
-      "discoveredAt": "2027-01-01T20:37:46.076Z",
+      "publishedAt": "2026-12-28T06:09:01.000Z",
+      "discoveredAt": "2027-01-02T00:58:03.196Z",
       "relatedSources": [],
       "wechat": false,
       "research": true
@@ -4587,7 +4514,7 @@
       },
       "independentSourceCount": 1,
       "publishedAt": "2026-12-31T08:30:00.000Z",
-      "discoveredAt": "2027-01-01T20:37:46.076Z",
+      "discoveredAt": "2027-01-02T00:58:03.196Z",
       "relatedSources": [],
       "wechat": false,
       "research": false
@@ -4614,7 +4541,7 @@
       },
       "independentSourceCount": 1,
       "publishedAt": "2026-12-30T09:00:00.000Z",
-      "discoveredAt": "2027-01-01T20:37:46.076Z",
+      "discoveredAt": "2027-01-02T00:58:03.196Z",
       "relatedSources": [],
       "wechat": false,
       "research": false
@@ -4641,7 +4568,7 @@
       },
       "independentSourceCount": 1,
       "publishedAt": "2026-12-30T13:00:00.000Z",
-      "discoveredAt": "2027-01-01T20:37:46.076Z",
+      "discoveredAt": "2027-01-02T00:58:03.196Z",
       "relatedSources": [],
       "wechat": false,
       "research": false
@@ -4668,7 +4595,7 @@
       },
       "independentSourceCount": 1,
       "publishedAt": "2026-12-31T19:08:05.000Z",
-      "discoveredAt": "2027-01-01T20:37:46.076Z",
+      "discoveredAt": "2027-01-02T00:58:03.196Z",
       "relatedSources": [],
       "wechat": false,
       "research": false
@@ -4695,7 +4622,7 @@
       },
       "independentSourceCount": 1,
       "publishedAt": "2026-12-31T15:59:45.000Z",
-      "discoveredAt": "2027-01-01T20:37:46.076Z",
+      "discoveredAt": "2027-01-02T00:58:03.196Z",
       "relatedSources": [],
       "wechat": false,
       "research": false
@@ -4722,7 +4649,7 @@
       },
       "independentSourceCount": 1,
       "publishedAt": "2026-12-31T01:10:40.000Z",
-      "discoveredAt": "2027-01-01T20:37:46.076Z",
+      "discoveredAt": "2027-01-02T00:58:03.196Z",
       "relatedSources": [],
       "wechat": false,
       "research": false
@@ -4749,7 +4676,34 @@
       },
       "independentSourceCount": 1,
       "publishedAt": "2026-12-31T00:25:58.000Z",
-      "discoveredAt": "2027-01-01T20:37:46.076Z",
+      "discoveredAt": "2027-01-02T00:58:03.196Z",
+      "relatedSources": [],
+      "wechat": false,
+      "research": false
+    },
+    {
+      "id": "evt_4639cd059328",
+      "title": "对电力日益强烈的追求：2027年塑造电力时代的六大力量",
+      "originalTitle": "The Intensifying Pursuit of Power: Six Forces Shaping the Electricity Era in 2027",
+      "url": "https://www.powermag.com/the-intensifying-pursuit-of-power-six-forces-shaping-the-electricity-era-in-2027/",
+      "summary": "If one geopolitical event defined global energy markets in 2026, it was the disruption of energy flows through the Strait of Hormuz. Coming…",
+      "whyItMatters": "地区 俄罗斯；媒体 POWER Magazine",
+      "topic": "other-energy",
+      "tags": [],
+      "region": "俄罗斯",
+      "entities": [],
+      "metrics": [],
+      "impact": "unknown",
+      "importance": 2,
+      "source": {
+        "name": "POWER Magazine",
+        "type": "media",
+        "isPrimary": false,
+        "id": "powermag.com"
+      },
+      "independentSourceCount": 1,
+      "publishedAt": "2026-12-31T21:00:00.000Z",
+      "discoveredAt": "2027-01-02T00:58:03.196Z",
       "relatedSources": [],
       "wechat": false,
       "research": false
@@ -4776,7 +4730,7 @@
       },
       "independentSourceCount": 1,
       "publishedAt": "2026-12-30T19:01:31.000Z",
-      "discoveredAt": "2027-01-01T20:37:46.076Z",
+      "discoveredAt": "2027-01-02T00:58:03.196Z",
       "relatedSources": [],
       "wechat": false,
       "research": false
@@ -4803,7 +4757,7 @@
       },
       "independentSourceCount": 1,
       "publishedAt": "2026-12-30T18:28:42.000Z",
-      "discoveredAt": "2027-01-01T20:37:46.076Z",
+      "discoveredAt": "2027-01-02T00:58:03.196Z",
       "relatedSources": [],
       "wechat": false,
       "research": false
@@ -4830,7 +4784,34 @@
       },
       "independentSourceCount": 1,
       "publishedAt": "2026-12-30T15:05:30.000Z",
-      "discoveredAt": "2027-01-01T20:37:46.076Z",
+      "discoveredAt": "2027-01-02T00:58:03.196Z",
+      "relatedSources": [],
+      "wechat": false,
+      "research": false
+    },
+    {
+      "id": "evt_8473d36553ea",
+      "title": "分布式能源资源（DER）正在塑造关键电网基础设施的未来",
+      "originalTitle": "DERs Shaping Future of Critical Grid Infrastructure",
+      "url": "https://www.powermag.com/ders-shaping-future-of-critical-grid-infrastructure/",
+      "summary": "Distributed energy resources (DERs) are more than just a backup plan in today’s energy landscape, as solar, energy storage, and more become…",
+      "whyItMatters": "电网与并网；媒体 POWER Magazine",
+      "topic": "grid",
+      "tags": [],
+      "region": "未知",
+      "entities": [],
+      "metrics": [],
+      "impact": "unknown",
+      "importance": 2,
+      "source": {
+        "name": "POWER Magazine",
+        "type": "media",
+        "isPrimary": false,
+        "id": "powermag.com"
+      },
+      "independentSourceCount": 1,
+      "publishedAt": "2026-12-30T14:12:38.000Z",
+      "discoveredAt": "2027-01-02T00:58:03.196Z",
       "relatedSources": [],
       "wechat": false,
       "research": false
@@ -4857,7 +4838,7 @@
       },
       "independentSourceCount": 1,
       "publishedAt": "2026-12-31T20:11:14.000Z",
-      "discoveredAt": "2027-01-01T20:37:46.076Z",
+      "discoveredAt": "2027-01-02T00:58:03.196Z",
       "relatedSources": [],
       "wechat": false,
       "research": false
@@ -4884,7 +4865,7 @@
       },
       "independentSourceCount": 1,
       "publishedAt": "2026-12-31T08:40:31.000Z",
-      "discoveredAt": "2027-01-01T20:37:46.076Z",
+      "discoveredAt": "2027-01-02T00:58:03.196Z",
       "relatedSources": [],
       "wechat": false,
       "research": false
@@ -4911,7 +4892,7 @@
       },
       "independentSourceCount": 1,
       "publishedAt": "2026-12-30T15:30:45.000Z",
-      "discoveredAt": "2027-01-01T20:37:46.076Z",
+      "discoveredAt": "2027-01-02T00:58:03.196Z",
       "relatedSources": [],
       "wechat": false,
       "research": false
@@ -4938,7 +4919,7 @@
       },
       "independentSourceCount": 1,
       "publishedAt": "2026-12-30T12:00:44.000Z",
-      "discoveredAt": "2027-01-01T20:37:46.076Z",
+      "discoveredAt": "2027-01-02T00:58:03.196Z",
       "relatedSources": [],
       "wechat": false,
       "research": false
@@ -4967,7 +4948,7 @@
       },
       "independentSourceCount": 1,
       "publishedAt": "2026-12-28T08:01:07.000Z",
-      "discoveredAt": "2027-01-01T20:37:46.076Z",
+      "discoveredAt": "2027-01-02T00:58:03.196Z",
       "relatedSources": [],
       "wechat": false,
       "research": false
@@ -4994,7 +4975,7 @@
       },
       "independentSourceCount": 1,
       "publishedAt": "2026-12-31T14:00:30.000Z",
-      "discoveredAt": "2027-01-01T20:37:46.076Z",
+      "discoveredAt": "2027-01-02T00:58:03.196Z",
       "relatedSources": [],
       "wechat": false,
       "research": false
@@ -5021,7 +5002,7 @@
       },
       "independentSourceCount": 1,
       "publishedAt": "2026-12-30T16:00:47.000Z",
-      "discoveredAt": "2027-01-01T20:37:46.076Z",
+      "discoveredAt": "2027-01-02T00:58:03.196Z",
       "relatedSources": [],
       "wechat": false,
       "research": false
@@ -5048,7 +5029,7 @@
       },
       "independentSourceCount": 1,
       "publishedAt": "2026-12-30T08:01:20.000Z",
-      "discoveredAt": "2027-01-01T20:37:46.076Z",
+      "discoveredAt": "2027-01-02T00:58:03.196Z",
       "relatedSources": [],
       "wechat": false,
       "research": false
@@ -5077,7 +5058,7 @@
       },
       "independentSourceCount": 1,
       "publishedAt": "2026-12-28T22:08:54.000Z",
-      "discoveredAt": "2027-01-01T20:37:46.076Z",
+      "discoveredAt": "2027-01-02T00:58:03.196Z",
       "relatedSources": [],
       "wechat": false,
       "research": false
@@ -5104,7 +5085,7 @@
       },
       "independentSourceCount": 1,
       "publishedAt": "2027-01-01T14:01:51.000Z",
-      "discoveredAt": "2027-01-01T20:37:46.076Z",
+      "discoveredAt": "2027-01-02T00:58:03.196Z",
       "relatedSources": [],
       "wechat": false,
       "research": false
@@ -5131,7 +5112,7 @@
       },
       "independentSourceCount": 1,
       "publishedAt": "2026-12-31T10:08:00.000Z",
-      "discoveredAt": "2027-01-01T20:37:46.076Z",
+      "discoveredAt": "2027-01-02T00:58:03.196Z",
       "relatedSources": [],
       "wechat": false,
       "research": false
@@ -5158,7 +5139,7 @@
       },
       "independentSourceCount": 1,
       "publishedAt": "2026-12-30T03:37:01.000Z",
-      "discoveredAt": "2027-01-01T20:37:46.076Z",
+      "discoveredAt": "2027-01-02T00:58:03.196Z",
       "relatedSources": [],
       "wechat": false,
       "research": false
@@ -5185,7 +5166,7 @@
       },
       "independentSourceCount": 1,
       "publishedAt": "2026-12-31T09:10:00.000Z",
-      "discoveredAt": "2027-01-01T20:37:46.076Z",
+      "discoveredAt": "2027-01-02T00:58:03.196Z",
       "relatedSources": [],
       "wechat": false,
       "research": false
@@ -5212,7 +5193,7 @@
       },
       "independentSourceCount": 1,
       "publishedAt": "2026-12-31T09:10:00.000Z",
-      "discoveredAt": "2027-01-01T20:37:46.076Z",
+      "discoveredAt": "2027-01-02T00:58:03.196Z",
       "relatedSources": [],
       "wechat": false,
       "research": false
@@ -5239,7 +5220,7 @@
       },
       "independentSourceCount": 1,
       "publishedAt": "2026-12-31T05:39:07.000Z",
-      "discoveredAt": "2027-01-01T20:37:46.076Z",
+      "discoveredAt": "2027-01-02T00:58:03.196Z",
       "relatedSources": [],
       "wechat": false,
       "research": false
@@ -5266,7 +5247,7 @@
       },
       "independentSourceCount": 1,
       "publishedAt": "2026-12-31T02:04:00.000Z",
-      "discoveredAt": "2027-01-01T20:37:46.076Z",
+      "discoveredAt": "2027-01-02T00:58:03.196Z",
       "relatedSources": [],
       "wechat": false,
       "research": false
@@ -5293,7 +5274,7 @@
       },
       "independentSourceCount": 1,
       "publishedAt": "2026-12-31T03:52:00.000Z",
-      "discoveredAt": "2027-01-01T20:37:46.076Z",
+      "discoveredAt": "2027-01-02T00:58:03.196Z",
       "relatedSources": [],
       "wechat": false,
       "research": false
@@ -5320,61 +5301,7 @@
       },
       "independentSourceCount": 1,
       "publishedAt": "2026-12-30T10:50:14.000Z",
-      "discoveredAt": "2027-01-01T20:37:46.076Z",
-      "relatedSources": [],
-      "wechat": false,
-      "research": false
-    },
-    {
-      "id": "evt_e06447a1f9b8",
-      "title": "中国电池产能计划或为韩国带来机会——《韩国先驱报》",
-      "originalTitle": "中国电池产能计划或为韩国带来机会——《韩国先驱报》",
-      "url": "https://ua.news/cn/dovkolo-svitu/kitaiskii-plan-strimati-vipusk-batarei-daie-shans-koreyi-korea-herald",
-      "summary": "中国电池产能计划或为韩国带来机会——《韩国先驱报》 UA.NEWS",
-      "whyItMatters": "储能；地区 中国；媒体 LG 新能源",
-      "topic": "energy-storage",
-      "tags": [],
-      "region": "中国",
-      "entities": [],
-      "metrics": [],
-      "impact": "unknown",
-      "importance": 2,
-      "source": {
-        "name": "LG 新能源",
-        "type": "media",
-        "isPrimary": false,
-        "id": "ua.news"
-      },
-      "independentSourceCount": 1,
-      "publishedAt": "2026-12-30T00:18:00.000Z",
-      "discoveredAt": "2027-01-01T20:37:46.076Z",
-      "relatedSources": [],
-      "wechat": false,
-      "research": false
-    },
-    {
-      "id": "evt_fb92f51fde49",
-      "title": "Dewa与Masdar的55.1亿迪拉姆太阳能项目即将竣工 | 《今日海湾报》",
-      "originalTitle": "Dewa, Masdar’s Dhs5.51 billion solar phase nears completion | Gulf Today - newspaper",
-      "url": "https://www.magzter.com/stories/newspaper/Gulf-Today/DEWA-MASDARS-DHS551-BILLION-SOLAR-PHASE-NEARS-COMPLETION",
-      "summary": "Dewa, Masdar’s Dhs5.51 billion solar phase nears completion | Gulf Today - newspaper Magzter",
-      "whyItMatters": "光伏与风电；媒体 Masdar",
-      "topic": "solar-wind",
-      "tags": [],
-      "region": "未知",
-      "entities": [],
-      "metrics": [],
-      "impact": "unknown",
-      "importance": 2,
-      "source": {
-        "name": "Masdar",
-        "type": "media",
-        "isPrimary": false,
-        "id": "magzter.com"
-      },
-      "independentSourceCount": 1,
-      "publishedAt": "2026-12-30T00:19:37.000Z",
-      "discoveredAt": "2027-01-01T20:37:46.076Z",
+      "discoveredAt": "2027-01-02T00:58:03.196Z",
       "relatedSources": [],
       "wechat": false,
       "research": false
@@ -5401,7 +5328,7 @@
       },
       "independentSourceCount": 1,
       "publishedAt": "2026-12-30T11:28:51.000Z",
-      "discoveredAt": "2027-01-01T20:37:46.076Z",
+      "discoveredAt": "2027-01-02T00:58:03.196Z",
       "relatedSources": [],
       "wechat": false,
       "research": false
@@ -5428,7 +5355,7 @@
       },
       "independentSourceCount": 2,
       "publishedAt": "2026-12-28T09:06:00.000Z",
-      "discoveredAt": "2027-01-01T20:37:46.076Z",
+      "discoveredAt": "2027-01-02T00:58:03.196Z",
       "relatedSources": [
         {
           "name": "Masdar",
@@ -5462,7 +5389,7 @@
       },
       "independentSourceCount": 1,
       "publishedAt": "2026-12-30T09:43:00.000Z",
-      "discoveredAt": "2027-01-01T20:37:46.076Z",
+      "discoveredAt": "2027-01-02T00:58:03.196Z",
       "relatedSources": [],
       "wechat": false,
       "research": false
@@ -5489,7 +5416,7 @@
       },
       "independentSourceCount": 1,
       "publishedAt": "2026-12-30T17:41:00.000Z",
-      "discoveredAt": "2027-01-01T20:37:46.076Z",
+      "discoveredAt": "2027-01-02T00:58:03.196Z",
       "relatedSources": [],
       "wechat": false,
       "research": false
@@ -5516,7 +5443,7 @@
       },
       "independentSourceCount": 1,
       "publishedAt": "2026-12-31T03:08:48.000Z",
-      "discoveredAt": "2027-01-01T20:37:46.076Z",
+      "discoveredAt": "2027-01-02T00:58:03.196Z",
       "relatedSources": [],
       "wechat": false,
       "research": false
@@ -5543,34 +5470,7 @@
       },
       "independentSourceCount": 1,
       "publishedAt": "2026-12-30T10:50:09.000Z",
-      "discoveredAt": "2027-01-01T20:37:46.076Z",
-      "relatedSources": [],
-      "wechat": false,
-      "research": false
-    },
-    {
-      "id": "evt_26c2bcdda740",
-      "title": "海外人工智能数据中心储能订单井喷国内电芯与电源企业加速全球布局_股市直击",
-      "originalTitle": "海外人工智能数据中心储能订单井喷国内电芯与电源企业加速全球布局_股市直击",
-      "url": "https://stock.stockstar.com/KX2026123000007106.shtml",
-      "summary": "海外人工智能数据中心储能订单井喷国内电芯与电源企业加速全球布局_股市直击 证券之星",
-      "whyItMatters": "数据中心电力需求；地区 全球；媒体 数据中心储能备电",
-      "topic": "data-center-power",
-      "tags": [],
-      "region": "全球",
-      "entities": [],
-      "metrics": [],
-      "impact": "unknown",
-      "importance": 2,
-      "source": {
-        "name": "数据中心储能备电",
-        "type": "media",
-        "isPrimary": false,
-        "id": "stock.stockstar.com"
-      },
-      "independentSourceCount": 1,
-      "publishedAt": "2026-12-29T23:26:33.000Z",
-      "discoveredAt": "2027-01-01T20:37:46.076Z",
+      "discoveredAt": "2027-01-02T00:58:03.196Z",
       "relatedSources": [],
       "wechat": false,
       "research": false
@@ -5597,7 +5497,7 @@
       },
       "independentSourceCount": 1,
       "publishedAt": "2026-12-30T16:35:39.000Z",
-      "discoveredAt": "2027-01-01T20:37:46.076Z",
+      "discoveredAt": "2027-01-02T00:58:03.196Z",
       "relatedSources": [],
       "wechat": false,
       "research": false
@@ -5624,38 +5524,37 @@
       },
       "independentSourceCount": 1,
       "publishedAt": "2026-12-31T07:44:00.000Z",
-      "discoveredAt": "2027-01-01T20:37:46.076Z",
+      "discoveredAt": "2027-01-02T00:58:03.196Z",
       "relatedSources": [],
       "wechat": false,
       "research": false
     },
     {
-      "id": "evt_0536e5eb4563",
-      "title": "美国数据中心追踪：电力、设施与增长（2026）",
-      "originalTitle": "U.S. Data Center Tracker: Power, Facilities & Growth (2026)",
-      "url": "https://www.electricchoice.com/datacenters/",
-      "summary": "U.S. Data Center Tracker: Power, Facilities & Growth (2026) Electric Choice",
-      "whyItMatters": "数据中心电力需求；地区 美国；媒体 Hyperscale Projects",
-      "topic": "data-center-power",
+      "id": "evt_eab0c9b2e13a",
+      "title": "锂电池制造行业：国内占据全球超八成锂电池出货份额 产业海外多元布局动力电池产量保持双位数增长",
+      "originalTitle": "锂电池制造行业：国内占据全球超八成锂电池出货份额 产业海外多元布局动力电池产量保持双位数增长",
+      "url": "https://news.cnfol.com/zhengquanyaowen/20270101/32459104.shtml",
+      "summary": "锂电池制造行业：国内占据全球超八成锂电池出货份额 产业海外多元布局动力电池产量保持双位数增长 中金在线",
+      "whyItMatters": "储能；地区 全球；媒体 数据中心储能备电",
+      "topic": "energy-storage",
       "tags": [],
-      "region": "美国",
+      "region": "全球",
       "entities": [],
       "metrics": [],
       "impact": "unknown",
       "importance": 2,
       "source": {
-        "name": "Hyperscale Projects",
+        "name": "数据中心储能备电",
         "type": "media",
         "isPrimary": false,
-        "id": "electricchoice.com"
+        "id": "news.cnfol.com"
       },
       "independentSourceCount": 1,
-      "publishedAt": "2026-12-29T22:31:33.000Z",
-      "discoveredAt": "2027-01-01T20:37:46.076Z",
+      "publishedAt": "2027-01-01T00:07:14.000Z",
+      "discoveredAt": "2027-01-02T00:58:03.196Z",
       "relatedSources": [],
       "wechat": false,
-      "research": false,
-      "hasArticle": true
+      "research": false
     },
     {
       "id": "evt_b5f9c0dc5dc7",
@@ -5679,7 +5578,7 @@
       },
       "independentSourceCount": 1,
       "publishedAt": "2026-12-30T13:00:00.000Z",
-      "discoveredAt": "2027-01-01T20:37:46.076Z",
+      "discoveredAt": "2027-01-02T00:58:03.196Z",
       "relatedSources": [],
       "wechat": false,
       "research": false
@@ -5706,7 +5605,34 @@
       },
       "independentSourceCount": 1,
       "publishedAt": "2026-12-31T10:01:00.000Z",
-      "discoveredAt": "2027-01-01T20:37:46.076Z",
+      "discoveredAt": "2027-01-02T00:58:03.196Z",
+      "relatedSources": [],
+      "wechat": false,
+      "research": false
+    },
+    {
+      "id": "evt_994768280957",
+      "title": "韦恩县解除对范布伦镇数据中心的停工令",
+      "originalTitle": "Wayne County lifts stop work order on Van Buren Township data center",
+      "url": "https://www.detroitnews.com/story/news/local/michigan/2026/12/30/google-data-center-van-buren-township-stop-worker-order-lifted/93427323007/",
+      "summary": "Wayne County lifts stop work order on Van Buren Township data center The Detroit News",
+      "whyItMatters": "数据中心电力需求；媒体 Hyperscale Projects",
+      "topic": "data-center-power",
+      "tags": [],
+      "region": "未知",
+      "entities": [],
+      "metrics": [],
+      "impact": "unknown",
+      "importance": 2,
+      "source": {
+        "name": "Hyperscale Projects",
+        "type": "media",
+        "isPrimary": false,
+        "id": "detroitnews.com"
+      },
+      "independentSourceCount": 1,
+      "publishedAt": "2026-12-30T20:34:00.000Z",
+      "discoveredAt": "2027-01-02T00:58:03.196Z",
       "relatedSources": [],
       "wechat": false,
       "research": false
@@ -5733,7 +5659,7 @@
       },
       "independentSourceCount": 1,
       "publishedAt": "2026-12-30T21:08:28.000Z",
-      "discoveredAt": "2027-01-01T20:37:46.076Z",
+      "discoveredAt": "2027-01-02T00:58:03.196Z",
       "relatedSources": [],
       "wechat": false,
       "research": false
@@ -5760,34 +5686,7 @@
       },
       "independentSourceCount": 1,
       "publishedAt": "2026-12-31T15:37:50.000Z",
-      "discoveredAt": "2027-01-01T20:37:46.076Z",
-      "relatedSources": [],
-      "wechat": false,
-      "research": false
-    },
-    {
-      "id": "evt_45a49b28ad29",
-      "title": "马萨诸塞州将要求新建数据中心使用清洁能源",
-      "originalTitle": "Massachusetts Will Require New Data Centers to Use Clean Energy",
-      "url": "https://energynow.com/2026/09/massachusetts-will-require-new-data-centers-to-use-clean-energy/",
-      "summary": "Massachusetts Will Require New Data Centers to Use Clean Energy EnergyNow.com",
-      "whyItMatters": "数据中心电力需求；媒体 DC Energy Storage",
-      "topic": "data-center-power",
-      "tags": [],
-      "region": "未知",
-      "entities": [],
-      "metrics": [],
-      "impact": "unknown",
-      "importance": 2,
-      "source": {
-        "name": "DC Energy Storage",
-        "type": "media",
-        "isPrimary": false,
-        "id": "energynow.com"
-      },
-      "independentSourceCount": 1,
-      "publishedAt": "2026-12-31T18:32:23.000Z",
-      "discoveredAt": "2027-01-01T20:37:46.076Z",
+      "discoveredAt": "2027-01-02T00:58:03.196Z",
       "relatedSources": [],
       "wechat": false,
       "research": false
@@ -5814,7 +5713,7 @@
       },
       "independentSourceCount": 1,
       "publishedAt": "2026-12-31T15:27:48.000Z",
-      "discoveredAt": "2027-01-01T20:37:46.076Z",
+      "discoveredAt": "2027-01-02T00:58:03.196Z",
       "relatedSources": [],
       "wechat": false,
       "research": false
@@ -5841,34 +5740,7 @@
       },
       "independentSourceCount": 1,
       "publishedAt": "2026-12-30T10:22:43.000Z",
-      "discoveredAt": "2027-01-01T20:37:46.076Z",
-      "relatedSources": [],
-      "wechat": false,
-      "research": false
-    },
-    {
-      "id": "evt_246288cf5967",
-      "title": "也门胡塞武装声称对沙特能源设施和机场发动了4次袭击",
-      "originalTitle": "Yemen’s Houthis claim 4 attacks on Saudi energy facilities, airport",
-      "url": "https://www.aa.com.tr/en/middle-east/yemen-s-houthis-claim-4-attacks-on-saudi-energy-facilities-airport/4175126",
-      "summary": "Yemen’s Houthis claim 4 attacks on Saudi energy facilities, airport Anadolu Ajansı",
-      "whyItMatters": "地区 沙特；媒体 沙特储能与AIDC",
-      "topic": "other-energy",
-      "tags": [],
-      "region": "沙特",
-      "entities": [],
-      "metrics": [],
-      "impact": "unknown",
-      "importance": 2,
-      "source": {
-        "name": "沙特储能与AIDC",
-        "type": "media",
-        "isPrimary": false,
-        "id": "aa.com.tr"
-      },
-      "independentSourceCount": 1,
-      "publishedAt": "2026-12-29T21:32:30.000Z",
-      "discoveredAt": "2027-01-01T20:37:46.076Z",
+      "discoveredAt": "2027-01-02T00:58:03.196Z",
       "relatedSources": [],
       "wechat": false,
       "research": false
@@ -5895,7 +5767,61 @@
       },
       "independentSourceCount": 1,
       "publishedAt": "2026-12-30T10:45:00.000Z",
-      "discoveredAt": "2027-01-01T20:37:46.076Z",
+      "discoveredAt": "2027-01-02T00:58:03.196Z",
+      "relatedSources": [],
+      "wechat": false,
+      "research": false
+    },
+    {
+      "id": "evt_667cc6a9a27a",
+      "title": "海湾合作委员会电力市场需要灵活性",
+      "originalTitle": "GCC Power Markets Need Flexibility",
+      "url": "https://www.energyintel.com/000001a2-a334-dcf7-a1ff-a3bf8be60000",
+      "summary": "GCC Power Markets Need Flexibility Energy Intelligence",
+      "whyItMatters": "电力市场与政策；地区 中东；媒体 沙特储能与AIDC",
+      "topic": "power-market-policy",
+      "tags": [],
+      "region": "中东",
+      "entities": [],
+      "metrics": [],
+      "impact": "unknown",
+      "importance": 2,
+      "source": {
+        "name": "沙特储能与AIDC",
+        "type": "media",
+        "isPrimary": false,
+        "id": "energyintel.com"
+      },
+      "independentSourceCount": 1,
+      "publishedAt": "2026-12-31T10:56:12.000Z",
+      "discoveredAt": "2027-01-02T00:58:03.196Z",
+      "relatedSources": [],
+      "wechat": false,
+      "research": false
+    },
+    {
+      "id": "evt_123d9089072a",
+      "title": "胡塞武装声称袭击了沙特能源设施和机场，同时一艘油轮在吉赞附近遇袭",
+      "originalTitle": "Houthis claim attacks on Saudi energy sites, airport as tanker hit off Jazan",
+      "url": "https://www.turkiyetoday.com/region/houthis-claim-attacks-on-saudi-energy-sites-airport-as-tanker-hit-off-jazan-3235531",
+      "summary": "Houthis claim attacks on Saudi energy sites, airport as tanker hit off Jazan Türkiye Today",
+      "whyItMatters": "地区 沙特；媒体 沙特储能与AIDC",
+      "topic": "other-energy",
+      "tags": [],
+      "region": "沙特",
+      "entities": [],
+      "metrics": [],
+      "impact": "unknown",
+      "importance": 2,
+      "source": {
+        "name": "沙特储能与AIDC",
+        "type": "media",
+        "isPrimary": false,
+        "id": "turkiyetoday.com"
+      },
+      "independentSourceCount": 1,
+      "publishedAt": "2026-12-30T05:37:30.000Z",
+      "discoveredAt": "2027-01-02T00:58:03.196Z",
       "relatedSources": [],
       "wechat": false,
       "research": false
@@ -5922,17 +5848,17 @@
       },
       "independentSourceCount": 1,
       "publishedAt": "2026-12-30T17:39:04.000Z",
-      "discoveredAt": "2027-01-01T20:37:46.076Z",
+      "discoveredAt": "2027-01-02T00:58:03.196Z",
       "relatedSources": [],
       "wechat": false,
       "research": false
     },
     {
-      "id": "evt_2e92a6d5ad6f",
-      "title": "以下是伊朗战争中受损的海湾能源基础设施清单",
-      "originalTitle": "Here’s a List of Gulf Energy Infrastructure Damaged in Iran War",
-      "url": "https://energynow.com/2026/03/heres-a-list-of-gulf-energy-infrastructure-damaged-in-iran-war/",
-      "summary": "Here’s a List of Gulf Energy Infrastructure Damaged in Iran War EnergyNow.com",
+      "id": "evt_71a38ca86e7f",
+      "title": "Brooge Energy Ltd与西门子能源合作",
+      "originalTitle": "Brooge Energy Ltd and Siemens Energy partner",
+      "url": "https://energynews.pro/brooge-energy-ltd-and-siemens-energy-partner",
+      "summary": "Brooge Energy Ltd and Siemens Energy partner energynews.pro",
       "whyItMatters": "媒体 阿联酋储能与AIDC",
       "topic": "other-energy",
       "tags": [],
@@ -5945,11 +5871,11 @@
         "name": "阿联酋储能与AIDC",
         "type": "media",
         "isPrimary": false,
-        "id": "energynow.com"
+        "id": "energynews.pro"
       },
       "independentSourceCount": 1,
-      "publishedAt": "2026-12-30T13:14:32.000Z",
-      "discoveredAt": "2027-01-01T20:37:46.076Z",
+      "publishedAt": "2026-12-30T17:26:29.000Z",
+      "discoveredAt": "2027-01-02T00:58:03.196Z",
       "relatedSources": [],
       "wechat": false,
       "research": false
@@ -5976,7 +5902,7 @@
       },
       "independentSourceCount": 1,
       "publishedAt": "2026-12-31T16:42:28.000Z",
-      "discoveredAt": "2027-01-01T20:37:46.076Z",
+      "discoveredAt": "2027-01-02T00:58:03.196Z",
       "relatedSources": [],
       "wechat": false,
       "research": false
@@ -6003,7 +5929,7 @@
       },
       "independentSourceCount": 1,
       "publishedAt": "2026-12-30T14:12:21.000Z",
-      "discoveredAt": "2027-01-01T20:37:46.076Z",
+      "discoveredAt": "2027-01-02T00:58:03.196Z",
       "relatedSources": [],
       "wechat": false,
       "research": false
@@ -6030,7 +5956,7 @@
       },
       "independentSourceCount": 1,
       "publishedAt": "2026-12-31T12:59:25.000Z",
-      "discoveredAt": "2027-01-01T20:37:46.076Z",
+      "discoveredAt": "2027-01-02T00:58:03.196Z",
       "relatedSources": [],
       "wechat": false,
       "research": false
@@ -6057,7 +5983,34 @@
       },
       "independentSourceCount": 1,
       "publishedAt": "2026-12-30T01:18:39.000Z",
-      "discoveredAt": "2027-01-01T20:37:46.076Z",
+      "discoveredAt": "2027-01-02T00:58:03.196Z",
+      "relatedSources": [],
+      "wechat": false,
+      "research": false
+    },
+    {
+      "id": "evt_b78acbb721f7",
+      "title": "中东地区需求降温",
+      "originalTitle": "Demand cools in the Middle East",
+      "url": "https://www.pv-magazine.com/2026/12/30/demand-cools-in-the-middle-east/",
+      "summary": "Demand cools in the Middle East pv magazine Global",
+      "whyItMatters": "光伏与风电；地区 中东；媒体 中东新能源项目",
+      "topic": "solar-wind",
+      "tags": [],
+      "region": "中东",
+      "entities": [],
+      "metrics": [],
+      "impact": "unknown",
+      "importance": 2,
+      "source": {
+        "name": "中东新能源项目",
+        "type": "media",
+        "isPrimary": false,
+        "id": "pv-magazine.com"
+      },
+      "independentSourceCount": 1,
+      "publishedAt": "2026-12-30T05:07:40.000Z",
+      "discoveredAt": "2027-01-02T00:58:03.196Z",
       "relatedSources": [],
       "wechat": false,
       "research": false
@@ -6084,7 +6037,7 @@
       },
       "independentSourceCount": 1,
       "publishedAt": "2026-12-29T13:00:00.000Z",
-      "discoveredAt": "2027-01-01T20:37:46.076Z",
+      "discoveredAt": "2027-01-02T00:58:03.196Z",
       "relatedSources": [],
       "wechat": false,
       "research": false
@@ -6111,7 +6064,7 @@
       },
       "independentSourceCount": 1,
       "publishedAt": "2026-12-28T13:00:00.000Z",
-      "discoveredAt": "2027-01-01T20:37:46.076Z",
+      "discoveredAt": "2027-01-02T00:58:03.196Z",
       "relatedSources": [],
       "wechat": false,
       "research": false
@@ -6138,7 +6091,7 @@
       },
       "independentSourceCount": 1,
       "publishedAt": "2026-12-29T08:01:00.000Z",
-      "discoveredAt": "2027-01-01T20:37:46.076Z",
+      "discoveredAt": "2027-01-02T00:58:03.196Z",
       "relatedSources": [],
       "wechat": false,
       "research": false
@@ -6165,7 +6118,7 @@
       },
       "independentSourceCount": 1,
       "publishedAt": "2026-12-29T08:01:00.000Z",
-      "discoveredAt": "2027-01-01T20:37:46.076Z",
+      "discoveredAt": "2027-01-02T00:58:03.196Z",
       "relatedSources": [],
       "wechat": false,
       "research": false
@@ -6192,7 +6145,7 @@
       },
       "independentSourceCount": 1,
       "publishedAt": "2026-12-28T22:41:38.000Z",
-      "discoveredAt": "2027-01-01T20:37:46.076Z",
+      "discoveredAt": "2027-01-02T00:58:03.196Z",
       "relatedSources": [],
       "wechat": false,
       "research": false
@@ -6219,7 +6172,7 @@
       },
       "independentSourceCount": 1,
       "publishedAt": "2026-12-28T22:32:18.000Z",
-      "discoveredAt": "2027-01-01T20:37:46.076Z",
+      "discoveredAt": "2027-01-02T00:58:03.196Z",
       "relatedSources": [],
       "wechat": false,
       "research": false
@@ -6246,7 +6199,7 @@
       },
       "independentSourceCount": 1,
       "publishedAt": "2026-12-30T12:59:02.000Z",
-      "discoveredAt": "2027-01-01T20:37:46.076Z",
+      "discoveredAt": "2027-01-02T00:58:03.196Z",
       "relatedSources": [],
       "wechat": false,
       "research": false
@@ -6273,7 +6226,7 @@
       },
       "independentSourceCount": 1,
       "publishedAt": "2026-12-26T22:02:25.000Z",
-      "discoveredAt": "2027-01-01T20:37:46.076Z",
+      "discoveredAt": "2027-01-02T00:58:03.196Z",
       "relatedSources": [],
       "wechat": false,
       "research": false
@@ -6300,7 +6253,7 @@
       },
       "independentSourceCount": 1,
       "publishedAt": "2026-12-28T01:30:00.000Z",
-      "discoveredAt": "2027-01-01T20:37:46.076Z",
+      "discoveredAt": "2027-01-02T00:58:03.196Z",
       "relatedSources": [],
       "wechat": false,
       "research": false
@@ -6327,7 +6280,7 @@
       },
       "independentSourceCount": 1,
       "publishedAt": "2026-12-28T03:52:48.000Z",
-      "discoveredAt": "2027-01-01T20:37:46.076Z",
+      "discoveredAt": "2027-01-02T00:58:03.196Z",
       "relatedSources": [],
       "wechat": false,
       "research": false
@@ -6354,7 +6307,7 @@
       },
       "independentSourceCount": 1,
       "publishedAt": "2026-12-26T02:38:40.000Z",
-      "discoveredAt": "2027-01-01T20:37:46.076Z",
+      "discoveredAt": "2027-01-02T00:58:03.196Z",
       "relatedSources": [],
       "wechat": false,
       "research": false
@@ -6381,34 +6334,7 @@
       },
       "independentSourceCount": 1,
       "publishedAt": "2026-12-28T03:16:22.000Z",
-      "discoveredAt": "2027-01-01T20:37:46.076Z",
-      "relatedSources": [],
-      "wechat": false,
-      "research": false
-    },
-    {
-      "id": "evt_e31693e69124",
-      "title": "五大采购场景如何选逆变器？全球十家代表品牌短名单矩阵",
-      "originalTitle": "五大采购场景如何选逆变器？全球十家代表品牌短名单矩阵",
-      "url": "https://www.csdn.net/article/2026-12-28/173194632",
-      "summary": "五大采购场景如何选逆变器？全球十家代表品牌短名单矩阵 CSDN",
-      "whyItMatters": "光伏与风电；地区 全球；媒体 上能电气",
-      "topic": "solar-wind",
-      "tags": [],
-      "region": "全球",
-      "entities": [],
-      "metrics": [],
-      "impact": "unknown",
-      "importance": 1.5,
-      "source": {
-        "name": "上能电气",
-        "type": "media",
-        "isPrimary": false,
-        "id": "csdn.net"
-      },
-      "independentSourceCount": 1,
-      "publishedAt": "2026-12-28T03:58:46.000Z",
-      "discoveredAt": "2027-01-01T20:37:46.076Z",
+      "discoveredAt": "2027-01-02T00:58:03.196Z",
       "relatedSources": [],
       "wechat": false,
       "research": false
@@ -6435,7 +6361,34 @@
       },
       "independentSourceCount": 1,
       "publishedAt": "2026-12-28T21:33:33.000Z",
-      "discoveredAt": "2027-01-01T20:37:46.076Z",
+      "discoveredAt": "2027-01-02T00:58:03.196Z",
+      "relatedSources": [],
+      "wechat": false,
+      "research": false
+    },
+    {
+      "id": "evt_3bb253d0e3d8",
+      "title": "全球最大盐穴压缩空气储能电站首台机组山东启动成功",
+      "originalTitle": "全球最大盐穴压缩空气储能电站首台机组山东启动成功",
+      "url": "https://www.itsdw.cn/news/65532.html",
+      "summary": "全球最大盐穴压缩空气储能电站首台机组山东启动成功 www.itsdw.cn",
+      "whyItMatters": "储能；地区 全球；媒体 台达",
+      "topic": "energy-storage",
+      "tags": [],
+      "region": "全球",
+      "entities": [],
+      "metrics": [],
+      "impact": "unknown",
+      "importance": 1.5,
+      "source": {
+        "name": "台达",
+        "type": "media",
+        "isPrimary": false,
+        "id": "itsdw.cn"
+      },
+      "independentSourceCount": 1,
+      "publishedAt": "2026-12-27T06:58:01.000Z",
+      "discoveredAt": "2027-01-02T00:58:03.196Z",
       "relatedSources": [],
       "wechat": false,
       "research": false
@@ -6462,7 +6415,7 @@
       },
       "independentSourceCount": 1,
       "publishedAt": "2026-12-28T10:03:00.000Z",
-      "discoveredAt": "2027-01-01T20:37:46.076Z",
+      "discoveredAt": "2027-01-02T00:58:03.196Z",
       "relatedSources": [],
       "wechat": false,
       "research": false
@@ -6489,7 +6442,7 @@
       },
       "independentSourceCount": 1,
       "publishedAt": "2026-12-28T06:34:29.000Z",
-      "discoveredAt": "2027-01-01T20:37:46.076Z",
+      "discoveredAt": "2027-01-02T00:58:03.196Z",
       "relatedSources": [],
       "wechat": false,
       "research": false
@@ -6516,7 +6469,7 @@
       },
       "independentSourceCount": 1,
       "publishedAt": "2026-12-28T12:07:39.000Z",
-      "discoveredAt": "2027-01-01T20:37:46.076Z",
+      "discoveredAt": "2027-01-02T00:58:03.196Z",
       "relatedSources": [],
       "wechat": false,
       "research": false
@@ -6543,7 +6496,7 @@
       },
       "independentSourceCount": 1,
       "publishedAt": "2026-12-28T06:07:25.000Z",
-      "discoveredAt": "2027-01-01T20:37:46.076Z",
+      "discoveredAt": "2027-01-02T00:58:03.196Z",
       "relatedSources": [],
       "wechat": false,
       "research": false
@@ -6570,7 +6523,61 @@
       },
       "independentSourceCount": 1,
       "publishedAt": "2026-12-28T03:54:33.000Z",
-      "discoveredAt": "2027-01-01T20:37:46.076Z",
+      "discoveredAt": "2027-01-02T00:58:03.196Z",
+      "relatedSources": [],
+      "wechat": false,
+      "research": false
+    },
+    {
+      "id": "evt_e31693e69124",
+      "title": "五大采购场景如何选逆变器？全球十家代表品牌短名单矩阵",
+      "originalTitle": "五大采购场景如何选逆变器？全球十家代表品牌短名单矩阵",
+      "url": "https://www.csdn.net/article/2026-12-28/173194632",
+      "summary": "五大采购场景如何选逆变器？全球十家代表品牌短名单矩阵 CSDN",
+      "whyItMatters": "光伏与风电；地区 全球；媒体 固德威",
+      "topic": "solar-wind",
+      "tags": [],
+      "region": "全球",
+      "entities": [],
+      "metrics": [],
+      "impact": "unknown",
+      "importance": 1.5,
+      "source": {
+        "name": "固德威",
+        "type": "media",
+        "isPrimary": false,
+        "id": "csdn.net"
+      },
+      "independentSourceCount": 1,
+      "publishedAt": "2026-12-28T03:58:46.000Z",
+      "discoveredAt": "2027-01-02T00:58:03.196Z",
+      "relatedSources": [],
+      "wechat": false,
+      "research": false
+    },
+    {
+      "id": "evt_e06447a1f9b8",
+      "title": "中国电池产能计划或为韩国带来机会——《韩国先驱报》",
+      "originalTitle": "中国电池产能计划或为韩国带来机会——《韩国先驱报》",
+      "url": "https://ua.news/cn/dovkolo-svitu/kitaiskii-plan-strimati-vipusk-batarei-daie-shans-koreyi-korea-herald",
+      "summary": "中国电池产能计划或为韩国带来机会——《韩国先驱报》 UA.NEWS",
+      "whyItMatters": "储能；地区 中国；媒体 LG 新能源",
+      "topic": "energy-storage",
+      "tags": [],
+      "region": "中国",
+      "entities": [],
+      "metrics": [],
+      "impact": "unknown",
+      "importance": 1.5,
+      "source": {
+        "name": "LG 新能源",
+        "type": "media",
+        "isPrimary": false,
+        "id": "ua.news"
+      },
+      "independentSourceCount": 1,
+      "publishedAt": "2026-12-30T00:18:00.000Z",
+      "discoveredAt": "2027-01-02T00:58:03.196Z",
       "relatedSources": [],
       "wechat": false,
       "research": false
@@ -6597,7 +6604,7 @@
       },
       "independentSourceCount": 1,
       "publishedAt": "2026-12-27T18:37:00.000Z",
-      "discoveredAt": "2027-01-01T20:37:46.076Z",
+      "discoveredAt": "2027-01-02T00:58:03.196Z",
       "relatedSources": [],
       "wechat": false,
       "research": false
@@ -6624,7 +6631,7 @@
       },
       "independentSourceCount": 1,
       "publishedAt": "2026-12-26T06:00:00.000Z",
-      "discoveredAt": "2027-01-01T20:37:46.076Z",
+      "discoveredAt": "2027-01-02T00:58:03.196Z",
       "relatedSources": [],
       "wechat": false,
       "research": false
@@ -6651,7 +6658,7 @@
       },
       "independentSourceCount": 1,
       "publishedAt": "2026-12-29T16:32:00.000Z",
-      "discoveredAt": "2027-01-01T20:37:46.076Z",
+      "discoveredAt": "2027-01-02T00:58:03.196Z",
       "relatedSources": [],
       "wechat": false,
       "research": false
@@ -6678,7 +6685,7 @@
       },
       "independentSourceCount": 1,
       "publishedAt": "2026-12-27T08:00:00.000Z",
-      "discoveredAt": "2027-01-01T20:37:46.076Z",
+      "discoveredAt": "2027-01-02T00:58:03.196Z",
       "relatedSources": [],
       "wechat": false,
       "research": false
@@ -6705,7 +6712,34 @@
       },
       "independentSourceCount": 1,
       "publishedAt": "2026-12-29T15:15:21.000Z",
-      "discoveredAt": "2027-01-01T20:37:46.076Z",
+      "discoveredAt": "2027-01-02T00:58:03.196Z",
+      "relatedSources": [],
+      "wechat": false,
+      "research": false
+    },
+    {
+      "id": "evt_0387b593fc14",
+      "title": "马斯达尔在埃及开发可再生氢能",
+      "originalTitle": "Masdar develops renewable hydrogen in Egypt",
+      "url": "https://energynews.pro/masdar-develops-renewable-hydrogen-in-egypt",
+      "summary": "Masdar develops renewable hydrogen in Egypt Energynews.pro",
+      "whyItMatters": "其他能源动态；地区 埃及；媒体 Masdar",
+      "topic": "other-energy",
+      "tags": [],
+      "region": "埃及",
+      "entities": [],
+      "metrics": [],
+      "impact": "unknown",
+      "importance": 1.5,
+      "source": {
+        "name": "Masdar",
+        "type": "media",
+        "isPrimary": false,
+        "id": "energynews.pro"
+      },
+      "independentSourceCount": 1,
+      "publishedAt": "2026-12-29T06:52:56.000Z",
+      "discoveredAt": "2027-01-02T00:58:03.196Z",
       "relatedSources": [],
       "wechat": false,
       "research": false
@@ -6732,7 +6766,7 @@
       },
       "independentSourceCount": 1,
       "publishedAt": "2026-12-27T08:42:58.000Z",
-      "discoveredAt": "2027-01-01T20:37:46.076Z",
+      "discoveredAt": "2027-01-02T00:58:03.196Z",
       "relatedSources": [],
       "wechat": false,
       "research": false
@@ -6759,21 +6793,48 @@
       },
       "independentSourceCount": 1,
       "publishedAt": "2026-12-28T03:42:00.000Z",
-      "discoveredAt": "2027-01-01T20:37:46.076Z",
+      "discoveredAt": "2027-01-02T00:58:03.196Z",
       "relatedSources": [],
       "wechat": false,
       "research": false
     },
     {
-      "id": "evt_7b011680943d",
-      "title": "Noon Energy投运第二套100小时以上可逆固体氧化物电池储能系统",
-      "originalTitle": "Noon Energy投运第二套100小时以上可逆固体氧化物电池储能系统",
-      "url": "https://www.huxiu.com/article/4918169.html",
-      "summary": "Noon Energy投运第二套100小时以上可逆固体氧化物电池储能系统 虎嗅网",
-      "whyItMatters": "储能；媒体 数据中心储能备电",
-      "topic": "energy-storage",
+      "id": "evt_5fd15a851cd7",
+      "title": "2026年AI数据中心发展趋势：算力投资与基础设施升级",
+      "originalTitle": "2026年AI数据中心发展趋势：算力投资与基础设施升级",
+      "url": "https://www.qianjia.com/html/2026-12/29_429192.html",
+      "summary": "2026年AI数据中心发展趋势：算力投资与基础设施升级 千家网",
+      "whyItMatters": "数据中心电力需求；媒体 AIDC 政策标准",
+      "topic": "data-center-power",
       "tags": [],
       "region": "未知",
+      "entities": [],
+      "metrics": [],
+      "impact": "unknown",
+      "importance": 1.5,
+      "source": {
+        "name": "AIDC 政策标准",
+        "type": "media",
+        "isPrimary": false,
+        "id": "qianjia.com"
+      },
+      "independentSourceCount": 1,
+      "publishedAt": "2026-12-29T05:23:34.000Z",
+      "discoveredAt": "2027-01-02T00:58:03.196Z",
+      "relatedSources": [],
+      "wechat": false,
+      "research": false
+    },
+    {
+      "id": "evt_26c2bcdda740",
+      "title": "海外人工智能数据中心储能订单井喷国内电芯与电源企业加速全球布局_股市直击",
+      "originalTitle": "海外人工智能数据中心储能订单井喷国内电芯与电源企业加速全球布局_股市直击",
+      "url": "https://stock.stockstar.com/KX2026123000007106.shtml",
+      "summary": "海外人工智能数据中心储能订单井喷国内电芯与电源企业加速全球布局_股市直击 证券之星",
+      "whyItMatters": "数据中心电力需求；地区 全球；媒体 数据中心储能备电",
+      "topic": "data-center-power",
+      "tags": [],
+      "region": "全球",
       "entities": [],
       "metrics": [],
       "impact": "unknown",
@@ -6782,11 +6843,11 @@
         "name": "数据中心储能备电",
         "type": "media",
         "isPrimary": false,
-        "id": "huxiu.com"
+        "id": "stock.stockstar.com"
       },
       "independentSourceCount": 1,
-      "publishedAt": "2026-12-29T12:44:21.000Z",
-      "discoveredAt": "2027-01-01T20:37:46.076Z",
+      "publishedAt": "2026-12-29T23:26:33.000Z",
+      "discoveredAt": "2027-01-02T00:58:03.196Z",
       "relatedSources": [],
       "wechat": false,
       "research": false
@@ -6813,7 +6874,7 @@
       },
       "independentSourceCount": 1,
       "publishedAt": "2026-12-29T05:39:07.000Z",
-      "discoveredAt": "2027-01-01T20:37:46.076Z",
+      "discoveredAt": "2027-01-02T00:58:03.196Z",
       "relatedSources": [],
       "wechat": false,
       "research": true
@@ -6840,7 +6901,7 @@
       },
       "independentSourceCount": 1,
       "publishedAt": "2026-12-28T18:27:26.000Z",
-      "discoveredAt": "2027-01-01T20:37:46.076Z",
+      "discoveredAt": "2027-01-02T00:58:03.196Z",
       "relatedSources": [],
       "wechat": false,
       "research": true
@@ -6867,7 +6928,7 @@
       },
       "independentSourceCount": 1,
       "publishedAt": "2026-12-28T04:31:56.000Z",
-      "discoveredAt": "2027-01-01T20:37:46.076Z",
+      "discoveredAt": "2027-01-02T00:58:03.196Z",
       "relatedSources": [],
       "wechat": false,
       "research": true
@@ -6894,7 +6955,7 @@
       },
       "independentSourceCount": 1,
       "publishedAt": "2026-12-28T03:26:01.000Z",
-      "discoveredAt": "2027-01-01T20:37:46.076Z",
+      "discoveredAt": "2027-01-02T00:58:03.196Z",
       "relatedSources": [],
       "wechat": false,
       "research": true

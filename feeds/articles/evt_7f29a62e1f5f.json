@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "promptVersion": "941e787d8ae2-v6",
+  "id": "evt_7f29a62e1f5f",
+  "date": "2027-01-02",
+  "generatedAt": "2027-01-02T01:01:27.451Z",
+  "status": "translated",
+  "via": "readability",
+  "titleZh": "AMD 下一代 RDNA 5 GPU 的计算单元数量或达旗舰 RX 9070 XT 的 3 倍——据称最新 Adrenalin 驱动为多达 192 个计算单元留出了空间",
+  "titleEn": " AMD’s next-gen RDNA 5 GPUs could pack 3X the compute units of the flagship RX 9070 XT — latest Adrenalin driver reportedly leaves room for up to 192 ",
+  "url": "https://www.tomshardware.com/pc-components/gpus/amds-next-gen-rdna-5-gpus-could-pack-3x-the-compute-units-of-the-flagship-rx-9070-xt-latest-adrenalin-driver-reportedly-leaves-room-for-up-to-192",
+  "source": {
+    "name": "Tom's Hardware",
+    "type": "media",
+    "isPrimary": false,
+    "id": "tomshardware.com"
+  },
+  "topic": "chips-compute",
+  "publishedAt": "2027-01-01T19:10:18.000Z",
+  "blocks": [
+    {
+      "type": "p",
+      "en": "Hardware detective Tomasz Gawroński discovered in the kernel driver of AMD’s Adrenalin 26.12.1 package that RDNA 5 could have up to 12 shader engines, 2X the limit for RDNA 4, the architecture behind the current Radeon RX 9000 series. Under the current layout, 12 shader engines work out to 192 compute units, which would represent a 3X increase over the Radeon RX 9070 XT.",
+      "zh": "硬件侦探 Tomasz Gawroński 在 AMD Adrenalin 26.12.1 软件包的内核驱动中发现，RDNA 5 可能配备多达 12 个着色器引擎，是 RDNA 4 上限的 2 倍，而当前 Radeon RX 9000 系列正是基于 RDNA 4 架构。按现有布局计算，12 个着色器引擎折合 192 个计算单元，相当于 Radeon RX 9070 XT 的 3 倍。"
+    },
+    {
+      "type": "p",
+      "en": "AMD uses the GFX12 label for RDNA 4, so the driver’s mentions of GFX13 should align with RDNA 5. Design-wise, each RDNA 4 shader engine comes with two shader arrays, with each housing up to eight compute units. That makes it 16 compute units per shader engine. The Radeon RX 9070 XT, which is the flagship RDNA 4 SKU, has four shader engines, equivalent to 64 compute units. Applying the same math to 12 shader engines equals 192 compute units.",
+      "zh": "AMD 以 GFX12 指代 RDNA 4，因此驱动中提到的 GFX13 应该对应 RDNA 5。从设计上看，每个 RDNA 4 着色器引擎包含 2 个着色器阵列，每个阵列最多容纳 8 个计算单元，合计每个着色器引擎 16 个计算单元。作为 RDNA 4 旗舰 SKU 的 Radeon RX 9070 XT 配备 4 个着色器引擎，相当于 64 个计算单元。按同样的算法，12 个着色器引擎就是 192 个计算单元。"
+    },
+    {
+      "type": "p",
+      "en": "As Gawroński highlighted, the 12 shader engines are the maximum limit that the sleuth pulled from the kernel driver, but that does not confirm that AMD is building an RDNA 5 graphics card that big. Also important to take into consideration is that the 16 compute units per engine apply the current RDNA 4 formula to RDNA 5. AMD has not confirmed whether RDNA 5 retains the same layout as its predecessor.",
+      "zh": "正如 Gawroński 强调的那样，12 个着色器引擎只是这位侦探从内核驱动中提取的上限，并不能证实 AMD 正在打造如此规模的 RDNA 5 显卡。另一点需要考虑的是，每引擎 16 个计算单元是把当前 RDNA 4 的公式套用到 RDNA 5 上得出的。AMD 尚未确认 RDNA 5 是否沿用与上一代相同的布局。"
+    },
+    {
+      "type": "p",
+      "en": "The cap for RDNA 4 in the same Windows driver is six shader engines, allowing up to 96 compute units. However, AMD never took advantage of the design. The Radeon RX 9070 XT, which leverages the Navi 48 silicon, stops at four. A 96-compute-unit SKU would be something like a Radeon RX 9080 XT, but it does not exist. AT0 is the leaked name for the largest RDNA 5 chip, but Gawroński found no sign of it in the driver. The mentions that did turn up are AT2, reportedly a smaller RDNA 5 chip, and ATLite3, which Gawroński speculates could be the SoC for Sony’s future PlayStation 6 console.",
+      "zh": "在同一版 Windows 驱动中，RDNA 4 的上限为 6 个着色器引擎，最多可支持 96 个计算单元，但 AMD 从未用满这一设计。基于 Navi 48 芯片的 Radeon RX 9070 XT 止步于 4 个。一款 96 计算单元的 SKU 大致相当于 Radeon RX 9080 XT 这样的产品，但它并不存在。AT0 是泄露信息中最大 RDNA 5 芯片的代号，但 Gawroński 在驱动中并未发现它的踪影。驱动中实际出现的是 AT2——据称是一颗规模较小的 RDNA 5 芯片——以及 ATLite3，Gawroński 猜测后者可能是索尼未来 PlayStation 6 主机的 SoC。"
+    },
+    {
+      "type": "p",
+      "en": "Gawroński’s follow-up post found AMD’s Linux code listing up to eight shader engines. With RDNA 4’s layout, that makes 128 compute units, not 192. RDNA 4’s Linux code also had room for eight shader engines, but the graphics cards came with four at most. The RDNA 5 figure may just be code carrying over from the previous generation.",
+      "zh": "Gawroński 在后续发帖中发现，AMD 的 Linux 代码列出的着色器引擎数量上限为 8 个。按 RDNA 4 的布局，这对应 128 个计算单元，而非 192 个。RDNA 4 的 Linux 代码同样为 8 个着色器引擎留了空间，但实际显卡最多只配备 4 个。RDNA 5 的这一数字可能只是从上一代沿袭下来的代码。"
+    },
+    {
+      "type": "p",
+      "en": "Releasing an RDNA 5 graphics card with 192 compute units could get AMD back into the high-end graphics card discussion. With the newer manufacturing process and faster memory rumored for RDNA 5, a 192-compute-unit GPU sounds feasible. On paper, it could put RDNA 5 into GeForce RTX 5090 territory, since Nvidia’s flagship is around 86% faster than the Radeon RX 9070 XT at 4K in our testing, but that is just an estimate.",
+      "zh": "推出一款拥有 192 个计算单元的 RDNA 5 显卡，或许能让 AMD 重新回到高端显卡的讨论之中。据传 RDNA 5 将采用更先进的制程工艺和更快的显存，192 个计算单元的 GPU 听起来切实可行。从纸面参数看，它有望让 RDNA 5 跻身 GeForce RTX 5090 的级别——在我们的测试中，Nvidia 这款旗舰在 4K 分辨率下比 Radeon RX 9070 XT 快约 86%——不过这只是估算。"
+    },
+    {
+      "type": "p",
+      "en": "AMD posted a set of GFX13 patches for Linux in November, following earlier Linux driver work, and it appears that the Windows driver already has some of the same groundwork. The chipmaker is paving the way for RDNA 5, but we still do not have a firm date for when it will come out. Graphics card manufacturers at last year’s Computex estimated a second-half launch in 2027, but others said it could slip to early 2028.",
+      "zh": "AMD 于 11 月为 Linux 发布了一套 GFX13 补丁，延续了此前的 Linux 驱动开发工作；而 Windows 驱动中似乎也已包含部分相同的基础铺垫。这家芯片厂商正在为 RDNA 5 铺路，但其发布时间至今仍未确定。在去年的 Computex 展会上，显卡厂商曾预计其将于 2027 年下半年发布，但也有其他人士表示，发布时间可能推迟到 2028 年初。"
+    }
+  ]
+}
