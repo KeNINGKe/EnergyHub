@@ -61,6 +61,28 @@ test('extractBlocksFromHtml: Readability 提取正文段落与小标题', () => 
   assert.ok(blocks.some(b => b.type === 'li' && b.text.includes('800VDC')));
 });
 
+test('extractBlocksFromHtml: 提取数据表格与配图（不丢弃大表与图表）', () => {
+  const html = `<!doctype html><html><body><article>
+    <p>Comprehensive tracker of 4,066 U.S. data center facilities and power demand across all 50 states.</p>
+    <img src="https://example.com/chart.png" width="800" height="400" alt="US Data Center Load">
+    <table>
+      <thead><tr><th>State</th><th>Data Centers</th><th>Electricity Consumption</th></tr></thead>
+      <tbody>
+        <tr><td>Virginia</td><td>558</td><td>24 TWh/yr</td></tr>
+        <tr><td>Texas</td><td>492</td><td>17 TWh/yr</td></tr>
+      </tbody>
+    </table>
+  </article></body></html>`;
+  const blocks = extractBlocksFromHtml(html, 'https://example.com/datacenters');
+  const tb = blocks.find(b => b.type === 'table');
+  const im = blocks.find(b => b.type === 'img');
+  assert.ok(tb, '应提取出 table 块');
+  assert.deepEqual(tb.headers, ['State', 'Data Centers', 'Electricity Consumption']);
+  assert.equal(tb.rows.length, 2);
+  assert.deepEqual(tb.rows[0], ['Virginia', '558', '24 TWh/yr']);
+  assert.ok(im && im.src === 'https://example.com/chart.png', '应保留正文配图');
+});
+
 test('extractBlocksFromMarkdown: 解析 Jina Reader 返回正文并去头部元信息', () => {
   const md = [
     'Title: Grid Storage Boom',

@@ -38,6 +38,9 @@ const MIN_TRANSLATED_RATIO = 0.8;
 
 const BLOCK_TAGS = new Set(['p', 'h2', 'h3', 'h4', 'li', 'blockquote']);
 const CONTAINER_RE = /^(p|h[1-6]|li|blockquote|ul|ol|div|section|article|table|figure|pre)$/i;
+const MAX_TABLE_ROWS = 60;
+const MAX_IMAGES_PER_ARTICLE = 10;
+const NON_ARTICLE_IMG_RE = /(?:logo|icon|avatar|gravatar|favicon|sprite|badge|pixel|spacer|tracking|doubleclick|googlesyndication|1x1|blank\.gif|\.svg(?:$|\?))/i;
 const AUTH_PATH = /(?:^|\/)(?:login|log-in|log_in|signin|sign-in|sign_in|register|signup|sign-up|sign_up|authorize|oauth2?|sso|auth|wp-login(?:\.php)?)(?:\/|$|\.(?:php|aspx?|html?|jsp))/i;
 const NOISE_CLASS_RE = /\b(newsletter|signup|sign-up|subscribe|related|recommend|comment|share|social|promo|affiliate|advert|ad-slot|sidebar|author-bio|breadcrumb|pagination|tag-list|cookie|consent)\b/i;
 const NOISE_TEXT_RE = /^(when you purchase through links on our site|stay on the cutting edge|get .* newsletter|sign up for .* newsletter|subscribe to get the latest|contact me with news and offers|receive email from us|follow .* on google news|download the .* app|ftc:\s*we use income earning|this content is protected by copyright|read more:|also read:|related articles?|advertisement|sponsored content)|straight to your inbox\.?$/i;
@@ -128,6 +131,7 @@ export function trimTrailingChrome(blocks) {
   const out = [...blocks];
   while (out.length > 1) {
     const last = out[out.length - 1];
+    if (last?.type === 'table' || last?.type === 'img') break;
     const t = cleanText(last?.text);
     if (!t) { out.pop(); continue; }
     const endsWithStop = /[.。!！?？:：]$/.test(t);
@@ -140,14 +144,87 @@ export function trimTrailingChrome(blocks) {
   return out;
 }
 
-function collectBlocksFromRoot(root) {
+function resolveAbsUrl(raw, baseUrl) {
+  const s = String(raw || '').trim();
+  if (!s || /^data:/i.test(s)) return '';
+  try {
+    const u = new URL(s, baseUrl);
+    return (u.protocol === 'http:' || u.protocol === 'https:') ? u.href : '';
+  } catch {
+    return '';
+  }
+}
+
+function extractTableBlock(tableNode) {
+  const trNodes = Array.from(tableNode.querySelectorAll('tr'));
+  if (trNodes.length < 2) return null;
+  const parsedRows = [];
+  for (const tr of trNodes) {
+    const cells = Array.from(tr.querySelectorAll('th, td')).map(c => cleanText(c.textContent));
+    if (cells.length >= 2 && cells.some(Boolean)) parsedRows.push(cells);
+  }
+  if (parsedRows.length < 2) return null;
+  const headers = parsedRows[0];
+  const dataRows = parsedRows.slice(1, 1 + MAX_TABLE_ROWS);
+  const truncated = parsedRows.length - 1 > MAX_TABLE_ROWS;
+  return {
+    type: 'table',
+    headers,
+    rows: dataRows,
+    truncated,
+    text: headers.join(' | '),
+  };
+}
+
+function extractImageBlock(imgNode, baseUrl) {
+  const raw = imgNode.getAttribute('data-src')
+    || imgNode.getAttribute('data-lazy-src')
+    || imgNode.getAttribute('data-original')
+    || imgNode.getAttribute('src')
+    || '';
+  const src = resolveAbsUrl(raw, baseUrl);
+  if (!src || NON_ARTICLE_IMG_RE.test(src)) return null;
+  const w = Number(imgNode.getAttribute('width') || 0);
+  const h = Number(imgNode.getAttribute('height') || 0);
+  if ((w > 0 && w < 140) || (h > 0 && h < 80)) return null;
+  const alt = cleanText(imgNode.getAttribute('alt') || '');
+  return { type: 'img', src, alt, text: '' };
+}
+
+function collectBlocksFromRoot(root, baseUrl = 'https://example.com') {
   if (!root) return [];
   const blocks = [];
   const seen = new Set();
+  const seenImgs = new Set();
+  let imgCount = 0;
   const walk = (node, depth = 0) => {
     if (!node || node.nodeType !== 1) return;
     if (depth > 0 && isNoiseNode(node)) return;
     const tag = String(node.tagName || '').toLowerCase();
+
+    if (tag === 'table') {
+      const tb = extractTableBlock(node);
+      if (tb) {
+        const key = `table:${tb.headers.join('|')}:${tb.rows.length}`;
+        if (!seen.has(key)) {
+          seen.add(key);
+          blocks.push(tb);
+        }
+      }
+      return;
+    }
+
+    if (tag === 'img') {
+      if (imgCount < MAX_IMAGES_PER_ARTICLE) {
+        const im = extractImageBlock(node, baseUrl);
+        if (im && !seenImgs.has(im.src)) {
+          seenImgs.add(im.src);
+          imgCount++;
+          blocks.push(im);
+        }
+      }
+      return;
+    }
 
     const children = Array.from(node.children || []);
     const hasBlockChild = children.some(c => CONTAINER_RE.test(String(c.tagName || '')));
@@ -166,10 +243,16 @@ function collectBlocksFromRoot(root) {
 }
 
 function blocksCharLen(blocks) {
-  return blocks.reduce((sum, b) => sum + b.text.length, 0);
+  return blocks.reduce((sum, b) => {
+    if (b.type === 'table') {
+      const rowChars = (b.rows || []).reduce((rs, r) => rs + r.join(' ').length, 0);
+      return sum + (b.headers || []).join(' ').length + rowChars;
+    }
+    return sum + (b.text || '').length;
+  }, 0);
 }
 
-/** 从清洗后的 HTML 文本中提取有序语义段落块（Readability + 语义正文容器防截断兜底）。 */
+/** 从清洗后的 HTML 文本中提取有序语义段落块（Readability + 语义正文容器防截断兜底，含表格与配图）。 */
 export function extractBlocksFromHtml(html, url = 'https://example.com') {
   if (!html || typeof html !== 'string') return [];
 
@@ -182,21 +265,26 @@ export function extractBlocksFromHtml(html, url = 'https://example.com') {
     const parsed = new Readability(document).parse();
     if (parsed?.content) {
       const { document: frag } = parseHTML(`<!doctype html><html><body>${parsed.content}</body></html>`);
-      readabilityBlocks = collectBlocksFromRoot(frag.body);
+      readabilityBlocks = collectBlocksFromRoot(frag.body, url);
     }
   } catch { /* ignore */ }
 
   // 现代媒体站（如 Tom's Hardware / Future plc）常在第二段后插入 newsletter/广告块，
-  // 导致 Readability 误判截断正文。同时对语义正文容器直提一份，若明显更完整则择优使用。
+  // 数据追踪页（如 ElectricChoice）常把核心表格放在无 <article> 包裹的正文容器中。
+  // 同时对语义正文容器直提一份，若明显更完整则择优使用。
   let semanticBlocks = [];
   try {
     const { document: doc2 } = parseHTML(html);
-    const selectors = ['#article-body', '[itemprop="articleBody"]', '.article-body', '.article__body', '.entry-content', '.post-content', 'article'];
+    const selectors = ['#article-body', '[itemprop="articleBody"]', '.article-body', '.article__body', '.entry-content', '.post-content', 'article', 'main'];
     for (const sel of selectors) {
       const el = doc2.querySelector(sel);
       if (!el) continue;
-      const cand = collectBlocksFromRoot(el);
+      const cand = collectBlocksFromRoot(el, url);
       if (blocksCharLen(cand) > blocksCharLen(semanticBlocks)) semanticBlocks = cand;
+    }
+    // 兜底：若页面无标准语义容器（如独立数据追踪页）但 body 含大型数据表，则从 body 提取并与 Readability 对比
+    if (!semanticBlocks.length && doc2.querySelectorAll('table tr').length >= 10) {
+      semanticBlocks = collectBlocksFromRoot(doc2.body, url);
     }
   } catch { /* ignore */ }
 
@@ -289,12 +377,13 @@ export function capBlocks(blocks, maxChars = MAX_BODY_CHARS) {
   let chars = 0;
   let truncated = false;
   for (const b of blocks) {
-    if (chars + b.text.length > maxChars && out.length > 0) {
+    const len = b.type === 'img' ? 0 : (b.text || '').length;
+    if (chars + len > maxChars && out.length > 0) {
       truncated = true;
       break;
     }
     out.push(b);
-    chars += b.text.length;
+    chars += len;
   }
   return { blocks: out, totalChars: chars, truncated };
 }
@@ -410,7 +499,7 @@ export function batchBlocks(blocks, batchChars = BATCH_CHARS, maxPerBatch = MAX_
   return batches;
 }
 
-const EXTRACTOR_VERSION = 'v5';
+const EXTRACTOR_VERSION = 'v6';
 const PROMPT_VERSION = `${sha256String(buildTranslatePrompt(['sample'], { titleEn: 't' })).slice(0, 12)}-${EXTRACTOR_VERSION}`;
 
 /** 检测模型是否偷懒把长英文段落原样照抄返回（视为未翻译，交补译兜底）。 */
@@ -528,8 +617,25 @@ async function callTranslateBatch(segments, meta, opts = {}) {
  *   3. 检出空译文或原样照抄长英文的段落，统一收集后做第二轮定向补译（保守重试提示词）。
  */
 export async function translateBlocks(blocks, event, opts = {}) {
-  const batches = batchBlocks(blocks, opts.batchChars ?? BATCH_CHARS, opts.maxPerBatch ?? MAX_BLOCKS_PER_BATCH);
-  const zhByIdx = new Array(blocks.length).fill('');
+  // 仅把需要翻译的文本块送入模型（img 透传；table 仅翻译表头行以保数据零误差）
+  const translatable = [];
+  const blockToTransIdx = new Map();
+  blocks.forEach((b, i) => {
+    if (b.type === 'img') return;
+    if (b.type === 'table') {
+      const headerLine = (b.headers || []).join(' | ');
+      if (headerLine) {
+        blockToTransIdx.set(i, translatable.length);
+        translatable.push({ type: 'table', text: headerLine });
+      }
+      return;
+    }
+    blockToTransIdx.set(i, translatable.length);
+    translatable.push(b);
+  });
+
+  const batches = batchBlocks(translatable, opts.batchChars ?? BATCH_CHARS, opts.maxPerBatch ?? MAX_BLOCKS_PER_BATCH);
+  const zhByIdx = new Array(translatable.length).fill('');
   let translatedBatches = 0;
   let cachedBatches = 0;
   let budgetExhausted = false;
@@ -603,13 +709,13 @@ export async function translateBlocks(blocks, event, opts = {}) {
     // 第二轮定向补译：收集全部缺失或照抄英文的段落，用保守提示词小批补翻（AIHOT missing pass）
     if (anyB0Done && !budgetExhausted) {
       const missingIdx = [];
-      for (let i = 0; i < blocks.length; i++) {
+      for (let i = 0; i < translatable.length; i++) {
         if (!zhByIdx[i]) missingIdx.push(i);
       }
-      if (missingIdx.length > 0 && missingIdx.length <= Math.ceil(blocks.length * 0.5)) {
+      if (missingIdx.length > 0 && missingIdx.length <= Math.ceil(translatable.length * 0.5)) {
         for (let p = 0; p < missingIdx.length && !budgetExhausted; p += 2) {
           const sliceIdx = missingIdx.slice(p, p + 2);
-          const sliceBlocks = sliceIdx.map(i => blocks[i]);
+          const sliceBlocks = sliceIdx.map(i => translatable[i]);
           try {
             const { translated } = await callTranslateBatch(
               sliceBlocks.map(b => b.text),
@@ -630,7 +736,25 @@ export async function translateBlocks(blocks, event, opts = {}) {
     }
   }
 
-  const out = blocks.map((b, i) => ({ type: b.type, en: b.text, zh: zhByIdx[i] || '' }));
+  const out = blocks.map((b, i) => {
+    if (b.type === 'img') {
+      return { type: 'img', src: b.src, alt: b.alt || '' };
+    }
+    const ti = blockToTransIdx.get(i);
+    if (b.type === 'table') {
+      const rawZh = ti !== undefined ? (zhByIdx[ti] || '') : '';
+      const splitZh = rawZh ? rawZh.split(/\s*[|｜]\s*/) : [];
+      const headersZh = splitZh.length === b.headers.length ? splitZh : b.headers;
+      return {
+        type: 'table',
+        headersEn: b.headers,
+        headersZh,
+        rows: b.rows,
+        ...(b.truncated ? { truncated: true } : {}),
+      };
+    }
+    return { type: b.type, en: b.text, zh: ti !== undefined ? (zhByIdx[ti] || '') : '' };
+  });
   return { blocks: out, translatedBatches, cachedBatches, totalBatches: batches.length, budgetExhausted };
 }
 
@@ -743,8 +867,11 @@ export async function translateSelectedArticles(featured, daily, opts = {}) {
       // 已有同 URL 且同版本的完整双语缓存文件才复用（存在空译文段落的坏 partial 不复用，强制重译）
       try {
         const existing = JSON.parse(await fs.readFile(outPath, 'utf8'));
+        const textOnly = Array.isArray(existing?.blocks)
+          ? existing.blocks.filter(b => b?.type !== 'img' && b?.type !== 'table')
+          : [];
         const allBlocksTranslated = Array.isArray(existing?.blocks) && existing.blocks.length > 0
-          && existing.blocks.every(b => typeof b?.zh === 'string' && b.zh.trim().length > 0);
+          && textOnly.every(b => typeof b?.zh === 'string' && b.zh.trim().length > 0);
         if (existing?.url === ev.url && existing?.promptVersion === PROMPT_VERSION && allBlocksTranslated && (existing.status === 'translated' || existing.status === 'partial')) {
           if (existing.titleZh && isMostlyChinese(existing.titleZh)) {
             if (!ev.originalTitle) ev.originalTitle = ev.title;
@@ -792,15 +919,16 @@ export async function translateSelectedArticles(featured, daily, opts = {}) {
         }
       }
 
-      const translatedBlockCount = finalBlocks.filter(b => b.zh && b.zh.trim()).length;
-      const translatedRatio = finalBlocks.length ? translatedBlockCount / finalBlocks.length : 0;
-      if (translatedBlockCount === 0 || translatedRatio < MIN_TRANSLATED_RATIO) {
+      const textBlocks = finalBlocks.filter(b => b.type !== 'img' && b.type !== 'table');
+      const translatedBlockCount = textBlocks.filter(b => b.zh && b.zh.trim()).length;
+      const translatedRatio = textBlocks.length ? translatedBlockCount / textBlocks.length : 1;
+      if ((textBlocks.length > 0 && translatedBlockCount === 0) || translatedRatio < MIN_TRANSLATED_RATIO) {
         stats.failed++;
         continue;
       }
 
       let status;
-      if (truncated || translatedBlockCount < finalBlocks.length) status = 'partial';
+      if (truncated || translatedBlockCount < textBlocks.length) status = 'partial';
       else status = 'translated';
 
       const doc = {

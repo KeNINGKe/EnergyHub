@@ -62,6 +62,23 @@ function bindModeSwitch() {
 }
 
 function renderBlock(b) {
+  if (b.type === 'img' && b.src) {
+    const alt = escapeHtml(b.alt || '');
+    return `<figure class="bilingual-block block-img"><img src="${escapeHtml(b.src)}" alt="${alt}" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('.bilingual-block').remove()">${alt ? `<figcaption>${alt}</figcaption>` : ''}</figure>`;
+  }
+  if (b.type === 'table' && Array.isArray(b.rows)) {
+    const hZh = Array.isArray(b.headersZh) ? b.headersZh : (b.headersEn || []);
+    const hEn = Array.isArray(b.headersEn) ? b.headersEn : hZh;
+    const thead = hZh.map((zh, i) => {
+      const en = hEn[i] && hEn[i] !== zh ? `<span class="th-en">${escapeHtml(hEn[i])}</span>` : '';
+      return `<th><span class="th-zh">${escapeHtml(zh)}</span>${en}</th>`;
+    }).join('');
+    const tbody = b.rows.map(r =>
+      `<tr>${(Array.isArray(r) ? r : []).map(c => `<td>${escapeHtml(c)}</td>`).join('')}</tr>`
+    ).join('');
+    const note = b.truncated ? '<div class="table-trunc-note">表格行数较多，此处展示前 60 行；完整数据请点击查看原文。</div>' : '';
+    return `<div class="bilingual-block block-table"><div class="article-table-wrap"><table class="article-table"><thead><tr>${thead}</tr></thead><tbody>${tbody}</tbody></table></div>${note}</div>`;
+  }
   const type = ['h2', 'h3', 'p', 'li', 'blockquote'].includes(b.type) ? b.type : 'p';
   const zh = b.zh ? `<div class="bilingual-zh">${escapeHtml(b.zh)}</div>` : '';
   const en = b.en ? `<div class="bilingual-en">${escapeHtml(b.en)}</div>` : '';
